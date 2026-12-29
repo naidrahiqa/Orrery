@@ -8,28 +8,52 @@ key.properties
 *.env
 google-services.json
 
-# AI / local documentation is kept out of this repository
+# Local documentation is kept out of this repository
 *.md
 
 # Design source files are kept locally, not part of the app source
 /Orrery-UI.pen
 /Orrery-UI-assets/
 
-# Android / Gradle / tooling
-.gradle/
-.kotlin/
-.idea/
-**/build/
-*.iml
-.DS_Store
-__pycache__/
+# Miscellaneous
+*.class
+*.log
 *.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
 
-# Flutter / Dart generated
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
-.packages
 .pub-cache/
 .pub/
-coverage/
+/build/
+/coverage/
+app.*.symbols
+app.*.map.json
+/widget_preview/
+.widget_preview/
+
+# Android / Gradle / tooling
+.gradle/
+.kotlin/
+/android/app/debug
+/android/app/profile
+/android/app/release
+__pycache__/
