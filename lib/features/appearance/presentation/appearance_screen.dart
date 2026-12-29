@@ -99,17 +99,16 @@ class AppearanceScreen extends ConsumerWidget {
                 const SizedBox(height: 14),
                 sectionCard(
                   title: l10n.appearanceTheme,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
+                  child: OrreryOptionList<OrreryThemeChoice>(
+                    selected: settings.theme,
+                    onChanged: controller.setTheme,
+                    options: <OrreryOption<OrreryThemeChoice>>[
                       for (final OrreryThemeChoice choice
                           in OrreryThemeChoice.values)
-                        OrreryChoiceChip(
+                        OrreryOption<OrreryThemeChoice>(
+                          value: choice,
                           key: ValueKey<String>('theme-${choice.name}'),
                           label: _themeLabel(l10n, choice),
-                          selected: settings.theme == choice,
-                          onTap: () => controller.setTheme(choice),
                         ),
                     ],
                   ),
@@ -152,72 +151,67 @@ class AppearanceScreen extends ConsumerWidget {
                 ),
                 sectionCard(
                   title: l10n.appearanceLanguage,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
+                  child: OrreryOptionList<OrreryLocaleChoice>(
+                    selected: settings.locale,
+                    onChanged: controller.setLocale,
+                    options: <OrreryOption<OrreryLocaleChoice>>[
                       for (final OrreryLocaleChoice choice
                           in OrreryLocaleChoice.values)
-                        OrreryChoiceChip(
+                        OrreryOption<OrreryLocaleChoice>(
+                          value: choice,
                           key: ValueKey<String>('language-${choice.name}'),
                           label: _localeLabel(l10n, choice),
-                          selected: settings.locale == choice,
-                          onTap: () => controller.setLocale(choice),
                         ),
                     ],
                   ),
                 ),
                 sectionCard(
                   title: l10n.appearanceMotion,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
-                      OrreryChoiceChip(
+                  child: OrreryOptionList<bool>(
+                    selected: settings.reducedMotion,
+                    onChanged: controller.setReducedMotion,
+                    options: <OrreryOption<bool>>[
+                      OrreryOption<bool>(
+                        value: false,
                         key: const Key('motion-full'),
                         label: l10n.motionFull,
-                        selected: !settings.reducedMotion,
-                        onTap: () => controller.setReducedMotion(false),
                       ),
-                      OrreryChoiceChip(
+                      OrreryOption<bool>(
+                        value: true,
                         key: const Key('motion-reduced'),
                         label: l10n.motionReduced,
-                        selected: settings.reducedMotion,
-                        onTap: () => controller.setReducedMotion(true),
                       ),
                     ],
                   ),
                 ),
                 sectionCard(
                   title: l10n.appearanceTextScale,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
+                  child: OrreryOptionList<OrreryTextScaleChoice>(
+                    selected: settings.textScale,
+                    onChanged: controller.setTextScale,
+                    options: <OrreryOption<OrreryTextScaleChoice>>[
                       for (final OrreryTextScaleChoice choice
                           in OrreryTextScaleChoice.values)
-                        OrreryChoiceChip(
+                        OrreryOption<OrreryTextScaleChoice>(
+                          value: choice,
                           key: ValueKey<String>('text-scale-${choice.name}'),
                           label: _scaleLabel(l10n, choice),
-                          selected: settings.textScale == choice,
-                          onTap: () => controller.setTextScale(choice),
                         ),
                     ],
                   ),
                 ),
                 sectionCard(
                   title: l10n.appearanceHaptics,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: <Widget>[
+                  child: OrreryOptionList<OrreryHapticLevel>(
+                    selected: settings.haptics,
+                    onChanged: controller.setHaptics,
+                    options: <OrreryOption<OrreryHapticLevel>>[
                       for (final OrreryHapticLevel level
                           in OrreryHapticLevel.values)
-                        OrreryChoiceChip(
+                        OrreryOption<OrreryHapticLevel>(
+                          value: level,
                           key: ValueKey<String>('haptics-${level.name}'),
                           label: _hapticLabel(l10n, level),
-                          selected: settings.haptics == level,
-                          onTap: () => controller.setHaptics(level),
                         ),
                     ],
                   ),

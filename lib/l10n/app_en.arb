@@ -245,15 +245,15 @@
   "agendaTitleRequired": "Agenda name is required.",
   "agendaWalletMissing": "The wallet for this agenda was not found.",
   "quickAddTitle": "Quick add",
-  "quickAddAiHint": "Type or ask Ori anything…",
+  "quickAddAiHint": "Try “coffee 25k” or “salary 5m”",
   "quickAddTabType": "Type",
   "quickAddTabVoice": "Voice",
   "quickAddTabScan": "Scan",
   "quickAddTabManual": "Manual",
   "quickAddManualHint": "Choose the kind of record below.",
-  "quickAddVoiceUnavailable": "Voice input isn’t active in this phase yet. Use Manual or Type.",
-  "quickAddScanUnavailable": "Receipt scanning isn’t active in this phase yet. Use Manual or Type.",
-  "quickAddAiUnavailable": "The AI assistant connects in a later phase. For now, record transactions through Manual.",
+  "quickAddVoiceUnavailable": "Voice input isn’t available yet. Use Type or Manual.",
+  "quickAddScanUnavailable": "Receipt scanning isn’t available yet. Use Type or Manual.",
+  "quickAddAiUnavailable": "I couldn’t find an amount in that text. Add one, like “coffee 25k”.",
   "quickAddExpense": "Expense",
   "quickAddIncome": "Income",
   "quickAddTransfer": "Transfer",
@@ -504,5 +504,54 @@
   "errorAgendaLinkedEntry": "This transaction is already linked to an agenda.",
   "errorAgendaNotRunning": "The agenda isn’t running or is already complete.",
   "errorExistingEntryInvalid": "A linked transaction must be an expense on the same day from the agenda’s wallet.",
-  "errorNoWalletForAgenda": "Choose a wallet for this agenda first."
+  "errorNoWalletForAgenda": "Choose a wallet for this agenda first.",
+  "cat_transfer": "Transfer",
+  "transferTitle": "Transfer",
+  "transferOutTitle": "Transfer out",
+  "transferInTitle": "Transfer in",
+  "transferFromLabel": "From",
+  "transferToLabel": "To",
+  "transferNoteLabel": "Note",
+  "transferNoteHint": "Optional",
+  "transferSave": "Save transfer",
+  "transferSaved": "Transfer saved",
+  "transferSameWallet": "Choose two different wallets.",
+  "transferInsufficient": "The source wallet doesn’t have enough balance.",
+  "transferSwap": "Swap wallets",
+  "statisticsTitle": "Statistics",
+  "statisticsNet": "Net this month",
+  "statisticsByCategory": "Spending by category",
+  "statisticsByCategoryEmpty": "No spending recorded this month yet.",
+  "statisticsDaily": "Daily spending",
+  "statisticsDailyEmpty": "Spending bars will appear once you record a transaction.",
+  "statisticsPeakDay": "Highest day: {day} · {amount}",
+  "@statisticsPeakDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statisticsNoSpending": "No spending recorded yet.",
+  "statisticsAveragePerDay": "Average per active day: {amount}",
+  "@statisticsAveragePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statisticsTransactionCount": "{count} transactions",
+  "@statisticsTransactionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickAddMore": "More",
+  "statisticsSpending": "Spending"
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="132dp"
+    android:height="132dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Orbit ring -->
+    <path
+        android:pathData="M48,15 A33,33 0 1,0 48,81 A33,33 0 1,0 48,15 Z"
+        android:strokeColor="#7047E8"
+        android:strokeWidth="5"
+        android:fillColor="@android:color/transparent" />
+    <!-- Planet -->
+    <path
+        android:pathData="M48,37 A11,11 0 1,0 48,59 A11,11 0 1,0 48,37 Z"
+        android:fillColor="#7047E8" />
+    <!-- Satellite -->
+    <path
+        android:pathData="M72,23 A5,5 0 1,0 72,33 A5,5 0 1,0 72,23 Z"
+        android:fillColor="#7047E8" />
+</vector>

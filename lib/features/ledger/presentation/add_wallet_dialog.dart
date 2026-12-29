@@ -157,9 +157,9 @@ class _AddWalletDialogState extends State<_AddWalletDialog> {
       title: l10n.financeAddWallet,
       icon: Icons.account_balance_wallet_rounded,
       actions: <Widget>[
-        TextButton(
+        OrreryGhostButton(
+          label: l10n.actionCancel,
           onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-          child: Text(l10n.actionCancel),
         ),
         OrreryPrimaryButton(
           label: l10n.actionSave,

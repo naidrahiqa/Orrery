@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../design_system/tokens/orrery_tokens.dart';
 import '../features/agenda/presentation/agenda_screen.dart';
 import '../features/appearance/presentation/appearance_screen.dart';
+import '../features/composer/domain/quick_entry_parser.dart';
 import '../features/composer/presentation/composer_screen.dart';
 import '../features/finance/presentation/finance_screen.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -12,6 +13,8 @@ import '../features/ledger/application/ledger_providers.dart';
 import '../features/ledger/presentation/entry_detail_screen.dart';
 import '../features/ori/presentation/ori_screen.dart';
 import '../features/quick_add/presentation/quick_add_route_page.dart';
+import '../features/statistics/presentation/statistics_screen.dart';
+import '../features/transfer/presentation/transfer_screen.dart';
 import '../features/welcome/presentation/welcome_screen.dart';
 import 'app_shell.dart';
 
@@ -130,8 +133,23 @@ GoRouter createOrreryRouter({
       ),
       GoRoute(
         path: '/compose/:kind',
+        builder: (BuildContext context, GoRouterState state) {
+          final Object? extra = state.extra;
+          return ComposerScreen(
+            kind: state.pathParameters['kind'] ?? 'expense',
+            initialDraft: extra is QuickEntryDraft ? extra : null,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/transfer',
         builder: (BuildContext context, GoRouterState state) =>
-            ComposerScreen(kind: state.pathParameters['kind'] ?? 'expense'),
+            const TransferScreen(),
+      ),
+      GoRoute(
+        path: '/statistics',
+        builder: (BuildContext context, GoRouterState state) =>
+            const StatisticsScreen(),
       ),
       GoRoute(
         path: '/appearance',

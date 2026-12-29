@@ -90,6 +90,11 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
     );
   }
 
+  void _openRoute(String location) {
+    ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+    context.push(location);
+  }
+
   bool _matches(
     Entry entry,
     AppLocalizations l10n,
@@ -168,9 +173,10 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
             final List<Entry> visibleEntries = monthEntries
                 .where((Entry e) => _matches(e, l10n, snapshot, languageCode))
                 .toList();
-            final bool wideShortcuts =
-                factor < 1.45 && MediaQuery.sizeOf(context).width >= 420;
-            final int shortcutColumns = wideShortcuts ? 4 : 2;
+            final double screenWidth = MediaQuery.sizeOf(context).width;
+            final int shortcutColumns = factor >= 1.45
+                ? 1
+                : (screenWidth >= 640 ? 4 : 2);
             final double walletHeight = math.max(
               148,
               OrreryLayout.scaledHeight(
@@ -357,84 +363,103 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                 BuildContext context,
                                 BoxConstraints constraints,
                               ) {
-                                final double gap = 10;
-                                final double tileWidth =
-                                    (constraints.maxWidth -
-                                        gap * (shortcutColumns - 1)) /
-                                    shortcutColumns;
-                                return Wrap(
-                                  spacing: gap,
-                                  runSpacing: gap,
+                                final List<Widget> tiles = <Widget>[
+                                  FinanceShortcutTile(
+                                    key: const Key('finance-shortcut-transfer'),
+                                    label: l10n.financeShortcutTransfer,
+                                    icon: Icons.swap_horiz_rounded,
+                                    background: colors.tint,
+                                    iconColor: colors.brand,
+                                    onTap: () => _openRoute('/transfer'),
+                                  ),
+                                  FinanceShortcutTile(
+                                    key: const Key('finance-shortcut-budget'),
+                                    label: l10n.financeShortcutBudget,
+                                    icon: Icons.savings_rounded,
+                                    background: colors.mint,
+                                    iconColor: colors.good,
+                                    onTap: () => unawaited(
+                                      _setBudget(snapshot.dailyLimitMinor),
+                                    ),
+                                  ),
+                                  FinanceShortcutTile(
+                                    key: const Key(
+                                      'finance-shortcut-statistics',
+                                    ),
+                                    label: l10n.financeShortcutStatistics,
+                                    icon: Icons.insights_rounded,
+                                    background: colors.sky,
+                                    iconColor: colors.brand,
+                                    onTap: () => _openRoute('/statistics'),
+                                  ),
+                                  FinanceShortcutTile(
+                                    key: const Key(
+                                      'finance-shortcut-investments',
+                                    ),
+                                    label: l10n.financeShortcutInvestments,
+                                    icon: Icons.pie_chart_rounded,
+                                    background: colors.peach,
+                                    iconColor: colors.bad,
+                                    soonLabel: l10n.comingSoonBadge,
+                                    onTap: () => unawaited(
+                                      _showSoon(
+                                        l10n.financeShortcutInvestments,
+                                      ),
+                                    ),
+                                  ),
+                                ];
+                                if (shortcutColumns == 1) {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: <Widget>[
+                                      for (int i = 0; i < tiles.length; i++)
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                            bottom: i == tiles.length - 1
+                                                ? 0
+                                                : 10,
+                                          ),
+                                          child: tiles[i],
+                                        ),
+                                    ],
+                                  );
+                                }
+                                return Column(
                                   children: <Widget>[
-                                    SizedBox(
-                                      width: tileWidth,
-                                      child: FinanceShortcutTile(
-                                        key: const Key(
-                                          'finance-shortcut-transfer',
+                                    for (
+                                      int row = 0;
+                                      row < tiles.length;
+                                      row += shortcutColumns
+                                    )
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                          bottom:
+                                              row + shortcutColumns <
+                                                  tiles.length
+                                              ? 10
+                                              : 0,
                                         ),
-                                        label: l10n.financeShortcutTransfer,
-                                        icon: Icons.swap_horiz_rounded,
-                                        background: colors.tint,
-                                        iconColor: colors.brand,
-                                        soonLabel: l10n.comingSoonBadge,
-                                        onTap: () => unawaited(
-                                          _showSoon(
-                                            l10n.financeShortcutTransfer,
+                                        child: IntrinsicHeight(
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
+                                            children: <Widget>[
+                                              for (
+                                                int col = 0;
+                                                col < shortcutColumns;
+                                                col++
+                                              ) ...<Widget>[
+                                                if (col > 0)
+                                                  const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: tiles[row + col],
+                                                ),
+                                              ],
+                                            ],
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    SizedBox(
-                                      width: tileWidth,
-                                      child: FinanceShortcutTile(
-                                        key: const Key(
-                                          'finance-shortcut-budget',
-                                        ),
-                                        label: l10n.financeShortcutBudget,
-                                        icon: Icons.savings_rounded,
-                                        background: colors.mint,
-                                        iconColor: colors.good,
-                                        onTap: () => unawaited(
-                                          _setBudget(snapshot.dailyLimitMinor),
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: tileWidth,
-                                      child: FinanceShortcutTile(
-                                        key: const Key(
-                                          'finance-shortcut-statistics',
-                                        ),
-                                        label: l10n.financeShortcutStatistics,
-                                        icon: Icons.insights_rounded,
-                                        background: colors.sky,
-                                        iconColor: colors.brand,
-                                        soonLabel: l10n.comingSoonBadge,
-                                        onTap: () => unawaited(
-                                          _showSoon(
-                                            l10n.financeShortcutStatistics,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: tileWidth,
-                                      child: FinanceShortcutTile(
-                                        key: const Key(
-                                          'finance-shortcut-investments',
-                                        ),
-                                        label: l10n.financeShortcutInvestments,
-                                        icon: Icons.pie_chart_rounded,
-                                        background: colors.peach,
-                                        iconColor: colors.bad,
-                                        soonLabel: l10n.comingSoonBadge,
-                                        onTap: () => unawaited(
-                                          _showSoon(
-                                            l10n.financeShortcutInvestments,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
                                   ],
                                 );
                               },

@@ -244,6 +244,42 @@ void main() {
     await _capture(tester, 'appearance_solar_id');
   });
 
+  testWidgets('statistics solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await tester.tap(_key('nav-finance'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      _key('finance-shortcut-statistics'),
+      220,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(_key('finance-shortcut-statistics'));
+    await tester.pumpAndSettle();
+    await _capture(tester, 'statistics_solar_en');
+  });
+
+  testWidgets('transfer solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await tester.tap(_key('nav-finance'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      _key('finance-shortcut-transfer'),
+      220,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(_key('finance-shortcut-transfer'));
+    await tester.pumpAndSettle();
+    for (final String digit in <String>['1', '0', '0', '0', '0', '0']) {
+      await tester.tap(_key('keypad-$digit'));
+      await tester.pump();
+    }
+    await _capture(tester, 'transfer_solar_en');
+  });
+
   testWidgets('composer expense solar indonesian', (WidgetTester tester) async {
     await pumpOrrery(
       tester,

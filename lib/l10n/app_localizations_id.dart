@@ -459,7 +459,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get quickAddTitle => 'Tambah cepat';
 
   @override
-  String get quickAddAiHint => 'Tulis atau tanya apa saja ke Ori…';
+  String get quickAddAiHint => 'Coba “kopi 25rb” atau “gaji 5jt”';
 
   @override
   String get quickAddTabType => 'Ketik';
@@ -478,15 +478,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get quickAddVoiceUnavailable =>
-      'Input suara belum aktif di tahap ini. Gunakan Manual atau Ketik.';
+      'Input suara belum tersedia. Gunakan Ketik atau Manual.';
 
   @override
   String get quickAddScanUnavailable =>
-      'Pindai struk belum aktif di tahap ini. Gunakan Manual atau Ketik.';
+      'Pemindaian struk belum tersedia. Gunakan Ketik atau Manual.';
 
   @override
   String get quickAddAiUnavailable =>
-      'Asisten AI baru tersambung pada tahap berikutnya. Untuk sekarang, catat transaksi lewat Manual.';
+      'Nominal tidak ditemukan di teks itu. Tambahkan nominal, misalnya “kopi 25rb”.';
 
   @override
   String get quickAddExpense => 'Pengeluaran';
@@ -1014,4 +1014,86 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get errorNoWalletForAgenda =>
       'Pilih dompet untuk agenda ini terlebih dahulu.';
+
+  @override
+  String get cat_transfer => 'Transfer';
+
+  @override
+  String get transferTitle => 'Transfer';
+
+  @override
+  String get transferOutTitle => 'Transfer keluar';
+
+  @override
+  String get transferInTitle => 'Transfer masuk';
+
+  @override
+  String get transferFromLabel => 'Dari';
+
+  @override
+  String get transferToLabel => 'Ke';
+
+  @override
+  String get transferNoteLabel => 'Catatan';
+
+  @override
+  String get transferNoteHint => 'Opsional';
+
+  @override
+  String get transferSave => 'Simpan transfer';
+
+  @override
+  String get transferSaved => 'Transfer tersimpan';
+
+  @override
+  String get transferSameWallet => 'Pilih dua dompet yang berbeda.';
+
+  @override
+  String get transferInsufficient => 'Saldo dompet sumber tidak cukup.';
+
+  @override
+  String get transferSwap => 'Tukar dompet';
+
+  @override
+  String get statisticsTitle => 'Statistik';
+
+  @override
+  String get statisticsNet => 'Bersih bulan ini';
+
+  @override
+  String get statisticsByCategory => 'Pengeluaran per kategori';
+
+  @override
+  String get statisticsByCategoryEmpty => 'Belum ada pengeluaran bulan ini.';
+
+  @override
+  String get statisticsDaily => 'Pengeluaran harian';
+
+  @override
+  String get statisticsDailyEmpty =>
+      'Grafik akan muncul setelah kamu mencatat transaksi.';
+
+  @override
+  String statisticsPeakDay(String day, String amount) {
+    return 'Hari tertinggi: $day · $amount';
+  }
+
+  @override
+  String get statisticsNoSpending => 'Belum ada pengeluaran tercatat.';
+
+  @override
+  String statisticsAveragePerDay(String amount) {
+    return 'Rata-rata per hari aktif: $amount';
+  }
+
+  @override
+  String statisticsTransactionCount(int count) {
+    return '$count transaksi';
+  }
+
+  @override
+  String get quickAddMore => 'Lainnya';
+
+  @override
+  String get statisticsSpending => 'Pengeluaran';
 }

@@ -37,6 +37,9 @@ class EntryCard extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
     final bool income = entry.kind == kindIncome;
+    final bool transferIn = entry.kind == kindTransferIn;
+    final bool transfer = isTransferKind(entry.kind);
+    final bool positive = income || transferIn;
     final bool voided = entry.voidedAt != null;
     final double factor = MediaQuery.textScalerOf(context).scale(14) / 14;
     final String title = localizedSeedText(l10n, entry.title);
@@ -47,26 +50,36 @@ class EntryCard extends StatelessWidget {
     final String subtitle = '$category • $walletName • $time';
     final String amountText = privacy
         ? l10n.amountMasked
-        : income
+        : positive
         ? Money.format(entry.amountMinor, languageCode, showPlus: true)
         : Money.format(-entry.amountMinor, languageCode);
     final Color amountColor = voided
         ? colors.muted
         : income
         ? colors.good
+        : transferIn
+        ? colors.brand
         : colors.ink;
 
     final Widget leading = Container(
       width: 44,
       height: 44,
       decoration: BoxDecoration(
-        color: income ? colors.goodSoft : colors.soft,
+        color: income
+            ? colors.goodSoft
+            : transfer
+            ? colors.tint
+            : colors.soft,
         shape: BoxShape.circle,
       ),
       child: Icon(
         categoryIcon(entry.category),
         size: 21,
-        color: income ? colors.good : colors.ink,
+        color: income
+            ? colors.good
+            : transfer
+            ? colors.brand
+            : colors.ink,
       ),
     );
 

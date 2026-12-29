@@ -245,15 +245,15 @@
   "agendaTitleRequired": "Nama agenda wajib diisi.",
   "agendaWalletMissing": "Dompet untuk agenda ini tidak ditemukan.",
   "quickAddTitle": "Tambah cepat",
-  "quickAddAiHint": "Tulis atau tanya apa saja ke Ori…",
+  "quickAddAiHint": "Coba “kopi 25rb” atau “gaji 5jt”",
   "quickAddTabType": "Ketik",
   "quickAddTabVoice": "Suara",
   "quickAddTabScan": "Pindai",
   "quickAddTabManual": "Manual",
   "quickAddManualHint": "Pilih jenis catatan di bawah.",
-  "quickAddVoiceUnavailable": "Input suara belum aktif di tahap ini. Gunakan Manual atau Ketik.",
-  "quickAddScanUnavailable": "Pindai struk belum aktif di tahap ini. Gunakan Manual atau Ketik.",
-  "quickAddAiUnavailable": "Asisten AI baru tersambung pada tahap berikutnya. Untuk sekarang, catat transaksi lewat Manual.",
+  "quickAddVoiceUnavailable": "Input suara belum tersedia. Gunakan Ketik atau Manual.",
+  "quickAddScanUnavailable": "Pemindaian struk belum tersedia. Gunakan Ketik atau Manual.",
+  "quickAddAiUnavailable": "Nominal tidak ditemukan di teks itu. Tambahkan nominal, misalnya “kopi 25rb”.",
   "quickAddExpense": "Pengeluaran",
   "quickAddIncome": "Pemasukan",
   "quickAddTransfer": "Transfer",
@@ -504,5 +504,54 @@
   "errorAgendaLinkedEntry": "Transaksi ini sudah tertaut ke agenda.",
   "errorAgendaNotRunning": "Agenda belum dimulai atau sudah selesai.",
   "errorExistingEntryInvalid": "Transaksi yang ditautkan harus pengeluaran di hari yang sama dari dompet agenda.",
-  "errorNoWalletForAgenda": "Pilih dompet untuk agenda ini terlebih dahulu."
+  "errorNoWalletForAgenda": "Pilih dompet untuk agenda ini terlebih dahulu.",
+  "cat_transfer": "Transfer",
+  "transferTitle": "Transfer",
+  "transferOutTitle": "Transfer keluar",
+  "transferInTitle": "Transfer masuk",
+  "transferFromLabel": "Dari",
+  "transferToLabel": "Ke",
+  "transferNoteLabel": "Catatan",
+  "transferNoteHint": "Opsional",
+  "transferSave": "Simpan transfer",
+  "transferSaved": "Transfer tersimpan",
+  "transferSameWallet": "Pilih dua dompet yang berbeda.",
+  "transferInsufficient": "Saldo dompet sumber tidak cukup.",
+  "transferSwap": "Tukar dompet",
+  "statisticsTitle": "Statistik",
+  "statisticsNet": "Bersih bulan ini",
+  "statisticsByCategory": "Pengeluaran per kategori",
+  "statisticsByCategoryEmpty": "Belum ada pengeluaran bulan ini.",
+  "statisticsDaily": "Pengeluaran harian",
+  "statisticsDailyEmpty": "Grafik akan muncul setelah kamu mencatat transaksi.",
+  "statisticsPeakDay": "Hari tertinggi: {day} · {amount}",
+  "@statisticsPeakDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statisticsNoSpending": "Belum ada pengeluaran tercatat.",
+  "statisticsAveragePerDay": "Rata-rata per hari aktif: {amount}",
+  "@statisticsAveragePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "statisticsTransactionCount": "{count} transaksi",
+  "@statisticsTransactionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickAddMore": "Lainnya",
+  "statisticsSpending": "Pengeluaran"
 }

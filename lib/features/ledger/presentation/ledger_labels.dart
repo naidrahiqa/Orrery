@@ -32,6 +32,8 @@ String localizedCategory(AppLocalizations l10n, String key) {
       return l10n.cat_gift;
     case 'cat_investment':
       return l10n.cat_investment;
+    case transferCategory:
+      return l10n.cat_transfer;
     default:
       return key;
   }
@@ -71,6 +73,10 @@ String localizedSeedText(AppLocalizations l10n, String raw) {
       return l10n.seed_tx_snack;
     case '@seed:tx_salary':
       return l10n.seed_tx_salary;
+    case '@transfer:out':
+      return l10n.transferOutTitle;
+    case '@transfer:in':
+      return l10n.transferInTitle;
     default:
       return raw;
   }
@@ -100,6 +106,8 @@ IconData categoryIcon(String key) {
       return Icons.card_giftcard_rounded;
     case 'cat_investment':
       return Icons.trending_up_rounded;
+    case transferCategory:
+      return Icons.swap_horiz_rounded;
     default:
       return Icons.category_rounded;
   }

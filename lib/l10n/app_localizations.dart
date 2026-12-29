@@ -926,7 +926,7 @@ abstract class AppLocalizations {
   /// No description provided for @quickAddAiHint.
   ///
   /// In en, this message translates to:
-  /// **'Type or ask Ori anything…'**
+  /// **'Try “coffee 25k” or “salary 5m”'**
   String get quickAddAiHint;
 
   /// No description provided for @quickAddTabType.
@@ -962,19 +962,19 @@ abstract class AppLocalizations {
   /// No description provided for @quickAddVoiceUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Voice input isn’t active in this phase yet. Use Manual or Type.'**
+  /// **'Voice input isn’t available yet. Use Type or Manual.'**
   String get quickAddVoiceUnavailable;
 
   /// No description provided for @quickAddScanUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Receipt scanning isn’t active in this phase yet. Use Manual or Type.'**
+  /// **'Receipt scanning isn’t available yet. Use Type or Manual.'**
   String get quickAddScanUnavailable;
 
   /// No description provided for @quickAddAiUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'The AI assistant connects in a later phase. For now, record transactions through Manual.'**
+  /// **'I couldn’t find an amount in that text. Add one, like “coffee 25k”.'**
   String get quickAddAiUnavailable;
 
   /// No description provided for @quickAddExpense.
@@ -1952,6 +1952,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose a wallet for this agenda first.'**
   String get errorNoWalletForAgenda;
+
+  /// No description provided for @cat_transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get cat_transfer;
+
+  /// No description provided for @transferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transferTitle;
+
+  /// No description provided for @transferOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer out'**
+  String get transferOutTitle;
+
+  /// No description provided for @transferInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer in'**
+  String get transferInTitle;
+
+  /// No description provided for @transferFromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get transferFromLabel;
+
+  /// No description provided for @transferToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get transferToLabel;
+
+  /// No description provided for @transferNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get transferNoteLabel;
+
+  /// No description provided for @transferNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get transferNoteHint;
+
+  /// No description provided for @transferSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save transfer'**
+  String get transferSave;
+
+  /// No description provided for @transferSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer saved'**
+  String get transferSaved;
+
+  /// No description provided for @transferSameWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different wallets.'**
+  String get transferSameWallet;
+
+  /// No description provided for @transferInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'The source wallet doesn’t have enough balance.'**
+  String get transferInsufficient;
+
+  /// No description provided for @transferSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap wallets'**
+  String get transferSwap;
+
+  /// No description provided for @statisticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get statisticsTitle;
+
+  /// No description provided for @statisticsNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net this month'**
+  String get statisticsNet;
+
+  /// No description provided for @statisticsByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get statisticsByCategory;
+
+  /// No description provided for @statisticsByCategoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending recorded this month yet.'**
+  String get statisticsByCategoryEmpty;
+
+  /// No description provided for @statisticsDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily spending'**
+  String get statisticsDaily;
+
+  /// No description provided for @statisticsDailyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending bars will appear once you record a transaction.'**
+  String get statisticsDailyEmpty;
+
+  /// No description provided for @statisticsPeakDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest day: {day} · {amount}'**
+  String statisticsPeakDay(String day, String amount);
+
+  /// No description provided for @statisticsNoSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending recorded yet.'**
+  String get statisticsNoSpending;
+
+  /// No description provided for @statisticsAveragePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Average per active day: {amount}'**
+  String statisticsAveragePerDay(String amount);
+
+  /// No description provided for @statisticsTransactionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} transactions'**
+  String statisticsTransactionCount(int count);
+
+  /// No description provided for @quickAddMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get quickAddMore;
+
+  /// No description provided for @statisticsSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get statisticsSpending;
 }
 
 class _AppLocalizationsDelegate

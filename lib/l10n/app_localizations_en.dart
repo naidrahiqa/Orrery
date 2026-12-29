@@ -458,7 +458,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickAddTitle => 'Quick add';
 
   @override
-  String get quickAddAiHint => 'Type or ask Ori anything…';
+  String get quickAddAiHint => 'Try “coffee 25k” or “salary 5m”';
 
   @override
   String get quickAddTabType => 'Type';
@@ -477,15 +477,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickAddVoiceUnavailable =>
-      'Voice input isn’t active in this phase yet. Use Manual or Type.';
+      'Voice input isn’t available yet. Use Type or Manual.';
 
   @override
   String get quickAddScanUnavailable =>
-      'Receipt scanning isn’t active in this phase yet. Use Manual or Type.';
+      'Receipt scanning isn’t available yet. Use Type or Manual.';
 
   @override
   String get quickAddAiUnavailable =>
-      'The AI assistant connects in a later phase. For now, record transactions through Manual.';
+      'I couldn’t find an amount in that text. Add one, like “coffee 25k”.';
 
   @override
   String get quickAddExpense => 'Expense';
@@ -1009,4 +1009,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorNoWalletForAgenda => 'Choose a wallet for this agenda first.';
+
+  @override
+  String get cat_transfer => 'Transfer';
+
+  @override
+  String get transferTitle => 'Transfer';
+
+  @override
+  String get transferOutTitle => 'Transfer out';
+
+  @override
+  String get transferInTitle => 'Transfer in';
+
+  @override
+  String get transferFromLabel => 'From';
+
+  @override
+  String get transferToLabel => 'To';
+
+  @override
+  String get transferNoteLabel => 'Note';
+
+  @override
+  String get transferNoteHint => 'Optional';
+
+  @override
+  String get transferSave => 'Save transfer';
+
+  @override
+  String get transferSaved => 'Transfer saved';
+
+  @override
+  String get transferSameWallet => 'Choose two different wallets.';
+
+  @override
+  String get transferInsufficient =>
+      'The source wallet doesn’t have enough balance.';
+
+  @override
+  String get transferSwap => 'Swap wallets';
+
+  @override
+  String get statisticsTitle => 'Statistics';
+
+  @override
+  String get statisticsNet => 'Net this month';
+
+  @override
+  String get statisticsByCategory => 'Spending by category';
+
+  @override
+  String get statisticsByCategoryEmpty =>
+      'No spending recorded this month yet.';
+
+  @override
+  String get statisticsDaily => 'Daily spending';
+
+  @override
+  String get statisticsDailyEmpty =>
+      'Spending bars will appear once you record a transaction.';
+
+  @override
+  String statisticsPeakDay(String day, String amount) {
+    return 'Highest day: $day · $amount';
+  }
+
+  @override
+  String get statisticsNoSpending => 'No spending recorded yet.';
+
+  @override
+  String statisticsAveragePerDay(String amount) {
+    return 'Average per active day: $amount';
+  }
+
+  @override
+  String statisticsTransactionCount(int count) {
+    return '$count transactions';
+  }
+
+  @override
+  String get quickAddMore => 'More';
+
+  @override
+  String get statisticsSpending => 'Spending';
 }

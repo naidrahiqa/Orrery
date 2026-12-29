@@ -111,9 +111,9 @@ class _DailyBudgetDialogState extends State<_DailyBudgetDialog> {
       title: l10n.homeBudgetSetTitle,
       icon: Icons.savings_rounded,
       actions: <Widget>[
-        TextButton(
+        OrreryGhostButton(
+          label: l10n.actionCancel,
           onPressed: _busy ? null : () => Navigator.of(context).pop(),
-          child: Text(l10n.actionCancel),
         ),
         OrreryPrimaryButton(
           label: l10n.actionSave,

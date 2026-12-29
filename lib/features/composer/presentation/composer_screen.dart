@@ -14,6 +14,7 @@ import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
 import '../../../design_system/widgets/orrery_inputs.dart';
+import '../../../design_system/widgets/orrery_keypad.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
@@ -24,6 +25,7 @@ import '../../ledger/domain/ledger_exceptions.dart';
 import '../../ledger/domain/ledger_math.dart';
 import '../../ledger/domain/ledger_snapshot.dart';
 import '../../ledger/presentation/ledger_labels.dart';
+import '../domain/quick_entry_parser.dart';
 
 enum _ComposerError {
   amountRequired,
@@ -35,9 +37,10 @@ enum _ComposerError {
 }
 
 class ComposerScreen extends ConsumerStatefulWidget {
-  const ComposerScreen({super.key, required this.kind});
+  const ComposerScreen({super.key, required this.kind, this.initialDraft});
 
   final String kind;
+  final QuickEntryDraft? initialDraft;
 
   @override
   ConsumerState<ComposerScreen> createState() => _ComposerScreenState();
@@ -68,7 +71,22 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
   @override
   void initState() {
     super.initState();
-    _category = _categories.first;
+    final QuickEntryDraft? draft = widget.initialDraft;
+    if (draft == null) {
+      _category = _categories.first;
+      return;
+    }
+    final int whole = draft.amountMinor ~/ Money.minorPerMajor;
+    if (whole > 0) {
+      _digits = whole.toString();
+      if (_digits.length > Money.maxWholeDigits) {
+        _digits = _digits.substring(0, Money.maxWholeDigits);
+      }
+    }
+    _title.text = draft.title;
+    _category = _categories.contains(draft.category)
+        ? draft.category
+        : _categories.first;
   }
 
   @override
@@ -244,9 +262,9 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
         title: l10n.composerDuplicateTitle,
         icon: Icons.content_copy_rounded,
         actions: <Widget>[
-          TextButton(
+          OrreryGhostButton(
+            label: l10n.actionCancel,
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.actionCancel),
           ),
           OrreryPrimaryButton(
             label: l10n.composerSaveAnyway,
@@ -877,78 +895,21 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                           Center(
                             child: ConstrainedBox(
                               constraints: const BoxConstraints(maxWidth: 600),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20,
+                              child: Container(
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 12,
                                 ),
-                                child: Column(
-                                  children: <Widget>[
-                                    for (final List<String> row
-                                        in const <List<String>>[
-                                          <String>['1', '2', '3'],
-                                          <String>['4', '5', '6'],
-                                          <String>['7', '8', '9'],
-                                          <String>['00', '0', 'delete'],
-                                        ])
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          bottom: 6,
-                                        ),
-                                        child: Row(
-                                          children: <Widget>[
-                                            for (
-                                              int i = 0;
-                                              i < row.length;
-                                              i++
-                                            ) ...<Widget>[
-                                              if (i > 0)
-                                                const SizedBox(width: 8),
-                                              Expanded(
-                                                child: SizedBox(
-                                                  height: idealKey,
-                                                  child: row[i] == 'delete'
-                                                      ? _KeypadKey(
-                                                          key: const ValueKey(
-                                                            'keypad-delete',
-                                                          ),
-                                                          semanticLabel: l10n
-                                                              .composerKeyDelete,
-                                                          onTap: _deleteKey,
-                                                          child: Icon(
-                                                            Icons
-                                                                .backspace_outlined,
-                                                            size: 22,
-                                                            color: colors.ink,
-                                                          ),
-                                                        )
-                                                      : _KeypadKey(
-                                                          key: ValueKey(
-                                                            'keypad-${row[i]}',
-                                                          ),
-                                                          semanticLabel: row[i],
-                                                          onTap: () =>
-                                                              _appendKey(
-                                                                row[i],
-                                                              ),
-                                                          child: FittedBox(
-                                                            fit: BoxFit
-                                                                .scaleDown,
-                                                            child: Text(
-                                                              row[i],
-                                                              style:
-                                                                  OrreryTypography.keypad(
-                                                                    colors.ink,
-                                                                  ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                ),
-                                              ),
-                                            ],
-                                          ],
-                                        ),
-                                      ),
-                                  ],
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: colors.surface,
+                                  borderRadius: BorderRadius.circular(28),
+                                  border: Border.all(color: colors.outline),
+                                ),
+                                child: OrreryKeypad(
+                                  keyHeight: idealKey,
+                                  onKey: _appendKey,
+                                  onDelete: _deleteKey,
+                                  deleteLabel: l10n.composerKeyDelete,
                                 ),
                               ),
                             ),
@@ -1034,38 +995,6 @@ class _CategoryCircle extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _KeypadKey extends StatelessWidget {
-  const _KeypadKey({
-    super.key,
-    required this.semanticLabel,
-    required this.onTap,
-    required this.child,
-  });
-
-  final String semanticLabel;
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final OrreryColors colors = context.colors;
-    return OrreryPressable(
-      onTap: onTap,
-      semanticLabel: semanticLabel,
-      pressedScale: 0.94,
-      child: Container(
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: colors.outline),
-        ),
-        alignment: Alignment.center,
-        child: child,
       ),
     );
   }

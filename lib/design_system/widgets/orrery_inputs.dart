@@ -50,7 +50,7 @@ class OrreryTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return TextField(
+    final Widget field = TextField(
       key: fieldKey,
       controller: controller,
       focusNode: focusNode,
@@ -66,7 +66,6 @@ class OrreryTextField extends StatelessWidget {
       style: OrreryTypography.body(colors.ink),
       cursorColor: colors.brand,
       decoration: InputDecoration(
-        labelText: label,
         hintText: hint,
         errorText: errorText,
         prefixText: prefixText,
@@ -74,6 +73,149 @@ class OrreryTextField extends StatelessWidget {
         suffixIcon: suffix,
         errorMaxLines: 3,
         counterText: '',
+      ),
+    );
+    final String? fieldLabel = label;
+    if (fieldLabel == null || fieldLabel.isEmpty) return field;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 6),
+          child: Text(
+            fieldLabel,
+            style: OrreryTypography.labelSmall(colors.muted),
+          ),
+        ),
+        field,
+      ],
+    );
+  }
+}
+
+/// One selectable row in [OrreryOptionList].
+class OrreryOption<T> {
+  const OrreryOption({required this.value, required this.label, this.key});
+
+  final T value;
+  final String label;
+  final Key? key;
+}
+
+/// Vertical single-choice list used on settings screens. Every option gets the
+/// same row geometry, so choices never wrap into lopsided chip rows and long
+/// labels stay readable at 2× text.
+class OrreryOptionList<T> extends StatelessWidget {
+  const OrreryOptionList({
+    super.key,
+    required this.options,
+    required this.selected,
+    required this.onChanged,
+    this.enabled = true,
+  });
+
+  final List<OrreryOption<T>> options;
+  final T selected;
+  final ValueChanged<T>? onChanged;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final OrreryColors colors = context.colors;
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: colors.soft,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          for (int i = 0; i < options.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(height: 3),
+            _OptionRow<T>(
+              key: options[i].key,
+              option: options[i],
+              selected: options[i].value == selected,
+              enabled: enabled,
+              onTap: onChanged == null
+                  ? null
+                  : () => onChanged!(options[i].value),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _OptionRow<T> extends StatelessWidget {
+  const _OptionRow({
+    super.key,
+    required this.option,
+    required this.selected,
+    required this.enabled,
+    required this.onTap,
+  });
+
+  final OrreryOption<T> option;
+  final bool selected;
+  final bool enabled;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final OrreryColors colors = context.colors;
+    final bool active = enabled && onTap != null;
+    final Color fg = selected
+        ? (active ? colors.brand : colors.muted)
+        : colors.ink;
+    return Semantics(
+      button: true,
+      selected: selected,
+      enabled: active,
+      label: option.label,
+      excludeSemantics: true,
+      child: OrreryPressable(
+        onTap: active ? onTap : null,
+        enabled: active,
+        semanticLabel: option.label,
+        pressedScale: 0.985,
+        child: AnimatedContainer(
+          duration: OrreryMotion.of(context, OrreryMotion.fast),
+          curve: OrreryMotion.enterCurve,
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? colors.tint : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(option.label, style: OrreryTypography.label(fg)),
+              ),
+              const SizedBox(width: 10),
+              AnimatedContainer(
+                duration: OrreryMotion.of(context, OrreryMotion.fast),
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  color: selected ? colors.brand : Colors.transparent,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: selected ? colors.brand : colors.outline,
+                    width: 1.6,
+                  ),
+                ),
+                child: selected
+                    ? Icon(Icons.check_rounded, size: 15, color: colors.onBrand)
+                    : null,
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

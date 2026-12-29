@@ -9,6 +9,7 @@ import '../../../design_system/widgets/orrery_inputs.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../composer/domain/quick_entry_parser.dart';
 import '../../ledger/presentation/budget_dialogs.dart';
 
 enum _QuickTab { type, voice, scan, manual }
@@ -38,11 +39,27 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
     setState(() => _aiNotice = true);
   }
 
+  void _submitTyped() {
+    final QuickEntryDraft? draft = QuickEntryParser.parse(_aiController.text);
+    if (draft == null) {
+      _showAiNotice();
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+    context.pushReplacement('/compose/${draft.kind}', extra: draft);
+  }
+
   void _openComposer(String kind) {
     // Dismiss any stale snackbar (for example “Expense saved · Undo”) before
     // the composer mounts, so it can never sit on top of the custom keypad.
     ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
     context.pushReplacement('/compose/$kind');
+  }
+
+  void _openTransfer() {
+    ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+    context.pushReplacement('/transfer');
   }
 
   void _goBranch(String location) {
@@ -97,10 +114,10 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
               fieldKey: const Key('quick-add-ai-field'),
               hint: l10n.quickAddAiHint,
               textInputAction: TextInputAction.send,
-              onSubmitted: (_) => _showAiNotice(),
+              onSubmitted: (_) => _submitTyped(),
               suffix: IconButton(
                 tooltip: l10n.oriSend,
-                onPressed: _showAiNotice,
+                onPressed: _submitTyped,
                 icon: Icon(Icons.arrow_upward_rounded, color: colors.brand),
               ),
             ),
@@ -133,70 +150,90 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                   MediaQuery.textScalerOf(context).scale(14) / 14;
               final bool singleColumn =
                   factor >= 1.5 || constraints.maxWidth < 300;
-              final double width = singleColumn
-                  ? constraints.maxWidth
-                  : (constraints.maxWidth - 10) / 2;
-              return Wrap(
-                spacing: 10,
-                runSpacing: 10,
+              final List<Widget> tiles = <Widget>[
+                _ActionTile(
+                  label: l10n.quickAddExpense,
+                  icon: Icons.north_east_rounded,
+                  background: colors.peach,
+                  iconColor: colors.bad,
+                  semanticLabel: l10n.quickAddExpense,
+                  onTap: () => _openComposer('expense'),
+                ),
+                _ActionTile(
+                  label: l10n.quickAddIncome,
+                  icon: Icons.south_west_rounded,
+                  background: colors.mint,
+                  iconColor: colors.good,
+                  semanticLabel: l10n.quickAddIncome,
+                  onTap: () => _openComposer('income'),
+                ),
+                _ActionTile(
+                  label: l10n.quickAddTransfer,
+                  icon: Icons.swap_horiz_rounded,
+                  background: colors.tint,
+                  iconColor: colors.brand,
+                  semanticLabel: l10n.quickAddTransfer,
+                  onTap: _openTransfer,
+                ),
+                _ActionTile(
+                  label: l10n.quickAddAgenda,
+                  icon: Icons.event_available_rounded,
+                  background: colors.sky,
+                  iconColor: colors.brand,
+                  semanticLabel: l10n.quickAddAgenda,
+                  onTap: () => _goBranch('/agenda'),
+                ),
+                _ActionTile(
+                  label: l10n.quickAddInvestment,
+                  icon: Icons.pie_chart_rounded,
+                  background: colors.mint,
+                  iconColor: colors.good,
+                  soonLabel: l10n.comingSoonBadge,
+                  semanticLabel: l10n.quickAddInvestment,
+                  onTap: () => _comingSoon(l10n.quickAddInvestment),
+                ),
+                _ActionTile(
+                  label: l10n.quickAddTradingJournal,
+                  icon: Icons.menu_book_rounded,
+                  background: colors.tint,
+                  iconColor: colors.brand,
+                  soonLabel: l10n.comingSoonBadge,
+                  semanticLabel: l10n.quickAddTradingJournal,
+                  onTap: () => _comingSoon(l10n.quickAddTradingJournal),
+                ),
+              ];
+              if (singleColumn) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    for (int i = 0; i < tiles.length; i++)
+                      Padding(
+                        padding: EdgeInsets.only(
+                          bottom: i == tiles.length - 1 ? 0 : 10,
+                        ),
+                        child: tiles[i],
+                      ),
+                  ],
+                );
+              }
+              return Column(
                 children: <Widget>[
-                  _ActionTile(
-                    width: width,
-                    label: l10n.quickAddExpense,
-                    icon: Icons.north_east_rounded,
-                    background: colors.peach,
-                    iconColor: colors.bad,
-                    semanticLabel: l10n.quickAddExpense,
-                    onTap: () => _openComposer('expense'),
-                  ),
-                  _ActionTile(
-                    width: width,
-                    label: l10n.quickAddIncome,
-                    icon: Icons.south_west_rounded,
-                    background: colors.mint,
-                    iconColor: colors.good,
-                    semanticLabel: l10n.quickAddIncome,
-                    onTap: () => _openComposer('income'),
-                  ),
-                  _ActionTile(
-                    width: width,
-                    label: l10n.quickAddTransfer,
-                    icon: Icons.swap_horiz_rounded,
-                    background: colors.tint,
-                    iconColor: colors.brand,
-                    soonLabel: l10n.comingSoonBadge,
-                    semanticLabel: l10n.quickAddTransfer,
-                    onTap: () => _comingSoon(l10n.quickAddTransfer),
-                  ),
-                  _ActionTile(
-                    width: width,
-                    label: l10n.quickAddAgenda,
-                    icon: Icons.event_available_rounded,
-                    background: colors.sky,
-                    iconColor: colors.brand,
-                    semanticLabel: l10n.quickAddAgenda,
-                    onTap: () => _goBranch('/agenda'),
-                  ),
-                  _ActionTile(
-                    width: width,
-                    label: l10n.quickAddInvestment,
-                    icon: Icons.pie_chart_rounded,
-                    background: colors.mint,
-                    iconColor: colors.good,
-                    soonLabel: l10n.comingSoonBadge,
-                    semanticLabel: l10n.quickAddInvestment,
-                    onTap: () => _comingSoon(l10n.quickAddInvestment),
-                  ),
-                  _ActionTile(
-                    width: width,
-                    label: l10n.quickAddTradingJournal,
-                    icon: Icons.menu_book_rounded,
-                    background: colors.tint,
-                    iconColor: colors.brand,
-                    soonLabel: l10n.comingSoonBadge,
-                    semanticLabel: l10n.quickAddTradingJournal,
-                    onTap: () => _comingSoon(l10n.quickAddTradingJournal),
-                  ),
+                  for (int row = 0; row < tiles.length; row += 2)
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: row + 2 < tiles.length ? 10 : 0,
+                      ),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            Expanded(child: tiles[row]),
+                            const SizedBox(width: 10),
+                            Expanded(child: tiles[row + 1]),
+                          ],
+                        ),
+                      ),
+                    ),
                 ],
               );
             },
@@ -287,7 +324,6 @@ class _NoticeCard extends StatelessWidget {
 
 class _ActionTile extends StatelessWidget {
   const _ActionTile({
-    required this.width,
     required this.label,
     required this.icon,
     required this.background,
@@ -297,7 +333,6 @@ class _ActionTile extends StatelessWidget {
     this.soonLabel,
   });
 
-  final double width;
   final String label;
   final IconData icon;
   final Color background;
@@ -309,53 +344,50 @@ class _ActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return SizedBox(
-      width: width,
-      child: OrreryPressable(
-        onTap: onTap,
-        semanticLabel: soonLabel == null
-            ? semanticLabel
-            : '$semanticLabel, ${soonLabel!}',
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 78),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: background,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, size: 21, color: iconColor),
+    return OrreryPressable(
+      onTap: onTap,
+      semanticLabel: soonLabel == null
+          ? semanticLabel
+          : '$semanticLabel, ${soonLabel!}',
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 76),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: colors.surface,
+                shape: BoxShape.circle,
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    const SizedBox(height: 2),
-                    Text(label, style: OrreryTypography.cardTitle(colors.ink)),
-                    if (soonLabel != null) ...<Widget>[
-                      const SizedBox(height: 6),
-                      OrreryBadge(
-                        label: soonLabel!,
-                        background: colors.surface,
-                        foreground: colors.muted,
-                      ),
-                    ],
+              child: Icon(icon, size: 20, color: iconColor),
+            ),
+            const SizedBox(width: 9),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(label, style: OrreryTypography.cardTitle(colors.ink)),
+                  if (soonLabel != null) ...<Widget>[
+                    const SizedBox(height: 5),
+                    OrreryBadge(
+                      label: soonLabel!,
+                      background: colors.surface,
+                      foreground: colors.muted,
+                    ),
                   ],
-                ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

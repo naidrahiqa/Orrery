@@ -662,9 +662,9 @@ class _AddAgendaDialogState extends State<_AddAgendaDialog> {
       title: l10n.agendaAdd,
       icon: Icons.event_available_rounded,
       actions: <Widget>[
-        TextButton(
+        OrreryGhostButton(
+          label: l10n.actionCancel,
           onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-          child: Text(l10n.actionCancel),
         ),
         OrreryPrimaryButton(
           label: l10n.actionSave,

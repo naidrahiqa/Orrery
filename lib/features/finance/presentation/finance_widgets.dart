@@ -363,16 +363,14 @@ class FinanceShortcutTile extends StatelessWidget {
       onTap: onTap,
       semanticLabel: soonLabel == null ? label : '$label, $soonLabel',
       child: Container(
-        constraints: const BoxConstraints(minHeight: 92),
-        padding: const EdgeInsets.all(12),
+        constraints: const BoxConstraints(minHeight: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(color: colors.outline),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Row(
           children: <Widget>[
             Container(
               width: 38,
@@ -383,12 +381,24 @@ class FinanceShortcutTile extends StatelessWidget {
               ),
               child: Icon(icon, size: 20, color: iconColor),
             ),
-            const SizedBox(height: 8),
-            Text(label, style: OrreryTypography.label(colors.ink)),
-            if (soonLabel != null) ...<Widget>[
-              const SizedBox(height: 4),
-              Text(soonLabel!, style: OrreryTypography.caption(colors.muted)),
-            ],
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(label, style: OrreryTypography.label(colors.ink)),
+                  if (soonLabel != null) ...<Widget>[
+                    const SizedBox(height: 2),
+                    Text(
+                      soonLabel!,
+                      style: OrreryTypography.caption(colors.muted),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ],
         ),
       ),

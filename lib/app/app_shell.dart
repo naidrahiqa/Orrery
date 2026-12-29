@@ -115,16 +115,40 @@ class AppShell extends ConsumerWidget {
       );
     }
 
+    final OrreryColors colors = context.colors;
+    final double safeBottom = MediaQuery.paddingOf(context).bottom;
     return Scaffold(
-      backgroundColor: context.colors.bg,
+      backgroundColor: colors.bg,
       body: Stack(
         children: <Widget>[
           Positioned.fill(child: branch),
-          if (!keyboardOpen)
+          if (!keyboardOpen) ...<Widget>[
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 96 + safeBottom,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: const <double>[0, 0.45, 1],
+                      colors: <Color>[
+                        colors.bg.withValues(alpha: 0),
+                        colors.bg.withValues(alpha: 0.92),
+                        colors.bg,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
             Positioned(
               left: 12,
               right: 12,
-              bottom: 12 + MediaQuery.paddingOf(context).bottom,
+              bottom: 12 + safeBottom,
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 420),
@@ -137,6 +161,7 @@ class AppShell extends ConsumerWidget {
                 ),
               ),
             ),
+          ],
         ],
       ),
     );

@@ -249,34 +249,41 @@ class AgendaCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: OrreryCard(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         borderRadius: OrreryRadius.smallCard,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: <Widget>[
                 SizedBox(
-                  width: 50,
-                  child: Text(
-                    time,
-                    style: OrreryTypography.amountSmall(colors.ink),
+                  width: 48,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: <Widget>[
+                      Text(
+                        time,
+                        style: OrreryTypography.amountSmall(colors.ink),
+                      ),
+                      const SizedBox(height: 4),
+                      Container(
+                        width: 4,
+                        height: 26,
+                        decoration: BoxDecoration(
+                          color: stageColor,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(width: 8),
-                Container(
-                  width: 4,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: stageColor,
-                    borderRadius: BorderRadius.circular(99),
-                  ),
-                ),
-                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: <Widget>[
                       Text(
                         title,
@@ -307,42 +314,42 @@ class AgendaCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (agenda.stage == stagePlanned) ...<Widget>[
+                  const SizedBox(width: 8),
+                  OrreryPill(
+                    key: ValueKey<String>('agenda-start-${agenda.id}'),
+                    label: l10n.agendaStart,
+                    icon: Icons.play_arrow_rounded,
+                    background: colors.brand,
+                    foreground: colors.onBrand,
+                    onTap: busy ? null : onStart,
+                  ),
+                ],
               ],
             ),
-            if (actionRow) ...<Widget>[
+            if (actionRow && agenda.stage == stageRunning) ...<Widget>[
               const SizedBox(height: 12),
               Wrap(
                 alignment: WrapAlignment.end,
                 spacing: 8,
                 runSpacing: 8,
                 children: <Widget>[
-                  if (agenda.stage == stagePlanned)
-                    OrreryPill(
-                      key: ValueKey<String>('agenda-start-${agenda.id}'),
-                      label: l10n.agendaStart,
-                      icon: Icons.play_arrow_rounded,
-                      background: colors.brand,
-                      foreground: colors.onBrand,
-                      onTap: busy ? null : onStart,
-                    ),
-                  if (agenda.stage == stageRunning) ...<Widget>[
-                    OrreryPill(
-                      key: ValueKey<String>('agenda-pause-${agenda.id}'),
-                      label: l10n.agendaPause,
-                      icon: Icons.pause_rounded,
-                      background: colors.soft,
-                      foreground: colors.ink,
-                      onTap: busy ? null : onPause,
-                    ),
-                    OrreryPill(
-                      key: ValueKey<String>('agenda-complete-${agenda.id}'),
-                      label: l10n.agendaComplete,
-                      icon: Icons.check_rounded,
-                      background: colors.brand,
-                      foreground: colors.onBrand,
-                      onTap: busy ? null : onComplete,
-                    ),
-                  ],
+                  OrreryPill(
+                    key: ValueKey<String>('agenda-pause-${agenda.id}'),
+                    label: l10n.agendaPause,
+                    icon: Icons.pause_rounded,
+                    background: colors.soft,
+                    foreground: colors.ink,
+                    onTap: busy ? null : onPause,
+                  ),
+                  OrreryPill(
+                    key: ValueKey<String>('agenda-complete-${agenda.id}'),
+                    label: l10n.agendaComplete,
+                    icon: Icons.check_rounded,
+                    background: colors.brand,
+                    foreground: colors.onBrand,
+                    onTap: busy ? null : onComplete,
+                  ),
                 ],
               ),
             ],

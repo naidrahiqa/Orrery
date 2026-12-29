@@ -527,6 +527,88 @@ class LedgerRepository {
     return id;
   }
 
+  Future<String> recordTransfer({
+    required String fromWalletId,
+    required String toWalletId,
+    required int amountMinor,
+    required DateTime occurredAt,
+    String note = '',
+  }) async {
+    final String cleanNote = note.trim();
+    if (fromWalletId == toWalletId) {
+      throw const InvalidLedgerInputException('transfer requires two wallets');
+    }
+    if (amountMinor <= 0 || !Money.isValidMinor(amountMinor)) {
+      throw const InvalidLedgerInputException('invalid amount');
+    }
+    final DateTime now = clock();
+    final String groupId = newId('transfer');
+    final String outId = newId('entry');
+    final String inId = newId('entry');
+    final String source = '$transferSourcePrefix$groupId';
+    await _db.transaction(() async {
+      final Wallet? from =
+          await (_db.select(_db.wallets)..where(
+                (Wallets t) =>
+                    t.id.equals(fromWalletId) & t.archived.equals(false),
+              ))
+              .getSingleOrNull();
+      final Wallet? to =
+          await (_db.select(_db.wallets)..where(
+                (Wallets t) =>
+                    t.id.equals(toWalletId) & t.archived.equals(false),
+              ))
+              .getSingleOrNull();
+      if (from == null || to == null) {
+        throw const NotFoundLedgerException('wallet missing');
+      }
+      final List<Entry> entries = await _db.select(_db.entries).get();
+      final int balance = walletBalanceMinor(from, entries);
+      if (subtractMinor(balance, amountMinor) < 0) {
+        throw const InsufficientFundsException();
+      }
+      Future<void> insertLeg({
+        required String id,
+        required String walletId,
+        required String title,
+        required String kind,
+      }) async {
+        await _db
+            .into(_db.entries)
+            .insert(
+              EntriesCompanion.insert(
+                id: id,
+                walletId: walletId,
+                title: title,
+                category: transferCategory,
+                amountMinor: amountMinor,
+                kind: kind,
+                day: dayKey(occurredAt),
+                occurredAt: occurredAt,
+                note: Value<String>(cleanNote),
+                source: Value<String>(source),
+                createdAt: now,
+              ),
+            );
+      }
+
+      await insertLeg(
+        id: outId,
+        walletId: fromWalletId,
+        title: '@transfer:out',
+        kind: kindTransferOut,
+      );
+      await insertLeg(
+        id: inId,
+        walletId: toWalletId,
+        title: '@transfer:in',
+        kind: kindTransferIn,
+      );
+    });
+    await _publish();
+    return outId;
+  }
+
   Future<void> voidEntry(String entryId) async {
     final DateTime now = clock();
     bool changed = false;
@@ -543,6 +625,36 @@ class LedgerRepository {
       )..where((Settlements t) => t.entryId.equals(entryId))).get();
       if (linked.isNotEmpty) {
         throw const LinkedEntryException('entry linked to agenda');
+      }
+      if (isTransferSource(entry.source)) {
+        final List<Entry> pair = await (_db.select(
+          _db.entries,
+        )..where((Entries t) => t.source.equals(entry.source))).get();
+        final List<Entry> active = pair
+            .where((Entry e) => e.voidedAt == null)
+            .toList();
+        if (active.isEmpty) return;
+        // Reverse the incoming leg first: the destination wallet must still be
+        // able to give the credited amount back.
+        for (final Entry leg in active) {
+          if (leg.kind != kindTransferIn) continue;
+          final Wallet? wallet = await (_db.select(
+            _db.wallets,
+          )..where((Wallets t) => t.id.equals(leg.walletId))).getSingleOrNull();
+          if (wallet == null) {
+            throw const NotFoundLedgerException('wallet missing');
+          }
+          final List<Entry> entries = await _db.select(_db.entries).get();
+          final int balance = walletBalanceMinor(wallet, entries);
+          if (subtractMinor(balance, leg.amountMinor) < 0) {
+            throw const InsufficientFundsException();
+          }
+        }
+        await (_db.update(_db.entries)
+              ..where((Entries t) => t.source.equals(entry.source)))
+            .write(EntriesCompanion(voidedAt: Value<DateTime?>(now)));
+        changed = true;
+        return;
       }
       if (entry.kind == kindIncome) {
         final Wallet? wallet = await (_db.select(
@@ -574,6 +686,34 @@ class LedgerRepository {
         throw const NotFoundLedgerException('entry missing');
       }
       if (entry.voidedAt == null) return;
+      if (isTransferSource(entry.source)) {
+        final List<Entry> pair = await (_db.select(
+          _db.entries,
+        )..where((Entries t) => t.source.equals(entry.source))).get();
+        final List<Entry> voided = pair
+            .where((Entry e) => e.voidedAt != null)
+            .toList();
+        if (voided.isEmpty) return;
+        for (final Entry leg in voided) {
+          if (leg.kind != kindTransferOut) continue;
+          final Wallet? wallet = await (_db.select(
+            _db.wallets,
+          )..where((Wallets t) => t.id.equals(leg.walletId))).getSingleOrNull();
+          if (wallet == null) {
+            throw const NotFoundLedgerException('wallet missing');
+          }
+          final List<Entry> entries = await _db.select(_db.entries).get();
+          final int balance = walletBalanceMinor(wallet, entries);
+          if (subtractMinor(balance, leg.amountMinor) < 0) {
+            throw const InsufficientFundsException();
+          }
+        }
+        await (_db.update(_db.entries)
+              ..where((Entries t) => t.source.equals(entry.source)))
+            .write(EntriesCompanion(voidedAt: const Value<DateTime?>(null)));
+        changed = true;
+        return;
+      }
       if (entry.kind == kindExpense) {
         final Wallet? wallet = await (_db.select(
           _db.wallets,

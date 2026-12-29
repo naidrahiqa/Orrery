@@ -133,9 +133,9 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
         title: l10n.entryVoidConfirmTitle,
         icon: Icons.block_rounded,
         actions: <Widget>[
-          TextButton(
+          OrreryGhostButton(
+            label: l10n.actionCancel,
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.actionCancel),
           ),
           OrreryPrimaryButton(
             label: l10n.entryVoidConfirmYes,
@@ -194,15 +194,30 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
     final OrreryColors colors = context.colors;
     final Entry entry = widget.entry;
     final bool income = entry.kind == kindIncome;
+    final bool transferIn = entry.kind == kindTransferIn;
+    final bool transfer = isTransferKind(entry.kind);
+    final bool positive = income || transferIn;
     final bool voided = entry.voidedAt != null;
     final bool linked = widget.snapshot.isEntryLinked(entry.id);
     final Wallet? wallet = widget.snapshot.walletById(entry.walletId);
     final String walletName = wallet == null
         ? '-'
         : localizedSeedText(l10n, wallet.name);
+    Wallet? pairWallet;
+    if (isTransferSource(entry.source)) {
+      for (final Entry other in widget.snapshot.entries) {
+        if (other.id != entry.id && other.source == entry.source) {
+          pairWallet = widget.snapshot.walletById(other.walletId);
+          break;
+        }
+      }
+    }
+    final String pairWalletName = pairWallet == null
+        ? '-'
+        : localizedSeedText(l10n, pairWallet.name);
     final String amountText = widget.privacy
         ? l10n.amountMasked
-        : income
+        : positive
         ? Money.format(entry.amountMinor, widget.languageCode, showPlus: true)
         : Money.format(-entry.amountMinor, widget.languageCode);
     final double inset = OrreryLayout.horizontalInset(context);
@@ -255,12 +270,20 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
                             width: 46,
                             height: 46,
                             decoration: BoxDecoration(
-                              color: income ? colors.goodSoft : colors.soft,
+                              color: income
+                                  ? colors.goodSoft
+                                  : transfer
+                                  ? colors.tint
+                                  : colors.soft,
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
                               categoryIcon(entry.category),
-                              color: income ? colors.good : colors.ink,
+                              color: income
+                                  ? colors.good
+                                  : transfer
+                                  ? colors.brand
+                                  : colors.ink,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -298,6 +321,8 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
                                     ? colors.muted
                                     : income
                                     ? colors.good
+                                    : transferIn
+                                    ? colors.brand
                                     : colors.ink,
                               ).copyWith(
                                 decoration: voided
@@ -343,6 +368,13 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     children: <Widget>[
+                      if (pairWallet != null)
+                        _DetailRow(
+                          label: entry.kind == kindTransferOut
+                              ? l10n.transferToLabel
+                              : l10n.transferFromLabel,
+                          value: pairWalletName,
+                        ),
                       _DetailRow(
                         label: l10n.financeWalletType,
                         value: wallet == null

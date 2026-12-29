@@ -10,6 +10,17 @@ const String stageCancelled = 'cancelled';
 
 const String kindExpense = 'expense';
 const String kindIncome = 'income';
+const String kindTransferOut = 'transfer_out';
+const String kindTransferIn = 'transfer_in';
+const String transferCategory = 'cat_transfer';
+const String transferSourcePrefix = 'transfer:';
+
+/// Transfer legs are paired through `Entries.source` (`transfer:<groupId>`),
+/// so both legs stay linked without a schema migration.
+bool isTransferSource(String source) => source.startsWith(transferSourcePrefix);
+
+bool isTransferKind(String kind) =>
+    kind == kindTransferOut || kind == kindTransferIn;
 
 enum AgendaPaymentMode { newPayment, existing, none }
 
@@ -80,9 +91,9 @@ int walletBalanceMinor(Wallet wallet, Iterable<Entry> entries) {
   int balance = wallet.openingMinor;
   for (final Entry entry in entries) {
     if (entry.walletId != wallet.id || entry.voidedAt != null) continue;
-    if (entry.kind == kindIncome) {
+    if (entry.kind == kindIncome || entry.kind == kindTransferIn) {
       balance = addMinor(balance, entry.amountMinor);
-    } else if (entry.kind == kindExpense) {
+    } else if (entry.kind == kindExpense || entry.kind == kindTransferOut) {
       balance = subtractMinor(balance, entry.amountMinor);
     }
   }
@@ -273,6 +284,22 @@ Map<String, int> categoryTotalsMinor(Iterable<Entry> entries, DateTime month) {
   return <String, int>{
     for (final MapEntry<String, int> e in sorted) e.key: e.value,
   };
+}
+
+/// Per-day expense totals for [month], indexed by day − 1. Voided entries
+/// and transfers are ignored so the chart matches monthly spending totals.
+List<int> dailyExpenseTotalsMinor(Iterable<Entry> entries, DateTime month) {
+  final int days = DateTime(month.year, month.month + 1, 0).day;
+  final List<int> totals = List<int>.filled(days, 0);
+  final String prefix = monthKey(month);
+  for (final Entry entry in entries) {
+    if (entry.voidedAt != null) continue;
+    if (entry.kind != kindExpense || !entry.day.startsWith(prefix)) continue;
+    final int day = int.tryParse(entry.day.substring(8, 10)) ?? 0;
+    if (day < 1 || day > days) continue;
+    totals[day - 1] = addMinor(totals[day - 1], entry.amountMinor);
+  }
+  return totals;
 }
 
 /// Number of non-cancelled agendas that still need attention today.
