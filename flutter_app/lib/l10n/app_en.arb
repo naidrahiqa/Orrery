@@ -1,0 +1,508 @@
+{
+  "@@locale": "en",
+  "appName": "Orrery",
+  "navHome": "Home",
+  "navFinance": "Finance",
+  "navQuickAdd": "Quick add",
+  "navAgenda": "Agenda",
+  "navOri": "Ori",
+  "actionCancel": "Cancel",
+  "actionSave": "Save",
+  "actionClose": "Close",
+  "actionBack": "Back",
+  "actionUndo": "Undo",
+  "actionRetry": "Try again",
+  "actionSeeAll": "See all",
+  "actionDone": "Done",
+  "actionEdit": "Edit",
+  "actionDelete": "Delete",
+  "actionReset": "Reset",
+  "actionSearch": "Search",
+  "actionContinue": "Continue",
+  "actionAdd": "Add",
+  "actionStart": "Start",
+  "actionOpenSettings": "Appearance",
+  "actionDismiss": "Dismiss",
+  "amountHidden": "Amount hidden",
+  "privacyShow": "Show amounts",
+  "privacyHide": "Hide amounts",
+  "privacyOn": "Privacy on",
+  "loadingLabel": "Loading…",
+  "errorGeneric": "Something went wrong. Try again.",
+  "ledgerLoadError": "Couldn’t load your data.",
+  "comingSoonBadge": "Soon",
+  "featureUnavailable": "{feature} isn’t available in this phase yet.",
+  "@featureUnavailable": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "versionLabel": "Orrery V4 · version {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorning": "Good morning, {name}!",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Good afternoon, {name}!",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Good evening, {name}!",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingNight": "Good night, {name}!",
+  "@greetingNight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorningAnonymous": "Good morning!",
+  "greetingAfternoonAnonymous": "Good afternoon!",
+  "greetingEveningAnonymous": "Good evening!",
+  "greetingNightAnonymous": "Good night!",
+  "onboardingHeadline": "One place for your money and time.",
+  "onboardingBody": "Plan your daily budget, shape your schedule, and understand your habits with Ori.",
+  "onboardingSample": "Try sample data",
+  "onboardingLocal": "Start fresh",
+  "onboardingLocalHint": "Local data stays on this device. Sample data uses a separate database.",
+  "onboardingOffline": "No account · on-device data",
+  "onboardingAppearance": "Appearance",
+  "homeAvailableToday": "Available today",
+  "homeOfBudget": "From a budget of {amount}",
+  "@homeOfBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetUsage": "{month} • {amount} used",
+  "@homeBudgetUsage": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetPrompt": "Set a daily budget",
+  "homeBudgetSetTitle": "Set daily budget",
+  "homeBudgetSetBody": "Choose a daily spending limit. Ori subtracts today’s spending and active agenda reservations from it.",
+  "homeBudgetField": "Daily budget",
+  "homeBudgetInvalid": "The budget must be greater than zero.",
+  "homeAgendaProgress": "Agenda progress",
+  "homeAgendaDone": "{done} of {total} done",
+  "@homeAgendaDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWalletBalance": "Wallet balance",
+  "homeWalletEmpty": "No wallets yet",
+  "homeWalletAddPrompt": "Add a wallet",
+  "homeOriInsightRemaining": "Ori: {count} agendas left today.",
+  "@homeOriInsightRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOriInsightAllDone": "Ori: All agendas today are done.",
+  "homeOriInsightNoAgenda": "Ori: No agendas today yet.",
+  "homeTodayAgenda": "Today’s agenda",
+  "homeRecentTransactions": "Recent transactions",
+  "homeReorder": "Arrange home",
+  "homeReorderHint": "Hold and drag to change the order.",
+  "homeReorderReset": "Restore default order",
+  "homeEmptyTitle": "Start with your wallet",
+  "homeEmptyBody": "Add an opening balance so Orrery can calculate the money you have available.",
+  "homeTransactionsEmpty": "No transactions yet. Tap + to record your first one.",
+  "homeAgendaEmpty": "No agendas today yet.",
+  "sectionBudget": "Daily budget",
+  "sectionAgendaProgress": "Agenda progress",
+  "sectionWallet": "Wallet balance",
+  "sectionOri": "Ori insight",
+  "sectionTodayAgenda": "Today’s agenda",
+  "sectionRecent": "Recent transactions",
+  "cat_food": "Food",
+  "cat_transport": "Transport",
+  "cat_shopping": "Shopping",
+  "cat_bills": "Bills",
+  "cat_home": "Housing",
+  "cat_health": "Health",
+  "cat_fun": "Entertainment",
+  "cat_other": "Other",
+  "cat_salary": "Salary",
+  "cat_bonus": "Bonus",
+  "cat_gift": "Gift",
+  "cat_investment": "Investment",
+  "seed_wallet_cash": "Cash",
+  "seed_agenda_standup": "Morning standup",
+  "seed_agenda_review": "Design review",
+  "seed_agenda_report": "Send report",
+  "seed_agenda_kickoff": "Concept presentation",
+  "seed_agenda_dinner": "Dinner",
+  "seed_tx_breakfast": "Breakfast",
+  "seed_tx_monthly_groceries": "Monthly groceries",
+  "seed_tx_office_lunch": "Office lunch",
+  "seed_tx_rent": "House rent",
+  "seed_tx_fuel": "Fuel",
+  "seed_tx_public_transport": "Public transport",
+  "seed_tx_electricity": "Electricity bill",
+  "seed_tx_snack": "Snacks",
+  "seed_tx_salary": "Monthly salary",
+  "agendaTitle": "Agenda",
+  "agendaSummaryTitle": "Today’s summary",
+  "agendaProgressCount": "{done} of {total} done",
+  "@agendaProgressCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaStart": "Start",
+  "agendaPause": "Pause",
+  "agendaComplete": "Complete",
+  "agendaEmpty": "No agendas today yet.",
+  "agendaEmptyHint": "Add your first agenda for today.",
+  "agendaAdd": "Add agenda",
+  "agendaTitleLabel": "Agenda name",
+  "agendaTimeLabel": "Time (HH:mm)",
+  "agendaTimeInvalid": "Use the 24-hour format, for example 19:00.",
+  "agendaEstimateShort": "Estimate {amount}",
+  "@agendaEstimateShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaEstimateField": "Estimated cost",
+  "agendaWalletRequired": "Choose a wallet for an agenda with an estimate.",
+  "agendaWalletNone": "No wallet",
+  "agendaReserved": "Reserved {amount}",
+  "@agendaReserved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaStagePlanned": "Planned",
+  "agendaStageRunning": "In progress",
+  "agendaStageDone": "Done",
+  "agendaStageCancelled": "Cancelled",
+  "agendaModeNew": "Record actual spending",
+  "agendaPaymentTitle": "Complete agenda",
+  "agendaPaymentBody": "Record the actual spending for “{title}”.",
+  "@agendaPaymentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaActualLabel": "Actual amount",
+  "agendaUseExisting": "Link an expense you already recorded",
+  "agendaMarkDoneNoPay": "Complete without recording spending",
+  "agendaReserveNote": "Today’s budget reserves the estimated cost.",
+  "agendaRunningHint": "In progress",
+  "agendaTitleRequired": "Agenda name is required.",
+  "agendaWalletMissing": "The wallet for this agenda was not found.",
+  "quickAddTitle": "Quick add",
+  "quickAddAiHint": "Type or ask Ori anything…",
+  "quickAddTabType": "Type",
+  "quickAddTabVoice": "Voice",
+  "quickAddTabScan": "Scan",
+  "quickAddTabManual": "Manual",
+  "quickAddManualHint": "Choose the kind of record below.",
+  "quickAddVoiceUnavailable": "Voice input isn’t active in this phase yet. Use Manual or Type.",
+  "quickAddScanUnavailable": "Receipt scanning isn’t active in this phase yet. Use Manual or Type.",
+  "quickAddAiUnavailable": "The AI assistant connects in a later phase. For now, record transactions through Manual.",
+  "quickAddExpense": "Expense",
+  "quickAddIncome": "Income",
+  "quickAddTransfer": "Transfer",
+  "quickAddAgenda": "Agenda",
+  "quickAddInvestment": "Investment",
+  "quickAddTradingJournal": "Trading journal",
+  "quickAddHabit": "Habits",
+  "quickAddDebt": "Debt",
+  "quickAddSavings": "Savings",
+  "quickAddAskOri": "Ask Ori",
+  "quickAddUnavailableTitle": "{feature} is coming soon",
+  "@quickAddUnavailableTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddUnavailableBody": "This feature isn’t active in the current migration phase yet.",
+  "composerExpenseTitle": "Record expense",
+  "composerIncomeTitle": "Record income",
+  "composerAmountLabel": "Amount",
+  "composerTitleLabel": "What for?",
+  "composerTitleHint": "Transaction name",
+  "composerTitleRequired": "Transaction name is required.",
+  "composerAmountRequired": "Enter an amount greater than zero.",
+  "composerAmountTooLarge": "That amount is too large.",
+  "composerCategoryLabel": "Category",
+  "composerWalletLabel": "Wallet",
+  "composerDateLabel": "Date",
+  "composerMoreDetails": "More details",
+  "composerNoteLabel": "Note",
+  "composerNoteHint": "Optional",
+  "composerSaveExpense": "Save expense",
+  "composerSaveIncome": "Save income",
+  "composerKeyDelete": "Delete digit",
+  "composerSelectWallet": "Choose a wallet",
+  "composerNoWalletTitle": "No wallets yet",
+  "composerNoWalletBody": "Add a wallet in Finance first.",
+  "composerGoToFinance": "Open Finance",
+  "composerSavedExpense": "Expense saved",
+  "composerSavedIncome": "Income saved",
+  "composerDuplicateTitle": "This looks like a duplicate",
+  "composerDuplicateBody": "“{title}” for {amount} already exists today. Save it anyway?",
+  "@composerDuplicateBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "composerSaveAnyway": "Save anyway",
+  "composerInsufficient": "This wallet doesn’t have enough balance for that expense.",
+  "composerDatePick": "Pick a date",
+  "financeTitle": "Finance",
+  "financeTotalBalance": "Total balance",
+  "financeIncome": "Income",
+  "financeExpense": "Spending",
+  "financePeriodPrev": "Previous month",
+  "financePeriodNext": "Next month",
+  "financeCashflow": "Cash flow",
+  "financeShortcutTransfer": "Transfer",
+  "financeShortcutBudget": "Budget",
+  "financeShortcutStatistics": "Statistics",
+  "financeShortcutInvestments": "Investments",
+  "financeWallets": "Wallets",
+  "financeWalletCount": "Wallet {current} of {total}",
+  "@financeWalletCount": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "financeAddWallet": "Add wallet",
+  "financeWalletName": "Wallet name",
+  "financeWalletOpening": "Opening balance",
+  "financeWalletType": "Wallet type",
+  "financeWalletTypeBank": "Bank",
+  "financeWalletTypeEwallet": "E-wallet",
+  "financeWalletTypeCash": "Cash",
+  "financeWalletNameRequired": "Wallet name is required.",
+  "financeWalletOpeningInvalid": "Opening balance can’t be negative.",
+  "financeWalletOpeningTooLarge": "Opening balance is too large.",
+  "financeEmptyTitle": "No wallets yet",
+  "financeEmptyBody": "Add your first wallet to start recording.",
+  "financeNoTransactions": "No transactions this month yet.",
+  "financeSearchHint": "Search transactions…",
+  "financeSearchClear": "Clear search",
+  "financeSearchEmpty": "No matching transactions.",
+  "financeBucket1": "1–7",
+  "financeBucket2": "8–14",
+  "financeBucket3": "15–21",
+  "financeBucket4": "22–end",
+  "financeCashflowSemantics": "{bucket}: income {income}, spending {expense}",
+  "@financeCashflowSemantics": {
+    "placeholders": {
+      "bucket": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "entryDetailTitle": "Transaction details",
+  "entryVoidAction": "Void transaction",
+  "entryVoidedNote": "This transaction is voided and no longer counted in balances or budgets.",
+  "entryVoided": "Transaction voided",
+  "entryRestoreAction": "Restore transaction",
+  "entryRestored": "Transaction restored",
+  "entryVoidBlocked": "This transaction is linked to a completed agenda and can’t be voided here.",
+  "entryVoidConfirmTitle": "Void this transaction?",
+  "entryVoidConfirmBody": "It will no longer count toward your balances or budget.",
+  "entryVoidConfirmYes": "Yes, void it",
+  "oriTitle": "Ori",
+  "oriGreeting": "Hi, I’m Ori.",
+  "oriBody": "I help you understand your money and time. Ask anything, or pick one of the ideas below.",
+  "oriLocalMode": "Local mode · cloud AI off",
+  "oriPhaseNote": "Cloud conversations connect in a later phase. The insights below are calculated directly from the data on this device.",
+  "oriSuggestionBudget": "How much budget is left today?",
+  "oriSuggestionSpending": "Where did my money go this month?",
+  "oriSuggestionAgenda": "What’s my next agenda?",
+  "oriAskHint": "Ask Ori…",
+  "oriSend": "Send message",
+  "oriSpentToday": "Spent today",
+  "oriReserved": "Reserved",
+  "oriReplyBudget": "Today’s remaining budget is {amount} ({spent} spent, {reserved} reserved).",
+  "@oriReplyBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "reserved": {
+        "type": "String"
+      }
+    }
+  },
+  "oriReplySpending": "This month you have spent {amount}. The largest category is {category} ({categoryAmount}).",
+  "@oriReplySpending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "categoryAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "oriReplySpendingEmpty": "There is no spending recorded this month yet.",
+  "oriReplyAgenda": "Next agenda: {time} — {title}.",
+  "@oriReplyAgenda": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "oriReplyAgendaNone": "There are no agendas left today.",
+  "oriReplyFallback": "I can’t answer open questions without cloud AI yet. Today’s summary: {amount} available, {done} of {total} agendas done.",
+  "@oriReplyFallback": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "oriUserLabel": "You",
+  "oriAssistantLabel": "Ori",
+  "appearanceTitle": "Appearance",
+  "appearanceTheme": "Theme",
+  "themeSolar": "Solar",
+  "themeLunar": "Lunar",
+  "themeAmoled": "AMOLED",
+  "themeSystem": "Follow system",
+  "appearanceAccent": "Accent color",
+  "accentViolet": "Violet",
+  "accentOcean": "Ocean",
+  "accentForest": "Forest",
+  "accentOrange": "Orange",
+  "appearanceDynamicColor": "Dynamic color",
+  "appearanceDynamicUnsupported": "Not supported on this device",
+  "appearanceLanguage": "Language",
+  "languageSystem": "Follow system",
+  "languageIndonesian": "Bahasa Indonesia",
+  "languageEnglish": "English",
+  "appearanceMotion": "Motion",
+  "motionFull": "Full",
+  "motionReduced": "Reduced",
+  "appearanceTextScale": "Text size",
+  "textScaleNormal": "Normal",
+  "textScaleLarge": "Large · 1.3×",
+  "textScaleExtraLarge": "Extra large · 1.6×",
+  "textScaleHuge": "Maximum · 2×",
+  "appearanceHaptics": "Haptics",
+  "hapticsOff": "Off",
+  "hapticsLight": "Light",
+  "hapticsFull": "Full",
+  "appearancePreview": "Live preview",
+  "amountMasked": "Rp••••••",
+  "budgetBreakdownTitle": "Budget breakdown",
+  "budgetSpentToday": "Spent today",
+  "budgetReserved": "Reserved for agendas",
+  "budgetAvailable": "Available",
+  "budgetEdit": "Change budget",
+  "entryVoidedBadge": "Voided",
+  "composerUndone": "Transaction undone",
+  "agendaEstimateInvalid": "Estimate must be a valid amount.",
+  "agendaNoExisting": "No matching expense from this wallet today.",
+  "agendaCompletedToast": "Agenda completed",
+  "oriReplyBudgetUnset": "You haven’t set a daily budget yet. Set one on Home to see what is available today.",
+  "walletColorLabel": "Card color",
+  "walletColorOcean": "Ocean",
+  "walletColorViolet": "Violet",
+  "walletColorForest": "Forest",
+  "walletColorSunset": "Sunset",
+  "composerDetailsOpen": "Hide details",
+  "homeReorderSection": "Section order",
+  "errorAgendaState": "The agenda changed. Reload and try again.",
+  "errorWalletNotFound": "Wallet not found.",
+  "errorEntryNotFound": "Transaction not found.",
+  "errorInvalidAmount": "That amount is not valid.",
+  "errorInvalidEntry": "The transaction details are incomplete.",
+  "errorAgendaLinkedEntry": "This transaction is already linked to an agenda.",
+  "errorAgendaNotRunning": "The agenda isn’t running or is already complete.",
+  "errorExistingEntryInvalid": "A linked transaction must be an expense on the same day from the agenda’s wallet.",
+  "errorNoWalletForAgenda": "Choose a wallet for this agenda first."
+}

@@ -1,0 +1,142 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../l10n/app_localizations.dart';
+import '../domain/ledger_exceptions.dart';
+import '../domain/ledger_math.dart';
+
+/// Localizes built-in category keys. User-created or unknown keys are shown
+/// untouched so custom names never disappear.
+String localizedCategory(AppLocalizations l10n, String key) {
+  switch (key) {
+    case 'cat_food':
+      return l10n.cat_food;
+    case 'cat_transport':
+      return l10n.cat_transport;
+    case 'cat_shopping':
+      return l10n.cat_shopping;
+    case 'cat_bills':
+      return l10n.cat_bills;
+    case 'cat_home':
+      return l10n.cat_home;
+    case 'cat_health':
+      return l10n.cat_health;
+    case 'cat_fun':
+      return l10n.cat_fun;
+    case 'cat_other':
+      return l10n.cat_other;
+    case 'cat_salary':
+      return l10n.cat_salary;
+    case 'cat_bonus':
+      return l10n.cat_bonus;
+    case 'cat_gift':
+      return l10n.cat_gift;
+    case 'cat_investment':
+      return l10n.cat_investment;
+    default:
+      return key;
+  }
+}
+
+/// Localizes sample-data titles stored with an `@seed:` prefix. Merchant
+/// names such as "Kopi Tuku" or "Gojek" are stored literally and shown as-is.
+String localizedSeedText(AppLocalizations l10n, String raw) {
+  switch (raw) {
+    case '@seed:agenda_standup':
+      return l10n.seed_agenda_standup;
+    case '@seed:agenda_review':
+      return l10n.seed_agenda_review;
+    case '@seed:agenda_report':
+      return l10n.seed_agenda_report;
+    case '@seed:agenda_kickoff':
+      return l10n.seed_agenda_kickoff;
+    case '@seed:agenda_dinner':
+      return l10n.seed_agenda_dinner;
+    case '@seed:wallet_cash':
+      return l10n.seed_wallet_cash;
+    case '@seed:tx_breakfast':
+      return l10n.seed_tx_breakfast;
+    case '@seed:tx_monthly_groceries':
+      return l10n.seed_tx_monthly_groceries;
+    case '@seed:tx_office_lunch':
+      return l10n.seed_tx_office_lunch;
+    case '@seed:tx_rent':
+      return l10n.seed_tx_rent;
+    case '@seed:tx_fuel':
+      return l10n.seed_tx_fuel;
+    case '@seed:tx_public_transport':
+      return l10n.seed_tx_public_transport;
+    case '@seed:tx_electricity':
+      return l10n.seed_tx_electricity;
+    case '@seed:tx_snack':
+      return l10n.seed_tx_snack;
+    case '@seed:tx_salary':
+      return l10n.seed_tx_salary;
+    default:
+      return raw;
+  }
+}
+
+IconData categoryIcon(String key) {
+  switch (key) {
+    case 'cat_food':
+      return Icons.restaurant_rounded;
+    case 'cat_transport':
+      return Icons.directions_bus_filled_rounded;
+    case 'cat_shopping':
+      return Icons.shopping_bag_rounded;
+    case 'cat_bills':
+      return Icons.receipt_long_rounded;
+    case 'cat_home':
+      return Icons.home_rounded;
+    case 'cat_health':
+      return Icons.favorite_rounded;
+    case 'cat_fun':
+      return Icons.movie_rounded;
+    case 'cat_salary':
+      return Icons.work_rounded;
+    case 'cat_bonus':
+      return Icons.workspace_premium_rounded;
+    case 'cat_gift':
+      return Icons.card_giftcard_rounded;
+    case 'cat_investment':
+      return Icons.trending_up_rounded;
+    default:
+      return Icons.category_rounded;
+  }
+}
+
+String walletTypeLabel(AppLocalizations l10n, String type) {
+  switch (type) {
+    case 'bank':
+      return l10n.financeWalletTypeBank;
+    case 'ewallet':
+      return l10n.financeWalletTypeEwallet;
+    case 'cash':
+      return l10n.financeWalletTypeCash;
+    default:
+      return type;
+  }
+}
+
+String agendaStageLabel(AppLocalizations l10n, String stage) {
+  switch (stage) {
+    case stageRunning:
+      return l10n.agendaStageRunning;
+    case stageDone:
+      return l10n.agendaStageDone;
+    case stageCancelled:
+      return l10n.agendaStageCancelled;
+    case stagePlanned:
+    default:
+      return l10n.agendaStagePlanned;
+  }
+}
+
+String ledgerErrorText(AppLocalizations l10n, Object error) {
+  if (error is InsufficientFundsException) return l10n.composerInsufficient;
+  if (error is LinkedEntryException) return l10n.errorAgendaLinkedEntry;
+  if (error is AgendaStateException) return l10n.errorAgendaState;
+  if (error is NotFoundLedgerException) return l10n.errorWalletNotFound;
+  if (error is InvalidLedgerInputException) return l10n.errorInvalidEntry;
+  return l10n.errorGeneric;
+}

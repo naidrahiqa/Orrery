@@ -1,0 +1,508 @@
+{
+  "@@locale": "id",
+  "appName": "Orrery",
+  "navHome": "Beranda",
+  "navFinance": "Keuangan",
+  "navQuickAdd": "Tambah cepat",
+  "navAgenda": "Agenda",
+  "navOri": "Ori",
+  "actionCancel": "Batal",
+  "actionSave": "Simpan",
+  "actionClose": "Tutup",
+  "actionBack": "Kembali",
+  "actionUndo": "Urungkan",
+  "actionRetry": "Coba lagi",
+  "actionSeeAll": "Lihat semua",
+  "actionDone": "Selesai",
+  "actionEdit": "Ubah",
+  "actionDelete": "Hapus",
+  "actionReset": "Atur ulang",
+  "actionSearch": "Cari",
+  "actionContinue": "Lanjut",
+  "actionAdd": "Tambah",
+  "actionStart": "Mulai",
+  "actionOpenSettings": "Tampilan",
+  "actionDismiss": "Tutup",
+  "amountHidden": "Nominal disembunyikan",
+  "privacyShow": "Tampilkan nominal",
+  "privacyHide": "Sembunyikan nominal",
+  "privacyOn": "Privasi aktif",
+  "loadingLabel": "Memuat…",
+  "errorGeneric": "Terjadi kesalahan. Coba lagi.",
+  "ledgerLoadError": "Data belum bisa dimuat.",
+  "comingSoonBadge": "Segera",
+  "featureUnavailable": "{feature} belum aktif di tahap migrasi saat ini.",
+  "@featureUnavailable": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "versionLabel": "Orrery V4 · versi {version}",
+  "@versionLabel": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorning": "Selamat pagi, {name}!",
+  "@greetingMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingAfternoon": "Selamat siang, {name}!",
+  "@greetingAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingEvening": "Selamat sore, {name}!",
+  "@greetingEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingNight": "Selamat malam, {name}!",
+  "@greetingNight": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingMorningAnonymous": "Selamat pagi!",
+  "greetingAfternoonAnonymous": "Selamat siang!",
+  "greetingEveningAnonymous": "Selamat sore!",
+  "greetingNightAnonymous": "Selamat malam!",
+  "onboardingHeadline": "Satu tempat untuk uang dan waktumu.",
+  "onboardingBody": "Atur anggaran harian, kelola jadwal, dan pahami kebiasaanmu bersama Ori.",
+  "onboardingSample": "Coba dengan data contoh",
+  "onboardingLocal": "Mulai baru",
+  "onboardingLocalHint": "Data lokal tersimpan di perangkat ini. Data contoh memakai basis data terpisah.",
+  "onboardingOffline": "Tanpa akun · data di perangkat",
+  "onboardingAppearance": "Tampilan",
+  "homeAvailableToday": "Tersedia hari ini",
+  "homeOfBudget": "Dari anggaran {amount}",
+  "@homeOfBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetUsage": "{month} • {amount} terpakai",
+  "@homeBudgetUsage": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "homeBudgetPrompt": "Atur anggaran harian",
+  "homeBudgetSetTitle": "Atur anggaran harian",
+  "homeBudgetSetBody": "Tentukan batas pengeluaran harian. Ori mengurangkan pengeluaran hari ini dan cadangan agenda yang sedang berjalan.",
+  "homeBudgetField": "Anggaran harian",
+  "homeBudgetInvalid": "Anggaran harus lebih dari nol.",
+  "homeAgendaProgress": "Progres agenda",
+  "homeAgendaDone": "{done} dari {total} selesai",
+  "@homeAgendaDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeWalletBalance": "Saldo dompet",
+  "homeWalletEmpty": "Belum ada dompet",
+  "homeWalletAddPrompt": "Tambah dompet",
+  "homeOriInsightRemaining": "Ori: {count} agenda lagi hari ini.",
+  "@homeOriInsightRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeOriInsightAllDone": "Ori: Semua agenda hari ini beres.",
+  "homeOriInsightNoAgenda": "Ori: Belum ada agenda hari ini.",
+  "homeTodayAgenda": "Agenda hari ini",
+  "homeRecentTransactions": "Transaksi terakhir",
+  "homeReorder": "Atur beranda",
+  "homeReorderHint": "Tahan dan geser untuk mengubah urutan.",
+  "homeReorderReset": "Kembalikan urutan bawaan",
+  "homeEmptyTitle": "Mulai dari dompetmu",
+  "homeEmptyBody": "Tambahkan saldo awal agar Orrery bisa menghitung uang yang tersedia.",
+  "homeTransactionsEmpty": "Belum ada transaksi. Tekan + untuk mencatat yang pertama.",
+  "homeAgendaEmpty": "Belum ada agenda hari ini.",
+  "sectionBudget": "Anggaran harian",
+  "sectionAgendaProgress": "Progres agenda",
+  "sectionWallet": "Saldo dompet",
+  "sectionOri": "Wawasan Ori",
+  "sectionTodayAgenda": "Agenda hari ini",
+  "sectionRecent": "Transaksi terakhir",
+  "cat_food": "Makan",
+  "cat_transport": "Transportasi",
+  "cat_shopping": "Belanja",
+  "cat_bills": "Tagihan",
+  "cat_home": "Hunian",
+  "cat_health": "Kesehatan",
+  "cat_fun": "Hiburan",
+  "cat_other": "Lainnya",
+  "cat_salary": "Gaji",
+  "cat_bonus": "Bonus",
+  "cat_gift": "Hadiah",
+  "cat_investment": "Investasi",
+  "seed_wallet_cash": "Tunai",
+  "seed_agenda_standup": "Standup pagi",
+  "seed_agenda_review": "Review desain",
+  "seed_agenda_report": "Kirim laporan",
+  "seed_agenda_kickoff": "Presentasi konsep",
+  "seed_agenda_dinner": "Makan malam",
+  "seed_tx_breakfast": "Sarapan",
+  "seed_tx_monthly_groceries": "Belanja bulanan",
+  "seed_tx_office_lunch": "Makan siang kantor",
+  "seed_tx_rent": "Sewa rumah",
+  "seed_tx_fuel": "Bensin",
+  "seed_tx_public_transport": "Transportasi umum",
+  "seed_tx_electricity": "Tagihan listrik",
+  "seed_tx_snack": "Jajan",
+  "seed_tx_salary": "Gaji bulanan",
+  "agendaTitle": "Agenda",
+  "agendaSummaryTitle": "Ringkasan hari ini",
+  "agendaProgressCount": "{done} dari {total} selesai",
+  "@agendaProgressCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaStart": "Mulai",
+  "agendaPause": "Tunda dulu",
+  "agendaComplete": "Selesaikan",
+  "agendaEmpty": "Belum ada agenda hari ini.",
+  "agendaEmptyHint": "Tambahkan agenda pertama untuk hari ini.",
+  "agendaAdd": "Tambah agenda",
+  "agendaTitleLabel": "Nama agenda",
+  "agendaTimeLabel": "Jam (HH:mm)",
+  "agendaTimeInvalid": "Gunakan format jam 24 jam, misalnya 19:00.",
+  "agendaEstimateShort": "Estimasi {amount}",
+  "@agendaEstimateShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaEstimateField": "Estimasi biaya",
+  "agendaWalletRequired": "Pilih dompet untuk agenda dengan estimasi.",
+  "agendaWalletNone": "Tanpa dompet",
+  "agendaReserved": "Dicadangkan {amount}",
+  "@agendaReserved": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaStagePlanned": "Rencana",
+  "agendaStageRunning": "Berjalan",
+  "agendaStageDone": "Selesai",
+  "agendaStageCancelled": "Dibatalkan",
+  "agendaModeNew": "Catat pengeluaran aktual",
+  "agendaPaymentTitle": "Selesaikan agenda",
+  "agendaPaymentBody": "Catat pengeluaran aktual untuk “{title}”.",
+  "@agendaPaymentBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaActualLabel": "Nominal aktual",
+  "agendaUseExisting": "Tautkan transaksi yang sudah dicatat",
+  "agendaMarkDoneNoPay": "Selesaikan tanpa mencatat pengeluaran",
+  "agendaReserveNote": "Anggaran hari ini dicadangkan sebesar estimasi.",
+  "agendaRunningHint": "Sedang berjalan",
+  "agendaTitleRequired": "Nama agenda wajib diisi.",
+  "agendaWalletMissing": "Dompet untuk agenda ini tidak ditemukan.",
+  "quickAddTitle": "Tambah cepat",
+  "quickAddAiHint": "Tulis atau tanya apa saja ke Ori…",
+  "quickAddTabType": "Ketik",
+  "quickAddTabVoice": "Suara",
+  "quickAddTabScan": "Pindai",
+  "quickAddTabManual": "Manual",
+  "quickAddManualHint": "Pilih jenis catatan di bawah.",
+  "quickAddVoiceUnavailable": "Input suara belum aktif di tahap ini. Gunakan Manual atau Ketik.",
+  "quickAddScanUnavailable": "Pindai struk belum aktif di tahap ini. Gunakan Manual atau Ketik.",
+  "quickAddAiUnavailable": "Asisten AI baru tersambung pada tahap berikutnya. Untuk sekarang, catat transaksi lewat Manual.",
+  "quickAddExpense": "Pengeluaran",
+  "quickAddIncome": "Pemasukan",
+  "quickAddTransfer": "Transfer",
+  "quickAddAgenda": "Agenda",
+  "quickAddInvestment": "Investasi",
+  "quickAddTradingJournal": "Jurnal trading",
+  "quickAddHabit": "Kebiasaan",
+  "quickAddDebt": "Utang",
+  "quickAddSavings": "Tabungan",
+  "quickAddAskOri": "Tanya Ori",
+  "quickAddUnavailableTitle": "{feature} segera hadir",
+  "@quickAddUnavailableTitle": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddUnavailableBody": "Fitur ini belum aktif di tahap migrasi saat ini.",
+  "composerExpenseTitle": "Catat pengeluaran",
+  "composerIncomeTitle": "Catat pemasukan",
+  "composerAmountLabel": "Nominal",
+  "composerTitleLabel": "Untuk apa?",
+  "composerTitleHint": "Nama transaksi",
+  "composerTitleRequired": "Nama transaksi wajib diisi.",
+  "composerAmountRequired": "Masukkan nominal lebih dari nol.",
+  "composerAmountTooLarge": "Nominal terlalu besar.",
+  "composerCategoryLabel": "Kategori",
+  "composerWalletLabel": "Dompet",
+  "composerDateLabel": "Tanggal",
+  "composerMoreDetails": "Detail lainnya",
+  "composerNoteLabel": "Catatan",
+  "composerNoteHint": "Opsional",
+  "composerSaveExpense": "Simpan pengeluaran",
+  "composerSaveIncome": "Simpan pemasukan",
+  "composerKeyDelete": "Hapus angka",
+  "composerSelectWallet": "Pilih dompet",
+  "composerNoWalletTitle": "Belum ada dompet",
+  "composerNoWalletBody": "Tambahkan dompet terlebih dahulu di halaman Keuangan.",
+  "composerGoToFinance": "Buka Keuangan",
+  "composerSavedExpense": "Pengeluaran disimpan",
+  "composerSavedIncome": "Pemasukan disimpan",
+  "composerDuplicateTitle": "Transaksi mungkin sama",
+  "composerDuplicateBody": "Sudah ada “{title}” sebesar {amount} hari ini. Tetap simpan?",
+  "@composerDuplicateBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "composerSaveAnyway": "Tetap simpan",
+  "composerInsufficient": "Saldo dompet tidak cukup untuk pengeluaran ini.",
+  "composerDatePick": "Pilih tanggal",
+  "financeTitle": "Keuangan",
+  "financeTotalBalance": "Total saldo",
+  "financeIncome": "Pemasukan",
+  "financeExpense": "Pengeluaran",
+  "financePeriodPrev": "Bulan sebelumnya",
+  "financePeriodNext": "Bulan berikutnya",
+  "financeCashflow": "Arus kas",
+  "financeShortcutTransfer": "Transfer",
+  "financeShortcutBudget": "Anggaran",
+  "financeShortcutStatistics": "Statistik",
+  "financeShortcutInvestments": "Investasi",
+  "financeWallets": "Dompet",
+  "financeWalletCount": "Dompet {current} dari {total}",
+  "@financeWalletCount": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "financeAddWallet": "Tambah dompet",
+  "financeWalletName": "Nama dompet",
+  "financeWalletOpening": "Saldo awal",
+  "financeWalletType": "Jenis dompet",
+  "financeWalletTypeBank": "Bank",
+  "financeWalletTypeEwallet": "Dompet digital",
+  "financeWalletTypeCash": "Tunai",
+  "financeWalletNameRequired": "Nama dompet wajib diisi.",
+  "financeWalletOpeningInvalid": "Saldo awal tidak boleh negatif.",
+  "financeWalletOpeningTooLarge": "Saldo awal terlalu besar.",
+  "financeEmptyTitle": "Belum ada dompet",
+  "financeEmptyBody": "Tambahkan dompet pertama untuk mulai mencatat.",
+  "financeNoTransactions": "Belum ada transaksi di bulan ini.",
+  "financeSearchHint": "Cari transaksi…",
+  "financeSearchClear": "Hapus pencarian",
+  "financeSearchEmpty": "Tidak ada transaksi yang cocok.",
+  "financeBucket1": "1–7",
+  "financeBucket2": "8–14",
+  "financeBucket3": "15–21",
+  "financeBucket4": "22–akhir",
+  "financeCashflowSemantics": "{bucket}: pemasukan {income}, pengeluaran {expense}",
+  "@financeCashflowSemantics": {
+    "placeholders": {
+      "bucket": {
+        "type": "String"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "entryDetailTitle": "Detail transaksi",
+  "entryVoidAction": "Batalkan transaksi",
+  "entryVoidedNote": "Transaksi ini sudah dibatalkan dan tidak dihitung dalam saldo atau anggaran.",
+  "entryVoided": "Transaksi dibatalkan",
+  "entryRestoreAction": "Pulihkan transaksi",
+  "entryRestored": "Transaksi dipulihkan",
+  "entryVoidBlocked": "Transaksi ini tertaut ke agenda selesai dan tidak bisa dibatalkan di sini.",
+  "entryVoidConfirmTitle": "Batalkan transaksi ini?",
+  "entryVoidConfirmBody": "Transaksi ini tidak akan dihitung dalam saldo dan anggaran.",
+  "entryVoidConfirmYes": "Ya, batalkan",
+  "oriTitle": "Ori",
+  "oriGreeting": "Halo, aku Ori.",
+  "oriBody": "Aku bantu kamu memahami uang dan waktu. Tanya apa saja, atau pilih salah satu ide di bawah.",
+  "oriLocalMode": "Mode lokal · AI cloud nonaktif",
+  "oriPhaseNote": "Percakapan AI cloud tersambung pada tahap berikutnya. Wawasan di bawah dihitung langsung dari data di perangkatmu.",
+  "oriSuggestionBudget": "Berapa sisa anggaran hari ini?",
+  "oriSuggestionSpending": "Ke mana uangku pergi bulan ini?",
+  "oriSuggestionAgenda": "Apa agenda berikutnya?",
+  "oriAskHint": "Tanya Ori…",
+  "oriSend": "Kirim pesan",
+  "oriSpentToday": "Terpakai hari ini",
+  "oriReserved": "Dicadangkan",
+  "oriReplyBudget": "Sisa anggaran hari ini {amount} ({spent} terpakai, {reserved} dicadangkan).",
+  "@oriReplyBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "spent": {
+        "type": "String"
+      },
+      "reserved": {
+        "type": "String"
+      }
+    }
+  },
+  "oriReplySpending": "Bulan ini kamu sudah mengeluarkan {amount}. Kategori terbesar adalah {category} ({categoryAmount}).",
+  "@oriReplySpending": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "categoryAmount": {
+        "type": "String"
+      }
+    }
+  },
+  "oriReplySpendingEmpty": "Belum ada pengeluaran yang tercatat bulan ini.",
+  "oriReplyAgenda": "Agenda berikutnya: {time} — {title}.",
+  "@oriReplyAgenda": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "oriReplyAgendaNone": "Tidak ada agenda tersisa hari ini.",
+  "oriReplyFallback": "Aku belum bisa menjawab pertanyaan bebas tanpa AI cloud. Ringkasan hari ini: tersedia {amount}, {done} dari {total} agenda selesai.",
+  "@oriReplyFallback": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "oriUserLabel": "Kamu",
+  "oriAssistantLabel": "Ori",
+  "appearanceTitle": "Tampilan",
+  "appearanceTheme": "Tema",
+  "themeSolar": "Solar",
+  "themeLunar": "Lunar",
+  "themeAmoled": "AMOLED",
+  "themeSystem": "Ikuti sistem",
+  "appearanceAccent": "Warna aksen",
+  "accentViolet": "Ungu",
+  "accentOcean": "Biru laut",
+  "accentForest": "Hijau hutan",
+  "accentOrange": "Oranye",
+  "appearanceDynamicColor": "Warna dinamis",
+  "appearanceDynamicUnsupported": "Tidak didukung di perangkat ini",
+  "appearanceLanguage": "Bahasa",
+  "languageSystem": "Ikuti sistem",
+  "languageIndonesian": "Bahasa Indonesia",
+  "languageEnglish": "English",
+  "appearanceMotion": "Gerakan",
+  "motionFull": "Penuh",
+  "motionReduced": "Dikurangi",
+  "appearanceTextScale": "Ukuran teks",
+  "textScaleNormal": "Normal",
+  "textScaleLarge": "Besar · 1,3×",
+  "textScaleExtraLarge": "Sangat besar · 1,6×",
+  "textScaleHuge": "Maksimum · 2×",
+  "appearanceHaptics": "Getaran",
+  "hapticsOff": "Mati",
+  "hapticsLight": "Ringan",
+  "hapticsFull": "Penuh",
+  "appearancePreview": "Pratinjau langsung",
+  "amountMasked": "Rp••••••",
+  "budgetBreakdownTitle": "Rincian anggaran",
+  "budgetSpentToday": "Terpakai hari ini",
+  "budgetReserved": "Dicadangkan untuk agenda",
+  "budgetAvailable": "Tersedia",
+  "budgetEdit": "Ubah anggaran",
+  "entryVoidedBadge": "Dibatalkan",
+  "composerUndone": "Transaksi diurungkan",
+  "agendaEstimateInvalid": "Estimasi harus berupa nominal yang valid.",
+  "agendaNoExisting": "Belum ada pengeluaran yang cocok dari dompet ini hari ini.",
+  "agendaCompletedToast": "Agenda selesai",
+  "oriReplyBudgetUnset": "Kamu belum mengatur anggaran harian. Atur di Beranda untuk melihat sisa hari ini.",
+  "walletColorLabel": "Warna kartu",
+  "walletColorOcean": "Laut",
+  "walletColorViolet": "Ungu",
+  "walletColorForest": "Hutan",
+  "walletColorSunset": "Senja",
+  "composerDetailsOpen": "Sembunyikan detail",
+  "homeReorderSection": "Urutan bagian",
+  "errorAgendaState": "Agenda sudah berubah. Muat ulang lalu coba lagi.",
+  "errorWalletNotFound": "Dompet tidak ditemukan.",
+  "errorEntryNotFound": "Transaksi tidak ditemukan.",
+  "errorInvalidAmount": "Nominal tidak valid.",
+  "errorInvalidEntry": "Data transaksi tidak lengkap.",
+  "errorAgendaLinkedEntry": "Transaksi ini sudah tertaut ke agenda.",
+  "errorAgendaNotRunning": "Agenda belum dimulai atau sudah selesai.",
+  "errorExistingEntryInvalid": "Transaksi yang ditautkan harus pengeluaran di hari yang sama dari dompet agenda.",
+  "errorNoWalletForAgenda": "Pilih dompet untuk agenda ini terlebih dahulu."
+}

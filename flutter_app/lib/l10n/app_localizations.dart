@@ -1,0 +1,1989 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_id.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('id'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Orrery'**
+  String get appName;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get navFinance;
+
+  /// No description provided for @navQuickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get navQuickAdd;
+
+  /// No description provided for @navAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get navAgenda;
+
+  /// No description provided for @navOri.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori'**
+  String get navOri;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
+
+  /// No description provided for @actionBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get actionBack;
+
+  /// No description provided for @actionUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get actionRetry;
+
+  /// No description provided for @actionSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get actionSeeAll;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get actionReset;
+
+  /// No description provided for @actionSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get actionSearch;
+
+  /// No description provided for @actionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
+
+  /// No description provided for @actionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get actionAdd;
+
+  /// No description provided for @actionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get actionStart;
+
+  /// No description provided for @actionOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get actionOpenSettings;
+
+  /// No description provided for @actionDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get actionDismiss;
+
+  /// No description provided for @amountHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount hidden'**
+  String get amountHidden;
+
+  /// No description provided for @privacyShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show amounts'**
+  String get privacyShow;
+
+  /// No description provided for @privacyHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get privacyHide;
+
+  /// No description provided for @privacyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy on'**
+  String get privacyOn;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loadingLabel;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errorGeneric;
+
+  /// No description provided for @ledgerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load your data.'**
+  String get ledgerLoadError;
+
+  /// No description provided for @comingSoonBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get comingSoonBadge;
+
+  /// No description provided for @featureUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature} isn’t available in this phase yet.'**
+  String featureUnavailable(String feature);
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Orrery V4 · version {version}'**
+  String versionLabel(String version);
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}!'**
+  String greetingMorning(String name);
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}!'**
+  String greetingAfternoon(String name);
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}!'**
+  String greetingEvening(String name);
+
+  /// No description provided for @greetingNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night, {name}!'**
+  String greetingNight(String name);
+
+  /// No description provided for @greetingMorningAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning!'**
+  String get greetingMorningAnonymous;
+
+  /// No description provided for @greetingAfternoonAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon!'**
+  String get greetingAfternoonAnonymous;
+
+  /// No description provided for @greetingEveningAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening!'**
+  String get greetingEveningAnonymous;
+
+  /// No description provided for @greetingNightAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night!'**
+  String get greetingNightAnonymous;
+
+  /// No description provided for @onboardingHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'One place for your money and time.'**
+  String get onboardingHeadline;
+
+  /// No description provided for @onboardingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your daily budget, shape your schedule, and understand your habits with Ori.'**
+  String get onboardingBody;
+
+  /// No description provided for @onboardingSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try sample data'**
+  String get onboardingSample;
+
+  /// No description provided for @onboardingLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Start fresh'**
+  String get onboardingLocal;
+
+  /// No description provided for @onboardingLocalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Local data stays on this device. Sample data uses a separate database.'**
+  String get onboardingLocalHint;
+
+  /// No description provided for @onboardingOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No account · on-device data'**
+  String get onboardingOffline;
+
+  /// No description provided for @onboardingAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get onboardingAppearance;
+
+  /// No description provided for @homeAvailableToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Available today'**
+  String get homeAvailableToday;
+
+  /// No description provided for @homeOfBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'From a budget of {amount}'**
+  String homeOfBudget(String amount);
+
+  /// No description provided for @homeBudgetUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} • {amount} used'**
+  String homeBudgetUsage(String month, String amount);
+
+  /// No description provided for @homeBudgetPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a daily budget'**
+  String get homeBudgetPrompt;
+
+  /// No description provided for @homeBudgetSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set daily budget'**
+  String get homeBudgetSetTitle;
+
+  /// No description provided for @homeBudgetSetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a daily spending limit. Ori subtracts today’s spending and active agenda reservations from it.'**
+  String get homeBudgetSetBody;
+
+  /// No description provided for @homeBudgetField.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily budget'**
+  String get homeBudgetField;
+
+  /// No description provided for @homeBudgetInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The budget must be greater than zero.'**
+  String get homeBudgetInvalid;
+
+  /// No description provided for @homeAgendaProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda progress'**
+  String get homeAgendaProgress;
+
+  /// No description provided for @homeAgendaDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String homeAgendaDone(int done, int total);
+
+  /// No description provided for @homeWalletBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet balance'**
+  String get homeWalletBalance;
+
+  /// No description provided for @homeWalletEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallets yet'**
+  String get homeWalletEmpty;
+
+  /// No description provided for @homeWalletAddPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a wallet'**
+  String get homeWalletAddPrompt;
+
+  /// No description provided for @homeOriInsightRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori: {count} agendas left today.'**
+  String homeOriInsightRemaining(int count);
+
+  /// No description provided for @homeOriInsightAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori: All agendas today are done.'**
+  String get homeOriInsightAllDone;
+
+  /// No description provided for @homeOriInsightNoAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori: No agendas today yet.'**
+  String get homeOriInsightNoAgenda;
+
+  /// No description provided for @homeTodayAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s agenda'**
+  String get homeTodayAgenda;
+
+  /// No description provided for @homeRecentTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions'**
+  String get homeRecentTransactions;
+
+  /// No description provided for @homeReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange home'**
+  String get homeReorder;
+
+  /// No description provided for @homeReorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold and drag to change the order.'**
+  String get homeReorderHint;
+
+  /// No description provided for @homeReorderReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore default order'**
+  String get homeReorderReset;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with your wallet'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an opening balance so Orrery can calculate the money you have available.'**
+  String get homeEmptyBody;
+
+  /// No description provided for @homeTransactionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet. Tap + to record your first one.'**
+  String get homeTransactionsEmpty;
+
+  /// No description provided for @homeAgendaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No agendas today yet.'**
+  String get homeAgendaEmpty;
+
+  /// No description provided for @sectionBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily budget'**
+  String get sectionBudget;
+
+  /// No description provided for @sectionAgendaProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda progress'**
+  String get sectionAgendaProgress;
+
+  /// No description provided for @sectionWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet balance'**
+  String get sectionWallet;
+
+  /// No description provided for @sectionOri.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori insight'**
+  String get sectionOri;
+
+  /// No description provided for @sectionTodayAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s agenda'**
+  String get sectionTodayAgenda;
+
+  /// No description provided for @sectionRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions'**
+  String get sectionRecent;
+
+  /// No description provided for @cat_food.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get cat_food;
+
+  /// No description provided for @cat_transport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get cat_transport;
+
+  /// No description provided for @cat_shopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get cat_shopping;
+
+  /// No description provided for @cat_bills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get cat_bills;
+
+  /// No description provided for @cat_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Housing'**
+  String get cat_home;
+
+  /// No description provided for @cat_health.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get cat_health;
+
+  /// No description provided for @cat_fun.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get cat_fun;
+
+  /// No description provided for @cat_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get cat_other;
+
+  /// No description provided for @cat_salary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get cat_salary;
+
+  /// No description provided for @cat_bonus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus'**
+  String get cat_bonus;
+
+  /// No description provided for @cat_gift.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift'**
+  String get cat_gift;
+
+  /// No description provided for @cat_investment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get cat_investment;
+
+  /// No description provided for @seed_wallet_cash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get seed_wallet_cash;
+
+  /// No description provided for @seed_agenda_standup.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning standup'**
+  String get seed_agenda_standup;
+
+  /// No description provided for @seed_agenda_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Design review'**
+  String get seed_agenda_review;
+
+  /// No description provided for @seed_agenda_report.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get seed_agenda_report;
+
+  /// No description provided for @seed_agenda_kickoff.
+  ///
+  /// In en, this message translates to:
+  /// **'Concept presentation'**
+  String get seed_agenda_kickoff;
+
+  /// No description provided for @seed_agenda_dinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get seed_agenda_dinner;
+
+  /// No description provided for @seed_tx_breakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get seed_tx_breakfast;
+
+  /// No description provided for @seed_tx_monthly_groceries.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly groceries'**
+  String get seed_tx_monthly_groceries;
+
+  /// No description provided for @seed_tx_office_lunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Office lunch'**
+  String get seed_tx_office_lunch;
+
+  /// No description provided for @seed_tx_rent.
+  ///
+  /// In en, this message translates to:
+  /// **'House rent'**
+  String get seed_tx_rent;
+
+  /// No description provided for @seed_tx_fuel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get seed_tx_fuel;
+
+  /// No description provided for @seed_tx_public_transport.
+  ///
+  /// In en, this message translates to:
+  /// **'Public transport'**
+  String get seed_tx_public_transport;
+
+  /// No description provided for @seed_tx_electricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity bill'**
+  String get seed_tx_electricity;
+
+  /// No description provided for @seed_tx_snack.
+  ///
+  /// In en, this message translates to:
+  /// **'Snacks'**
+  String get seed_tx_snack;
+
+  /// No description provided for @seed_tx_salary.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly salary'**
+  String get seed_tx_salary;
+
+  /// No description provided for @agendaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get agendaTitle;
+
+  /// No description provided for @agendaSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s summary'**
+  String get agendaSummaryTitle;
+
+  /// No description provided for @agendaProgressCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String agendaProgressCount(int done, int total);
+
+  /// No description provided for @agendaStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get agendaStart;
+
+  /// No description provided for @agendaPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get agendaPause;
+
+  /// No description provided for @agendaComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get agendaComplete;
+
+  /// No description provided for @agendaEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No agendas today yet.'**
+  String get agendaEmpty;
+
+  /// No description provided for @agendaEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first agenda for today.'**
+  String get agendaEmptyHint;
+
+  /// No description provided for @agendaAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add agenda'**
+  String get agendaAdd;
+
+  /// No description provided for @agendaTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda name'**
+  String get agendaTitleLabel;
+
+  /// No description provided for @agendaTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time (HH:mm)'**
+  String get agendaTimeLabel;
+
+  /// No description provided for @agendaTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the 24-hour format, for example 19:00.'**
+  String get agendaTimeInvalid;
+
+  /// No description provided for @agendaEstimateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate {amount}'**
+  String agendaEstimateShort(String amount);
+
+  /// No description provided for @agendaEstimateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated cost'**
+  String get agendaEstimateField;
+
+  /// No description provided for @agendaWalletRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wallet for an agenda with an estimate.'**
+  String get agendaWalletRequired;
+
+  /// No description provided for @agendaWalletNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallet'**
+  String get agendaWalletNone;
+
+  /// No description provided for @agendaReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved {amount}'**
+  String agendaReserved(String amount);
+
+  /// No description provided for @agendaStagePlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get agendaStagePlanned;
+
+  /// No description provided for @agendaStageRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get agendaStageRunning;
+
+  /// No description provided for @agendaStageDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get agendaStageDone;
+
+  /// No description provided for @agendaStageCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get agendaStageCancelled;
+
+  /// No description provided for @agendaModeNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Record actual spending'**
+  String get agendaModeNew;
+
+  /// No description provided for @agendaPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete agenda'**
+  String get agendaPaymentTitle;
+
+  /// No description provided for @agendaPaymentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the actual spending for “{title}”.'**
+  String agendaPaymentBody(String title);
+
+  /// No description provided for @agendaActualLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual amount'**
+  String get agendaActualLabel;
+
+  /// No description provided for @agendaUseExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an expense you already recorded'**
+  String get agendaUseExisting;
+
+  /// No description provided for @agendaMarkDoneNoPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete without recording spending'**
+  String get agendaMarkDoneNoPay;
+
+  /// No description provided for @agendaReserveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s budget reserves the estimated cost.'**
+  String get agendaReserveNote;
+
+  /// No description provided for @agendaRunningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get agendaRunningHint;
+
+  /// No description provided for @agendaTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda name is required.'**
+  String get agendaTitleRequired;
+
+  /// No description provided for @agendaWalletMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The wallet for this agenda was not found.'**
+  String get agendaWalletMissing;
+
+  /// No description provided for @quickAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get quickAddTitle;
+
+  /// No description provided for @quickAddAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or ask Ori anything…'**
+  String get quickAddAiHint;
+
+  /// No description provided for @quickAddTabType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get quickAddTabType;
+
+  /// No description provided for @quickAddTabVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get quickAddTabVoice;
+
+  /// No description provided for @quickAddTabScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get quickAddTabScan;
+
+  /// No description provided for @quickAddTabManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get quickAddTabManual;
+
+  /// No description provided for @quickAddManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the kind of record below.'**
+  String get quickAddManualHint;
+
+  /// No description provided for @quickAddVoiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input isn’t active in this phase yet. Use Manual or Type.'**
+  String get quickAddVoiceUnavailable;
+
+  /// No description provided for @quickAddScanUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt scanning isn’t active in this phase yet. Use Manual or Type.'**
+  String get quickAddScanUnavailable;
+
+  /// No description provided for @quickAddAiUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant connects in a later phase. For now, record transactions through Manual.'**
+  String get quickAddAiUnavailable;
+
+  /// No description provided for @quickAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get quickAddExpense;
+
+  /// No description provided for @quickAddIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get quickAddIncome;
+
+  /// No description provided for @quickAddTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get quickAddTransfer;
+
+  /// No description provided for @quickAddAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda'**
+  String get quickAddAgenda;
+
+  /// No description provided for @quickAddInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get quickAddInvestment;
+
+  /// No description provided for @quickAddTradingJournal.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading journal'**
+  String get quickAddTradingJournal;
+
+  /// No description provided for @quickAddHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get quickAddHabit;
+
+  /// No description provided for @quickAddDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt'**
+  String get quickAddDebt;
+
+  /// No description provided for @quickAddSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get quickAddSavings;
+
+  /// No description provided for @quickAddAskOri.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Ori'**
+  String get quickAddAskOri;
+
+  /// No description provided for @quickAddUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature} is coming soon'**
+  String quickAddUnavailableTitle(String feature);
+
+  /// No description provided for @quickAddUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature isn’t active in the current migration phase yet.'**
+  String get quickAddUnavailableBody;
+
+  /// No description provided for @composerExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record expense'**
+  String get composerExpenseTitle;
+
+  /// No description provided for @composerIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record income'**
+  String get composerIncomeTitle;
+
+  /// No description provided for @composerAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get composerAmountLabel;
+
+  /// No description provided for @composerTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What for?'**
+  String get composerTitleLabel;
+
+  /// No description provided for @composerTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction name'**
+  String get composerTitleHint;
+
+  /// No description provided for @composerTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction name is required.'**
+  String get composerTitleRequired;
+
+  /// No description provided for @composerAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than zero.'**
+  String get composerAmountRequired;
+
+  /// No description provided for @composerAmountTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is too large.'**
+  String get composerAmountTooLarge;
+
+  /// No description provided for @composerCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get composerCategoryLabel;
+
+  /// No description provided for @composerWalletLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get composerWalletLabel;
+
+  /// No description provided for @composerDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get composerDateLabel;
+
+  /// No description provided for @composerMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get composerMoreDetails;
+
+  /// No description provided for @composerNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get composerNoteLabel;
+
+  /// No description provided for @composerNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get composerNoteHint;
+
+  /// No description provided for @composerSaveExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Save expense'**
+  String get composerSaveExpense;
+
+  /// No description provided for @composerSaveIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Save income'**
+  String get composerSaveIncome;
+
+  /// No description provided for @composerKeyDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete digit'**
+  String get composerKeyDelete;
+
+  /// No description provided for @composerSelectWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wallet'**
+  String get composerSelectWallet;
+
+  /// No description provided for @composerNoWalletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallets yet'**
+  String get composerNoWalletTitle;
+
+  /// No description provided for @composerNoWalletBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a wallet in Finance first.'**
+  String get composerNoWalletBody;
+
+  /// No description provided for @composerGoToFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Finance'**
+  String get composerGoToFinance;
+
+  /// No description provided for @composerSavedExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense saved'**
+  String get composerSavedExpense;
+
+  /// No description provided for @composerSavedIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income saved'**
+  String get composerSavedIncome;
+
+  /// No description provided for @composerDuplicateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like a duplicate'**
+  String get composerDuplicateTitle;
+
+  /// No description provided for @composerDuplicateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'“{title}” for {amount} already exists today. Save it anyway?'**
+  String composerDuplicateBody(String title, String amount);
+
+  /// No description provided for @composerSaveAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Save anyway'**
+  String get composerSaveAnyway;
+
+  /// No description provided for @composerInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'This wallet doesn’t have enough balance for that expense.'**
+  String get composerInsufficient;
+
+  /// No description provided for @composerDatePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get composerDatePick;
+
+  /// No description provided for @financeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get financeTitle;
+
+  /// No description provided for @financeTotalBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Total balance'**
+  String get financeTotalBalance;
+
+  /// No description provided for @financeIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get financeIncome;
+
+  /// No description provided for @financeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get financeExpense;
+
+  /// No description provided for @financePeriodPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get financePeriodPrev;
+
+  /// No description provided for @financePeriodNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get financePeriodNext;
+
+  /// No description provided for @financeCashflow.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow'**
+  String get financeCashflow;
+
+  /// No description provided for @financeShortcutTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get financeShortcutTransfer;
+
+  /// No description provided for @financeShortcutBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get financeShortcutBudget;
+
+  /// No description provided for @financeShortcutStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get financeShortcutStatistics;
+
+  /// No description provided for @financeShortcutInvestments.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get financeShortcutInvestments;
+
+  /// No description provided for @financeWallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get financeWallets;
+
+  /// No description provided for @financeWalletCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet {current} of {total}'**
+  String financeWalletCount(String current, int total);
+
+  /// No description provided for @financeAddWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add wallet'**
+  String get financeAddWallet;
+
+  /// No description provided for @financeWalletName.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet name'**
+  String get financeWalletName;
+
+  /// No description provided for @financeWalletOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get financeWalletOpening;
+
+  /// No description provided for @financeWalletType.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet type'**
+  String get financeWalletType;
+
+  /// No description provided for @financeWalletTypeBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank'**
+  String get financeWalletTypeBank;
+
+  /// No description provided for @financeWalletTypeEwallet.
+  ///
+  /// In en, this message translates to:
+  /// **'E-wallet'**
+  String get financeWalletTypeEwallet;
+
+  /// No description provided for @financeWalletTypeCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get financeWalletTypeCash;
+
+  /// No description provided for @financeWalletNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet name is required.'**
+  String get financeWalletNameRequired;
+
+  /// No description provided for @financeWalletOpeningInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance can’t be negative.'**
+  String get financeWalletOpeningInvalid;
+
+  /// No description provided for @financeWalletOpeningTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance is too large.'**
+  String get financeWalletOpeningTooLarge;
+
+  /// No description provided for @financeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallets yet'**
+  String get financeEmptyTitle;
+
+  /// No description provided for @financeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first wallet to start recording.'**
+  String get financeEmptyBody;
+
+  /// No description provided for @financeNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions this month yet.'**
+  String get financeNoTransactions;
+
+  /// No description provided for @financeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transactions…'**
+  String get financeSearchHint;
+
+  /// No description provided for @financeSearchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get financeSearchClear;
+
+  /// No description provided for @financeSearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching transactions.'**
+  String get financeSearchEmpty;
+
+  /// No description provided for @financeBucket1.
+  ///
+  /// In en, this message translates to:
+  /// **'1–7'**
+  String get financeBucket1;
+
+  /// No description provided for @financeBucket2.
+  ///
+  /// In en, this message translates to:
+  /// **'8–14'**
+  String get financeBucket2;
+
+  /// No description provided for @financeBucket3.
+  ///
+  /// In en, this message translates to:
+  /// **'15–21'**
+  String get financeBucket3;
+
+  /// No description provided for @financeBucket4.
+  ///
+  /// In en, this message translates to:
+  /// **'22–end'**
+  String get financeBucket4;
+
+  /// No description provided for @financeCashflowSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{bucket}: income {income}, spending {expense}'**
+  String financeCashflowSemantics(String bucket, String income, String expense);
+
+  /// No description provided for @entryDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction details'**
+  String get entryDetailTitle;
+
+  /// No description provided for @entryVoidAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Void transaction'**
+  String get entryVoidAction;
+
+  /// No description provided for @entryVoidedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction is voided and no longer counted in balances or budgets.'**
+  String get entryVoidedNote;
+
+  /// No description provided for @entryVoided.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction voided'**
+  String get entryVoided;
+
+  /// No description provided for @entryRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore transaction'**
+  String get entryRestoreAction;
+
+  /// No description provided for @entryRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction restored'**
+  String get entryRestored;
+
+  /// No description provided for @entryVoidBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction is linked to a completed agenda and can’t be voided here.'**
+  String get entryVoidBlocked;
+
+  /// No description provided for @entryVoidConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Void this transaction?'**
+  String get entryVoidConfirmTitle;
+
+  /// No description provided for @entryVoidConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It will no longer count toward your balances or budget.'**
+  String get entryVoidConfirmBody;
+
+  /// No description provided for @entryVoidConfirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, void it'**
+  String get entryVoidConfirmYes;
+
+  /// No description provided for @oriTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori'**
+  String get oriTitle;
+
+  /// No description provided for @oriGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, I’m Ori.'**
+  String get oriGreeting;
+
+  /// No description provided for @oriBody.
+  ///
+  /// In en, this message translates to:
+  /// **'I help you understand your money and time. Ask anything, or pick one of the ideas below.'**
+  String get oriBody;
+
+  /// No description provided for @oriLocalMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Local mode · cloud AI off'**
+  String get oriLocalMode;
+
+  /// No description provided for @oriPhaseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud conversations connect in a later phase. The insights below are calculated directly from the data on this device.'**
+  String get oriPhaseNote;
+
+  /// No description provided for @oriSuggestionBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'How much budget is left today?'**
+  String get oriSuggestionBudget;
+
+  /// No description provided for @oriSuggestionSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Where did my money go this month?'**
+  String get oriSuggestionSpending;
+
+  /// No description provided for @oriSuggestionAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s my next agenda?'**
+  String get oriSuggestionAgenda;
+
+  /// No description provided for @oriAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Ori…'**
+  String get oriAskHint;
+
+  /// No description provided for @oriSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send message'**
+  String get oriSend;
+
+  /// No description provided for @oriSpentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent today'**
+  String get oriSpentToday;
+
+  /// No description provided for @oriReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get oriReserved;
+
+  /// No description provided for @oriReplyBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s remaining budget is {amount} ({spent} spent, {reserved} reserved).'**
+  String oriReplyBudget(String amount, String spent, String reserved);
+
+  /// No description provided for @oriReplySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'This month you have spent {amount}. The largest category is {category} ({categoryAmount}).'**
+  String oriReplySpending(
+    String amount,
+    String category,
+    String categoryAmount,
+  );
+
+  /// No description provided for @oriReplySpendingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no spending recorded this month yet.'**
+  String get oriReplySpendingEmpty;
+
+  /// No description provided for @oriReplyAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Next agenda: {time} — {title}.'**
+  String oriReplyAgenda(String time, String title);
+
+  /// No description provided for @oriReplyAgendaNone.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no agendas left today.'**
+  String get oriReplyAgendaNone;
+
+  /// No description provided for @oriReplyFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'I can’t answer open questions without cloud AI yet. Today’s summary: {amount} available, {done} of {total} agendas done.'**
+  String oriReplyFallback(String amount, int done, int total);
+
+  /// No description provided for @oriUserLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get oriUserLabel;
+
+  /// No description provided for @oriAssistantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori'**
+  String get oriAssistantLabel;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appearanceTheme;
+
+  /// No description provided for @themeSolar.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar'**
+  String get themeSolar;
+
+  /// No description provided for @themeLunar.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunar'**
+  String get themeLunar;
+
+  /// No description provided for @themeAmoled.
+  ///
+  /// In en, this message translates to:
+  /// **'AMOLED'**
+  String get themeAmoled;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow system'**
+  String get themeSystem;
+
+  /// No description provided for @appearanceAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get appearanceAccent;
+
+  /// No description provided for @accentViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get accentViolet;
+
+  /// No description provided for @accentOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get accentOcean;
+
+  /// No description provided for @accentForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get accentForest;
+
+  /// No description provided for @accentOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get accentOrange;
+
+  /// No description provided for @appearanceDynamicColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic color'**
+  String get appearanceDynamicColor;
+
+  /// No description provided for @appearanceDynamicUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Not supported on this device'**
+  String get appearanceDynamicUnsupported;
+
+  /// No description provided for @appearanceLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get appearanceLanguage;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow system'**
+  String get languageSystem;
+
+  /// No description provided for @languageIndonesian.
+  ///
+  /// In en, this message translates to:
+  /// **'Bahasa Indonesia'**
+  String get languageIndonesian;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @appearanceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get appearanceMotion;
+
+  /// No description provided for @motionFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get motionFull;
+
+  /// No description provided for @motionReduced.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced'**
+  String get motionReduced;
+
+  /// No description provided for @appearanceTextScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get appearanceTextScale;
+
+  /// No description provided for @textScaleNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get textScaleNormal;
+
+  /// No description provided for @textScaleLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Large · 1.3×'**
+  String get textScaleLarge;
+
+  /// No description provided for @textScaleExtraLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large · 1.6×'**
+  String get textScaleExtraLarge;
+
+  /// No description provided for @textScaleHuge.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum · 2×'**
+  String get textScaleHuge;
+
+  /// No description provided for @appearanceHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get appearanceHaptics;
+
+  /// No description provided for @hapticsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get hapticsOff;
+
+  /// No description provided for @hapticsLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get hapticsLight;
+
+  /// No description provided for @hapticsFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get hapticsFull;
+
+  /// No description provided for @appearancePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Live preview'**
+  String get appearancePreview;
+
+  /// No description provided for @amountMasked.
+  ///
+  /// In en, this message translates to:
+  /// **'Rp••••••'**
+  String get amountMasked;
+
+  /// No description provided for @budgetBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget breakdown'**
+  String get budgetBreakdownTitle;
+
+  /// No description provided for @budgetSpentToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent today'**
+  String get budgetSpentToday;
+
+  /// No description provided for @budgetReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved for agendas'**
+  String get budgetReserved;
+
+  /// No description provided for @budgetAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get budgetAvailable;
+
+  /// No description provided for @budgetEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change budget'**
+  String get budgetEdit;
+
+  /// No description provided for @entryVoidedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Voided'**
+  String get entryVoidedBadge;
+
+  /// No description provided for @composerUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction undone'**
+  String get composerUndone;
+
+  /// No description provided for @agendaEstimateInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate must be a valid amount.'**
+  String get agendaEstimateInvalid;
+
+  /// No description provided for @agendaNoExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching expense from this wallet today.'**
+  String get agendaNoExisting;
+
+  /// No description provided for @agendaCompletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Agenda completed'**
+  String get agendaCompletedToast;
+
+  /// No description provided for @oriReplyBudgetUnset.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven’t set a daily budget yet. Set one on Home to see what is available today.'**
+  String get oriReplyBudgetUnset;
+
+  /// No description provided for @walletColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Card color'**
+  String get walletColorLabel;
+
+  /// No description provided for @walletColorOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get walletColorOcean;
+
+  /// No description provided for @walletColorViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get walletColorViolet;
+
+  /// No description provided for @walletColorForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get walletColorForest;
+
+  /// No description provided for @walletColorSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get walletColorSunset;
+
+  /// No description provided for @composerDetailsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details'**
+  String get composerDetailsOpen;
+
+  /// No description provided for @homeReorderSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Section order'**
+  String get homeReorderSection;
+
+  /// No description provided for @errorAgendaState.
+  ///
+  /// In en, this message translates to:
+  /// **'The agenda changed. Reload and try again.'**
+  String get errorAgendaState;
+
+  /// No description provided for @errorWalletNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet not found.'**
+  String get errorWalletNotFound;
+
+  /// No description provided for @errorEntryNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction not found.'**
+  String get errorEntryNotFound;
+
+  /// No description provided for @errorInvalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is not valid.'**
+  String get errorInvalidAmount;
+
+  /// No description provided for @errorInvalidEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'The transaction details are incomplete.'**
+  String get errorInvalidEntry;
+
+  /// No description provided for @errorAgendaLinkedEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction is already linked to an agenda.'**
+  String get errorAgendaLinkedEntry;
+
+  /// No description provided for @errorAgendaNotRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'The agenda isn’t running or is already complete.'**
+  String get errorAgendaNotRunning;
+
+  /// No description provided for @errorExistingEntryInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'A linked transaction must be an expense on the same day from the agenda’s wallet.'**
+  String get errorExistingEntryInvalid;
+
+  /// No description provided for @errorNoWalletForAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wallet for this agenda first.'**
+  String get errorNoWalletForAgenda;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'id'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'id':
+      return AppLocalizationsId();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

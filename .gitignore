@@ -1,0 +1,35 @@
+# Secrets and signing (never commit)
+local.properties
+*.jks
+*.keystore
+key.properties
+.env
+.env.*
+*.env
+google-services.json
+
+# AI / local documentation is kept out of this repository
+*.md
+
+# Design source files are kept locally, not part of the app source
+/Orrery-UI.pen
+/Orrery-UI-assets/
+
+# Android / Gradle / tooling
+.gradle/
+.kotlin/
+.idea/
+**/build/
+*.iml
+.DS_Store
+__pycache__/
+*.pyc
+
+# Flutter / Dart generated
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+coverage/

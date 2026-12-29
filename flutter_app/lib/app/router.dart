@@ -1,0 +1,148 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../design_system/tokens/orrery_tokens.dart';
+import '../features/agenda/presentation/agenda_screen.dart';
+import '../features/appearance/presentation/appearance_screen.dart';
+import '../features/composer/presentation/composer_screen.dart';
+import '../features/finance/presentation/finance_screen.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/ledger/application/ledger_providers.dart';
+import '../features/ledger/presentation/entry_detail_screen.dart';
+import '../features/ori/presentation/ori_screen.dart';
+import '../features/quick_add/presentation/quick_add_route_page.dart';
+import '../features/welcome/presentation/welcome_screen.dart';
+import 'app_shell.dart';
+
+class ProfileRefreshListenable extends ChangeNotifier {
+  void refresh() => notifyListeners();
+}
+
+GoRouter createOrreryRouter({
+  required ProfileRefreshListenable refresh,
+  required DataProfile Function() readProfile,
+}) {
+  return GoRouter(
+    initialLocation: '/home',
+    refreshListenable: refresh,
+    redirect: (BuildContext context, GoRouterState state) {
+      final DataProfile profile = readProfile();
+      final String path = state.uri.path;
+      final bool atWelcome = path == '/welcome';
+      final bool atAppearance = path == '/appearance';
+      if (profile == DataProfile.none) {
+        if (!atWelcome && !atAppearance) return '/welcome';
+        return null;
+      }
+      if (atWelcome) return '/home';
+      return null;
+    },
+    routes: <RouteBase>[
+      GoRoute(
+        path: '/welcome',
+        builder: (BuildContext context, GoRouterState state) =>
+            const WelcomeScreen(),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (
+          BuildContext context,
+          GoRouterState state,
+          StatefulNavigationShell navigationShell,
+        ) => AppShell(navigationShell: navigationShell),
+        branches: <StatefulShellBranch>[
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/home',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/finance',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const FinanceScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/agenda',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const AgendaScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: '/ori',
+                builder: (BuildContext context, GoRouterState state) =>
+                    const OriScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/quick-add',
+        pageBuilder: (BuildContext context, GoRouterState state) {
+          return CustomTransitionPage<void>(
+            key: state.pageKey,
+            opaque: false,
+            barrierDismissible: false,
+            child: const QuickAddRoutePage(),
+            transitionDuration: OrreryMotion.sheet,
+            reverseTransitionDuration: OrreryMotion.normal,
+            transitionsBuilder:
+                (
+                  BuildContext context,
+                  Animation<double> animation,
+                  Animation<double> secondaryAnimation,
+                  Widget child,
+                ) {
+                  final bool reduced =
+                      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+                  if (reduced) return child;
+                  final Animation<double> curved = CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutCubic,
+                    reverseCurve: Curves.easeInCubic,
+                  );
+                  return FadeTransition(
+                    opacity: curved,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 1),
+                        end: Offset.zero,
+                      ).animate(curved),
+                      child: child,
+                    ),
+                  );
+                },
+          );
+        },
+      ),
+      GoRoute(
+        path: '/compose/:kind',
+        builder: (BuildContext context, GoRouterState state) =>
+            ComposerScreen(kind: state.pathParameters['kind'] ?? 'expense'),
+      ),
+      GoRoute(
+        path: '/appearance',
+        builder: (BuildContext context, GoRouterState state) =>
+            const AppearanceScreen(),
+      ),
+      GoRoute(
+        path: '/entry/:id',
+        builder: (BuildContext context, GoRouterState state) =>
+            EntryDetailScreen(entryId: state.pathParameters['id'] ?? ''),
+      ),
+    ],
+  );
+}
