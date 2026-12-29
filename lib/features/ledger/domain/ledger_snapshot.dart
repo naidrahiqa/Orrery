@@ -10,6 +10,12 @@ class LedgerSnapshot {
     required this.agendas,
     required this.entries,
     required this.settlements,
+    required this.savingsGoals,
+    required this.debts,
+    required this.habits,
+    required this.habitLogs,
+    required this.investments,
+    required this.trades,
   });
 
   final Profile? profile;
@@ -17,6 +23,12 @@ class LedgerSnapshot {
   final List<Agenda> agendas;
   final List<Entry> entries;
   final List<Settlement> settlements;
+  final List<SavingsGoal> savingsGoals;
+  final List<Debt> debts;
+  final List<Habit> habits;
+  final List<HabitLog> habitLogs;
+  final List<Investment> investments;
+  final List<Trade> trades;
 
   String get currency => profile?.currency ?? 'IDR';
   int get dailyLimitMinor => profile?.dailyLimitMinor ?? 0;
@@ -94,6 +106,14 @@ class LedgerSnapshot {
     entries: entries,
     settlements: settlements,
   );
+
+  Set<String> habitDaysFor(String habitId) => <String>{
+    for (final HabitLog log in habitLogs)
+      if (log.habitId == habitId) log.day,
+  };
+
+  bool isHabitDone(String habitId, String day) =>
+      habitLogs.any((HabitLog log) => log.habitId == habitId && log.day == day);
 }
 
 int totalBalanceMinorOf(Iterable<Wallet> wallets, Iterable<Entry> entries) =>

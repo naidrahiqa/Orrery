@@ -12,6 +12,11 @@ import '../features/home/presentation/home_screen.dart';
 import '../features/ledger/application/ledger_providers.dart';
 import '../features/ledger/presentation/entry_detail_screen.dart';
 import '../features/ori/presentation/ori_screen.dart';
+import '../features/planning/presentation/debt_screen.dart';
+import '../features/planning/presentation/habits_screen.dart';
+import '../features/planning/presentation/investments_screen.dart';
+import '../features/planning/presentation/savings_screen.dart';
+import '../features/planning/presentation/trading_journal_screen.dart';
 import '../features/quick_add/presentation/quick_add_route_page.dart';
 import '../features/statistics/presentation/statistics_screen.dart';
 import '../features/transfer/presentation/transfer_screen.dart';
@@ -150,6 +155,31 @@ GoRouter createOrreryRouter({
         path: '/statistics',
         builder: (BuildContext context, GoRouterState state) =>
             const StatisticsScreen(),
+      ),
+      GoRoute(
+        path: '/savings',
+        builder: (BuildContext context, GoRouterState state) =>
+            const SavingsScreen(),
+      ),
+      GoRoute(
+        path: '/debts',
+        builder: (BuildContext context, GoRouterState state) =>
+            const DebtsScreen(),
+      ),
+      GoRoute(
+        path: '/habits',
+        builder: (BuildContext context, GoRouterState state) =>
+            const HabitsScreen(),
+      ),
+      GoRoute(
+        path: '/investments',
+        builder: (BuildContext context, GoRouterState state) =>
+            const InvestmentsScreen(),
+      ),
+      GoRoute(
+        path: '/trading',
+        builder: (BuildContext context, GoRouterState state) =>
+            const TradingJournalScreen(),
       ),
       GoRoute(
         path: '/appearance',

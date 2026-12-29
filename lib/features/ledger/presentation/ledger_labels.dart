@@ -77,6 +77,26 @@ String localizedSeedText(AppLocalizations l10n, String raw) {
       return l10n.transferOutTitle;
     case '@transfer:in':
       return l10n.transferInTitle;
+    case '@seed:savings_emergency':
+      return l10n.seed_savings_emergency;
+    case '@seed:savings_holiday':
+      return l10n.seed_savings_holiday;
+    case '@seed:debt_laptop':
+      return l10n.seed_debt_laptop;
+    case '@seed:debt_laptop_note':
+      return l10n.seed_debt_laptop_note;
+    case '@seed:debt_friend':
+      return l10n.seed_debt_friend;
+    case '@seed:habit_water':
+      return l10n.seed_habit_water;
+    case '@seed:habit_exercise':
+      return l10n.seed_habit_exercise;
+    case '@seed:investment_bbca':
+      return l10n.seed_investment_bbca;
+    case '@seed:investment_fund':
+      return l10n.seed_investment_fund;
+    case '@seed:investment_gold':
+      return l10n.seed_investment_gold;
     default:
       return raw;
   }

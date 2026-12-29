@@ -55,6 +55,16 @@ Future<void> _capture(WidgetTester tester, String name) async {
 
 Finder _key(String key) => find.byKey(ValueKey<String>(key));
 
+Future<void> _openQuickFeature(WidgetTester tester, String label) async {
+  await tester.tap(_key('nav-quick-add'));
+  await tester.pumpAndSettle();
+  final Finder target = find.text(label);
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(_loadFonts);
 
@@ -302,5 +312,44 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     await _capture(tester, 'composer_expense_solar_id');
+  });
+
+  testWidgets('savings solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Savings');
+    await _capture(tester, 'savings_solar_en');
+  });
+
+  testWidgets('debts solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Debt');
+    await _capture(tester, 'debts_solar_en');
+  });
+
+  testWidgets('habits solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Habits');
+    await _capture(tester, 'habits_solar_en');
+  });
+
+  testWidgets('investments solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Investment');
+    await _capture(tester, 'investments_solar_en');
+  });
+
+  testWidgets('trading lunar indonesian', (WidgetTester tester) async {
+    await pumpOrrery(
+      tester,
+      devicePixelRatio: 2,
+      initialPrefs: _appearance(theme: 'lunar', locale: 'indonesian'),
+    );
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Jurnal trading');
+    await _capture(tester, 'trading_lunar_id');
   });
 }

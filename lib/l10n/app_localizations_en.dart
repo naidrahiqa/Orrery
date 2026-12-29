@@ -1093,4 +1093,431 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statisticsSpending => 'Spending';
+
+  @override
+  String get seed_savings_emergency => 'Emergency fund';
+
+  @override
+  String get seed_savings_holiday => 'Holiday fund';
+
+  @override
+  String get seed_debt_laptop => 'Laptop installment';
+
+  @override
+  String get seed_debt_laptop_note => 'Paid monthly';
+
+  @override
+  String get seed_debt_friend => 'Loan to Adit';
+
+  @override
+  String get seed_habit_water => 'Drink water';
+
+  @override
+  String get seed_habit_exercise => 'Exercise';
+
+  @override
+  String get seed_investment_bbca => 'BBCA shares';
+
+  @override
+  String get seed_investment_fund => 'Money market fund';
+
+  @override
+  String get seed_investment_gold => 'Digital gold';
+
+  @override
+  String planDeleteConfirmTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get planDeleteConfirmBody => 'This can’t be undone.';
+
+  @override
+  String get planInvalidName => 'Enter a name.';
+
+  @override
+  String get planInvalidAmount => 'Enter a valid amount.';
+
+  @override
+  String get planAmountTooLarge => 'That amount is too large.';
+
+  @override
+  String get planOptionalHint => 'Optional';
+
+  @override
+  String get planDeletedToast => 'Deleted';
+
+  @override
+  String get savingsTitle => 'Savings';
+
+  @override
+  String get savingsTotalSaved => 'Total saved';
+
+  @override
+  String savingsTotalTarget(String amount) {
+    return 'of $amount target';
+  }
+
+  @override
+  String savingsGoalCount(int count) {
+    return '$count goals';
+  }
+
+  @override
+  String get savingsEmptyTitle => 'No savings goals yet';
+
+  @override
+  String get savingsEmptyBody => 'Create a goal and add funds as you go.';
+
+  @override
+  String get savingsAddTitle => 'New savings goal';
+
+  @override
+  String get savingsNameLabel => 'Goal name';
+
+  @override
+  String get savingsNameHint => 'Emergency fund';
+
+  @override
+  String get savingsTargetLabel => 'Target amount';
+
+  @override
+  String get savingsInitialLabel => 'Already saved';
+
+  @override
+  String get savingsAddFunds => 'Add funds';
+
+  @override
+  String savingsDepositTitle(String name) {
+    return 'Add to $name';
+  }
+
+  @override
+  String get savingsDepositField => 'Amount';
+
+  @override
+  String get savingsDeposited => 'Funds added';
+
+  @override
+  String savingsProgressLabel(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String savingsPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get savingsInitialTooHigh =>
+      'Saved amount can’t be more than the target.';
+
+  @override
+  String get debtsTitle => 'Debts';
+
+  @override
+  String get debtsOwedByMe => 'I owe';
+
+  @override
+  String get debtsOwedToMe => 'Owed to me';
+
+  @override
+  String get debtsNetLabel => 'Net position';
+
+  @override
+  String get debtsEmptyTitle => 'No debts tracked';
+
+  @override
+  String get debtsEmptyBody => 'Track what you owe and what others owe you.';
+
+  @override
+  String get debtsAddTitle => 'New debt';
+
+  @override
+  String get debtsNameLabel => 'Name';
+
+  @override
+  String get debtsNameHint => 'Laptop installment';
+
+  @override
+  String get debtsDirectionLabel => 'Type';
+
+  @override
+  String get debtsTotalLabel => 'Total amount';
+
+  @override
+  String get debtsNoteLabel => 'Note';
+
+  @override
+  String debtsPaidLabel(String paid, String total) {
+    return '$paid of $total paid';
+  }
+
+  @override
+  String debtsRemaining(String amount) {
+    return 'Remaining $amount';
+  }
+
+  @override
+  String get debtsRecordPayment => 'Record payment';
+
+  @override
+  String debtsPaymentTitle(String name) {
+    return 'Payment for $name';
+  }
+
+  @override
+  String get debtsPaymentField => 'Payment amount';
+
+  @override
+  String get debtsPaymentWallet => 'Link to wallet';
+
+  @override
+  String get debtsPaymentNoWallet => 'Don’t link a wallet';
+
+  @override
+  String get debtsPaymentTooLarge =>
+      'Payment is larger than the remaining balance.';
+
+  @override
+  String get debtsPaymentRecorded => 'Payment recorded';
+
+  @override
+  String get debtsSettledBadge => 'Settled';
+
+  @override
+  String get habitsTitle => 'Habits';
+
+  @override
+  String habitsTodayProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get habitsEmptyTitle => 'No habits yet';
+
+  @override
+  String get habitsEmptyBody =>
+      'Add a habit and check in each day to build a streak.';
+
+  @override
+  String get habitsAddTitle => 'New habit';
+
+  @override
+  String get habitsNameLabel => 'Habit name';
+
+  @override
+  String get habitsNameHint => 'Drink water';
+
+  @override
+  String get habitsColorLabel => 'Color';
+
+  @override
+  String habitsStreak(int count) {
+    return '$count day streak';
+  }
+
+  @override
+  String get habitsStreakZero => 'No streak yet';
+
+  @override
+  String get habitsDoneToday => 'Done today';
+
+  @override
+  String get habitsNotDoneToday => 'Not done yet today';
+
+  @override
+  String habitsCheckDay(String habit, String day) {
+    return 'Toggle $habit for $day';
+  }
+
+  @override
+  String get investmentsTitle => 'Investments';
+
+  @override
+  String get investmentsPortfolioValue => 'Portfolio value';
+
+  @override
+  String get investmentsInvested => 'Invested';
+
+  @override
+  String get investmentsReturn => 'Return';
+
+  @override
+  String get investmentsAllocation => 'Allocation';
+
+  @override
+  String get investmentsEmptyTitle => 'No investments yet';
+
+  @override
+  String get investmentsEmptyBody =>
+      'Add holdings to track cost, value, and return.';
+
+  @override
+  String get investmentsAddTitle => 'New investment';
+
+  @override
+  String get investmentsNameLabel => 'Asset name';
+
+  @override
+  String get investmentsNameHint => 'BBCA shares';
+
+  @override
+  String get investmentsTypeLabel => 'Asset type';
+
+  @override
+  String get investmentsCostLabel => 'Invested amount';
+
+  @override
+  String get investmentsValueLabel => 'Current value';
+
+  @override
+  String get investmentsNoteLabel => 'Note';
+
+  @override
+  String get investmentsUpdateValue => 'Update value';
+
+  @override
+  String investmentsUpdateTitle(String name) {
+    return 'Update $name';
+  }
+
+  @override
+  String get investmentsValueUpdated => 'Value updated';
+
+  @override
+  String get investmentTypeStock => 'Stock';
+
+  @override
+  String get investmentTypeFund => 'Fund';
+
+  @override
+  String get investmentTypeBond => 'Bond';
+
+  @override
+  String get investmentTypeGold => 'Gold';
+
+  @override
+  String get investmentTypeCrypto => 'Crypto';
+
+  @override
+  String get investmentTypeOther => 'Other';
+
+  @override
+  String investmentsOfPortfolio(int percent) {
+    return '$percent% of portfolio';
+  }
+
+  @override
+  String get tradingTitle => 'Trading journal';
+
+  @override
+  String get tradingRealizedPnl => 'Realized P&L';
+
+  @override
+  String get tradingWinRate => 'Win rate';
+
+  @override
+  String get tradingOpenTrades => 'Open';
+
+  @override
+  String get tradingClosedTrades => 'Closed';
+
+  @override
+  String tradingWinRateValue(int rate) {
+    return '$rate%';
+  }
+
+  @override
+  String get tradingEmptyTitle => 'No trades logged';
+
+  @override
+  String get tradingEmptyBody =>
+      'Record entries and close them to see your P&L.';
+
+  @override
+  String get tradingAddTitle => 'New trade';
+
+  @override
+  String get tradingSymbolLabel => 'Symbol';
+
+  @override
+  String get tradingSymbolHint => 'BBCA';
+
+  @override
+  String get tradingDirectionLabel => 'Direction';
+
+  @override
+  String get tradingDirectionLong => 'Long';
+
+  @override
+  String get tradingDirectionShort => 'Short';
+
+  @override
+  String get tradingQuantityLabel => 'Quantity';
+
+  @override
+  String get tradingEntryLabel => 'Entry price';
+
+  @override
+  String get tradingExitLabel => 'Exit price';
+
+  @override
+  String get tradingFeeLabel => 'Fee';
+
+  @override
+  String get tradingNoteLabel => 'Note';
+
+  @override
+  String get tradingOpenBadge => 'Open';
+
+  @override
+  String get tradingClosedBadge => 'Closed';
+
+  @override
+  String get tradingCloseAction => 'Close trade';
+
+  @override
+  String tradingCloseTitle(String symbol) {
+    return 'Close $symbol';
+  }
+
+  @override
+  String get tradingClosedToast => 'Trade closed';
+
+  @override
+  String tradingEntrySummary(String qty, String price) {
+    return '$qty @ $price';
+  }
+
+  @override
+  String tradingExitSummary(String price) {
+    return 'Exit $price';
+  }
+
+  @override
+  String get tradingNotClosed => 'Not closed yet';
+
+  @override
+  String get tradingQuantityInvalid => 'Quantity must be greater than zero.';
+
+  @override
+  String get tradingSymbolRequired => 'Enter a symbol.';
+
+  @override
+  String get tradingInvalidPrice => 'Enter a valid price.';
+
+  @override
+  String get planSavedToast => 'Saved';
+
+  @override
+  String investmentsReturnValue(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get debtsRemainingLabel => 'Remaining';
+
+  @override
+  String get habitsTodayLabel => 'Today';
 }

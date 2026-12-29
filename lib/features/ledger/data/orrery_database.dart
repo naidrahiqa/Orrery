@@ -72,10 +72,116 @@ class Settlements extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{agendaId};
 }
 
-@DriftDatabase(tables: <Type>[Profiles, Wallets, Agendas, Entries, Settlements])
+class SavingsGoals extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get targetMinor => integer()();
+  IntColumn get savedMinor => integer().withDefault(const Constant(0))();
+  TextColumn get colorKey => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class Debts extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get direction => text()();
+  IntColumn get totalMinor => integer()();
+  IntColumn get paidMinor => integer().withDefault(const Constant(0))();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class Habits extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get colorKey => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class HabitLogs extends Table {
+  TextColumn get id => text()();
+  TextColumn get habitId => text()();
+  TextColumn get day => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class Investments extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get type => text()();
+  IntColumn get costMinor => integer()();
+  IntColumn get valueMinor => integer()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class Trades extends Table {
+  TextColumn get id => text()();
+  TextColumn get symbol => text()();
+  TextColumn get direction => text()();
+  IntColumn get quantity => integer()();
+  IntColumn get entryPriceMinor => integer()();
+  IntColumn get exitPriceMinor => integer().nullable()();
+  IntColumn get feeMinor => integer().withDefault(const Constant(0))();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  DateTimeColumn get openedAt => dateTime()();
+  DateTimeColumn get closedAt => dateTime().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+@DriftDatabase(
+  tables: <Type>[
+    Profiles,
+    Wallets,
+    Agendas,
+    Entries,
+    Settlements,
+    SavingsGoals,
+    Debts,
+    Habits,
+    HabitLogs,
+    Investments,
+    Trades,
+  ],
+)
 class OrreryDatabase extends _$OrreryDatabase {
   OrreryDatabase(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (Migrator m) async {
+      await m.createAll();
+    },
+    onUpgrade: (Migrator m, int from, int to) async {
+      if (from < 2) {
+        await m.createTable(savingsGoals);
+        await m.createTable(debts);
+        await m.createTable(habits);
+        await m.createTable(habitLogs);
+        await m.createTable(investments);
+        await m.createTable(trades);
+      }
+    },
+  );
 }

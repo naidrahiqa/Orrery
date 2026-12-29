@@ -7,10 +7,8 @@ import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
 import '../../../design_system/widgets/orrery_inputs.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
-import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../composer/domain/quick_entry_parser.dart';
-import '../../ledger/presentation/budget_dialogs.dart';
 
 enum _QuickTab { type, voice, scan, manual }
 
@@ -66,13 +64,10 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
     context.go(location);
   }
 
-  Future<void> _comingSoon(String feature) async {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    await showUnavailableSheet(
-      context,
-      title: l10n.quickAddUnavailableTitle(feature),
-      body: l10n.quickAddUnavailableBody,
-    );
+  void _openFeature(String location) {
+    FocusScope.of(context).unfocus();
+    ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
+    context.pushReplacement(location);
   }
 
   @override
@@ -188,18 +183,16 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                   icon: Icons.pie_chart_rounded,
                   background: colors.mint,
                   iconColor: colors.good,
-                  soonLabel: l10n.comingSoonBadge,
                   semanticLabel: l10n.quickAddInvestment,
-                  onTap: () => _comingSoon(l10n.quickAddInvestment),
+                  onTap: () => _openFeature('/investments'),
                 ),
                 _ActionTile(
                   label: l10n.quickAddTradingJournal,
                   icon: Icons.menu_book_rounded,
                   background: colors.tint,
                   iconColor: colors.brand,
-                  soonLabel: l10n.comingSoonBadge,
                   semanticLabel: l10n.quickAddTradingJournal,
-                  onTap: () => _comingSoon(l10n.quickAddTradingJournal),
+                  onTap: () => _openFeature('/trading'),
                 ),
               ];
               if (singleColumn) {
@@ -257,7 +250,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                     icon: Icons.repeat_rounded,
                     background: colors.mint,
                     iconColor: colors.good,
-                    onTap: () => _comingSoon(l10n.quickAddHabit),
+                    onTap: () => _openFeature('/habits'),
                   ),
                   _CircleShortcut(
                     width: width,
@@ -265,7 +258,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                     icon: Icons.credit_card_rounded,
                     background: colors.peach,
                     iconColor: colors.bad,
-                    onTap: () => _comingSoon(l10n.quickAddDebt),
+                    onTap: () => _openFeature('/debts'),
                   ),
                   _CircleShortcut(
                     width: width,
@@ -273,7 +266,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                     icon: Icons.savings_rounded,
                     background: colors.tint,
                     iconColor: colors.brand,
-                    onTap: () => _comingSoon(l10n.quickAddSavings),
+                    onTap: () => _openFeature('/savings'),
                   ),
                   _CircleShortcut(
                     width: width,
@@ -330,7 +323,6 @@ class _ActionTile extends StatelessWidget {
     required this.iconColor,
     required this.semanticLabel,
     required this.onTap,
-    this.soonLabel,
   });
 
   final String label;
@@ -339,16 +331,13 @@ class _ActionTile extends StatelessWidget {
   final Color iconColor;
   final String semanticLabel;
   final VoidCallback onTap;
-  final String? soonLabel;
 
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
     return OrreryPressable(
       onTap: onTap,
-      semanticLabel: soonLabel == null
-          ? semanticLabel
-          : '$semanticLabel, ${soonLabel!}',
+      semanticLabel: semanticLabel,
       child: Container(
         constraints: const BoxConstraints(minHeight: 76),
         padding: const EdgeInsets.all(12),
@@ -376,14 +365,6 @@ class _ActionTile extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text(label, style: OrreryTypography.cardTitle(colors.ink)),
-                  if (soonLabel != null) ...<Widget>[
-                    const SizedBox(height: 5),
-                    OrreryBadge(
-                      label: soonLabel!,
-                      background: colors.surface,
-                      foreground: colors.muted,
-                    ),
-                  ],
                 ],
               ),
             ),

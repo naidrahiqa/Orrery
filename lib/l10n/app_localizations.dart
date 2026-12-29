@@ -2102,6 +2102,774 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Spending'**
   String get statisticsSpending;
+
+  /// No description provided for @seed_savings_emergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get seed_savings_emergency;
+
+  /// No description provided for @seed_savings_holiday.
+  ///
+  /// In en, this message translates to:
+  /// **'Holiday fund'**
+  String get seed_savings_holiday;
+
+  /// No description provided for @seed_debt_laptop.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop installment'**
+  String get seed_debt_laptop;
+
+  /// No description provided for @seed_debt_laptop_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid monthly'**
+  String get seed_debt_laptop_note;
+
+  /// No description provided for @seed_debt_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan to Adit'**
+  String get seed_debt_friend;
+
+  /// No description provided for @seed_habit_water.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water'**
+  String get seed_habit_water;
+
+  /// No description provided for @seed_habit_exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise'**
+  String get seed_habit_exercise;
+
+  /// No description provided for @seed_investment_bbca.
+  ///
+  /// In en, this message translates to:
+  /// **'BBCA shares'**
+  String get seed_investment_bbca;
+
+  /// No description provided for @seed_investment_fund.
+  ///
+  /// In en, this message translates to:
+  /// **'Money market fund'**
+  String get seed_investment_fund;
+
+  /// No description provided for @seed_investment_gold.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital gold'**
+  String get seed_investment_gold;
+
+  /// No description provided for @planDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String planDeleteConfirmTitle(String name);
+
+  /// No description provided for @planDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can’t be undone.'**
+  String get planDeleteConfirmBody;
+
+  /// No description provided for @planInvalidName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get planInvalidName;
+
+  /// No description provided for @planInvalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount.'**
+  String get planInvalidAmount;
+
+  /// No description provided for @planAmountTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'That amount is too large.'**
+  String get planAmountTooLarge;
+
+  /// No description provided for @planOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get planOptionalHint;
+
+  /// No description provided for @planDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get planDeletedToast;
+
+  /// No description provided for @savingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get savingsTitle;
+
+  /// No description provided for @savingsTotalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Total saved'**
+  String get savingsTotalSaved;
+
+  /// No description provided for @savingsTotalTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount} target'**
+  String savingsTotalTarget(String amount);
+
+  /// No description provided for @savingsGoalCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} goals'**
+  String savingsGoalCount(int count);
+
+  /// No description provided for @savingsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goals yet'**
+  String get savingsEmptyTitle;
+
+  /// No description provided for @savingsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a goal and add funds as you go.'**
+  String get savingsEmptyBody;
+
+  /// No description provided for @savingsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New savings goal'**
+  String get savingsAddTitle;
+
+  /// No description provided for @savingsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get savingsNameLabel;
+
+  /// No description provided for @savingsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get savingsNameHint;
+
+  /// No description provided for @savingsTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get savingsTargetLabel;
+
+  /// No description provided for @savingsInitialLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved'**
+  String get savingsInitialLabel;
+
+  /// No description provided for @savingsAddFunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Add funds'**
+  String get savingsAddFunds;
+
+  /// No description provided for @savingsDepositTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {name}'**
+  String savingsDepositTitle(String name);
+
+  /// No description provided for @savingsDepositField.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get savingsDepositField;
+
+  /// No description provided for @savingsDeposited.
+  ///
+  /// In en, this message translates to:
+  /// **'Funds added'**
+  String get savingsDeposited;
+
+  /// No description provided for @savingsProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String savingsProgressLabel(String saved, String target);
+
+  /// No description provided for @savingsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String savingsPercent(int percent);
+
+  /// No description provided for @savingsInitialTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved amount can’t be more than the target.'**
+  String get savingsInitialTooHigh;
+
+  /// No description provided for @debtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get debtsTitle;
+
+  /// No description provided for @debtsOwedByMe.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe'**
+  String get debtsOwedByMe;
+
+  /// No description provided for @debtsOwedToMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to me'**
+  String get debtsOwedToMe;
+
+  /// No description provided for @debtsNetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Net position'**
+  String get debtsNetLabel;
+
+  /// No description provided for @debtsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No debts tracked'**
+  String get debtsEmptyTitle;
+
+  /// No description provided for @debtsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Track what you owe and what others owe you.'**
+  String get debtsEmptyBody;
+
+  /// No description provided for @debtsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New debt'**
+  String get debtsAddTitle;
+
+  /// No description provided for @debtsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get debtsNameLabel;
+
+  /// No description provided for @debtsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Laptop installment'**
+  String get debtsNameHint;
+
+  /// No description provided for @debtsDirectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get debtsDirectionLabel;
+
+  /// No description provided for @debtsTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get debtsTotalLabel;
+
+  /// No description provided for @debtsNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get debtsNoteLabel;
+
+  /// No description provided for @debtsPaidLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {total} paid'**
+  String debtsPaidLabel(String paid, String total);
+
+  /// No description provided for @debtsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining {amount}'**
+  String debtsRemaining(String amount);
+
+  /// No description provided for @debtsRecordPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment'**
+  String get debtsRecordPayment;
+
+  /// No description provided for @debtsPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment for {name}'**
+  String debtsPaymentTitle(String name);
+
+  /// No description provided for @debtsPaymentField.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment amount'**
+  String get debtsPaymentField;
+
+  /// No description provided for @debtsPaymentWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Link to wallet'**
+  String get debtsPaymentWallet;
+
+  /// No description provided for @debtsPaymentNoWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t link a wallet'**
+  String get debtsPaymentNoWallet;
+
+  /// No description provided for @debtsPaymentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is larger than the remaining balance.'**
+  String get debtsPaymentTooLarge;
+
+  /// No description provided for @debtsPaymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get debtsPaymentRecorded;
+
+  /// No description provided for @debtsSettledBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debtsSettledBadge;
+
+  /// No description provided for @habitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Habits'**
+  String get habitsTitle;
+
+  /// No description provided for @habitsTodayProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String habitsTodayProgress(int done, int total);
+
+  /// No description provided for @habitsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits yet'**
+  String get habitsEmptyTitle;
+
+  /// No description provided for @habitsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a habit and check in each day to build a streak.'**
+  String get habitsEmptyBody;
+
+  /// No description provided for @habitsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New habit'**
+  String get habitsAddTitle;
+
+  /// No description provided for @habitsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get habitsNameLabel;
+
+  /// No description provided for @habitsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink water'**
+  String get habitsNameHint;
+
+  /// No description provided for @habitsColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get habitsColorLabel;
+
+  /// No description provided for @habitsStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} day streak'**
+  String habitsStreak(int count);
+
+  /// No description provided for @habitsStreakZero.
+  ///
+  /// In en, this message translates to:
+  /// **'No streak yet'**
+  String get habitsStreakZero;
+
+  /// No description provided for @habitsDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get habitsDoneToday;
+
+  /// No description provided for @habitsNotDoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet today'**
+  String get habitsNotDoneToday;
+
+  /// No description provided for @habitsCheckDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle {habit} for {day}'**
+  String habitsCheckDay(String habit, String day);
+
+  /// No description provided for @investmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Investments'**
+  String get investmentsTitle;
+
+  /// No description provided for @investmentsPortfolioValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfolio value'**
+  String get investmentsPortfolioValue;
+
+  /// No description provided for @investmentsInvested.
+  ///
+  /// In en, this message translates to:
+  /// **'Invested'**
+  String get investmentsInvested;
+
+  /// No description provided for @investmentsReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get investmentsReturn;
+
+  /// No description provided for @investmentsAllocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocation'**
+  String get investmentsAllocation;
+
+  /// No description provided for @investmentsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No investments yet'**
+  String get investmentsEmptyTitle;
+
+  /// No description provided for @investmentsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add holdings to track cost, value, and return.'**
+  String get investmentsEmptyBody;
+
+  /// No description provided for @investmentsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New investment'**
+  String get investmentsAddTitle;
+
+  /// No description provided for @investmentsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Asset name'**
+  String get investmentsNameLabel;
+
+  /// No description provided for @investmentsNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'BBCA shares'**
+  String get investmentsNameHint;
+
+  /// No description provided for @investmentsTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Asset type'**
+  String get investmentsTypeLabel;
+
+  /// No description provided for @investmentsCostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invested amount'**
+  String get investmentsCostLabel;
+
+  /// No description provided for @investmentsValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get investmentsValueLabel;
+
+  /// No description provided for @investmentsNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get investmentsNoteLabel;
+
+  /// No description provided for @investmentsUpdateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Update value'**
+  String get investmentsUpdateValue;
+
+  /// No description provided for @investmentsUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {name}'**
+  String investmentsUpdateTitle(String name);
+
+  /// No description provided for @investmentsValueUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Value updated'**
+  String get investmentsValueUpdated;
+
+  /// No description provided for @investmentTypeStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get investmentTypeStock;
+
+  /// No description provided for @investmentTypeFund.
+  ///
+  /// In en, this message translates to:
+  /// **'Fund'**
+  String get investmentTypeFund;
+
+  /// No description provided for @investmentTypeBond.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond'**
+  String get investmentTypeBond;
+
+  /// No description provided for @investmentTypeGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get investmentTypeGold;
+
+  /// No description provided for @investmentTypeCrypto.
+  ///
+  /// In en, this message translates to:
+  /// **'Crypto'**
+  String get investmentTypeCrypto;
+
+  /// No description provided for @investmentTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get investmentTypeOther;
+
+  /// No description provided for @investmentsOfPortfolio.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of portfolio'**
+  String investmentsOfPortfolio(int percent);
+
+  /// No description provided for @tradingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading journal'**
+  String get tradingTitle;
+
+  /// No description provided for @tradingRealizedPnl.
+  ///
+  /// In en, this message translates to:
+  /// **'Realized P&L'**
+  String get tradingRealizedPnl;
+
+  /// No description provided for @tradingWinRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Win rate'**
+  String get tradingWinRate;
+
+  /// No description provided for @tradingOpenTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tradingOpenTrades;
+
+  /// No description provided for @tradingClosedTrades.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get tradingClosedTrades;
+
+  /// No description provided for @tradingWinRateValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}%'**
+  String tradingWinRateValue(int rate);
+
+  /// No description provided for @tradingEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No trades logged'**
+  String get tradingEmptyTitle;
+
+  /// No description provided for @tradingEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record entries and close them to see your P&L.'**
+  String get tradingEmptyBody;
+
+  /// No description provided for @tradingAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New trade'**
+  String get tradingAddTitle;
+
+  /// No description provided for @tradingSymbolLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbol'**
+  String get tradingSymbolLabel;
+
+  /// No description provided for @tradingSymbolHint.
+  ///
+  /// In en, this message translates to:
+  /// **'BBCA'**
+  String get tradingSymbolHint;
+
+  /// No description provided for @tradingDirectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get tradingDirectionLabel;
+
+  /// No description provided for @tradingDirectionLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get tradingDirectionLong;
+
+  /// No description provided for @tradingDirectionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get tradingDirectionShort;
+
+  /// No description provided for @tradingQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get tradingQuantityLabel;
+
+  /// No description provided for @tradingEntryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry price'**
+  String get tradingEntryLabel;
+
+  /// No description provided for @tradingExitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit price'**
+  String get tradingExitLabel;
+
+  /// No description provided for @tradingFeeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee'**
+  String get tradingFeeLabel;
+
+  /// No description provided for @tradingNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get tradingNoteLabel;
+
+  /// No description provided for @tradingOpenBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tradingOpenBadge;
+
+  /// No description provided for @tradingClosedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get tradingClosedBadge;
+
+  /// No description provided for @tradingCloseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close trade'**
+  String get tradingCloseAction;
+
+  /// No description provided for @tradingCloseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {symbol}'**
+  String tradingCloseTitle(String symbol);
+
+  /// No description provided for @tradingClosedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade closed'**
+  String get tradingClosedToast;
+
+  /// No description provided for @tradingEntrySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} @ {price}'**
+  String tradingEntrySummary(String qty, String price);
+
+  /// No description provided for @tradingExitSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit {price}'**
+  String tradingExitSummary(String price);
+
+  /// No description provided for @tradingNotClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not closed yet'**
+  String get tradingNotClosed;
+
+  /// No description provided for @tradingQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be greater than zero.'**
+  String get tradingQuantityInvalid;
+
+  /// No description provided for @tradingSymbolRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a symbol.'**
+  String get tradingSymbolRequired;
+
+  /// No description provided for @tradingInvalidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price.'**
+  String get tradingInvalidPrice;
+
+  /// No description provided for @planSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get planSavedToast;
+
+  /// No description provided for @investmentsReturnValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ({percent})'**
+  String investmentsReturnValue(String amount, String percent);
+
+  /// No description provided for @debtsRemainingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get debtsRemainingLabel;
+
+  /// No description provided for @habitsTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get habitsTodayLabel;
 }
 
 class _AppLocalizationsDelegate

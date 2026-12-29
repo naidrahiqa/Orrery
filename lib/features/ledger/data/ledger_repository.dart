@@ -8,6 +8,7 @@ import 'package:path/path.dart' as p;
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/ids.dart';
+import '../../planning/domain/planning_math.dart';
 import '../domain/ledger_exceptions.dart';
 import '../domain/ledger_math.dart';
 import '../domain/ledger_snapshot.dart';
@@ -86,12 +87,55 @@ class LedgerRepository {
       final List<Settlement> settlements = await _db
           .select(_db.settlements)
           .get();
+      final List<SavingsGoal> savingsGoals =
+          await (_db.select(_db.savingsGoals)
+                ..orderBy(<OrderClauseGenerator<$SavingsGoalsTable>>[
+                  (t) => OrderingTerm.asc(t.createdAt),
+                ]))
+              .get();
+      final List<Debt> debts =
+          await (_db.select(_db.debts)
+                ..orderBy(<OrderClauseGenerator<$DebtsTable>>[
+                  (t) => OrderingTerm.asc(t.createdAt),
+                ]))
+              .get();
+      final List<Habit> habits =
+          await (_db.select(_db.habits)
+                ..orderBy(<OrderClauseGenerator<$HabitsTable>>[
+                  (t) => OrderingTerm.asc(t.createdAt),
+                ]))
+              .get();
+      final List<HabitLog> habitLogs =
+          await (_db.select(_db.habitLogs)
+                ..orderBy(<OrderClauseGenerator<$HabitLogsTable>>[
+                  (t) => OrderingTerm.asc(t.day),
+                ]))
+              .get();
+      final List<Investment> investments =
+          await (_db.select(_db.investments)
+                ..orderBy(<OrderClauseGenerator<$InvestmentsTable>>[
+                  (t) => OrderingTerm.asc(t.createdAt),
+                ]))
+              .get();
+      final List<Trade> trades =
+          await (_db.select(_db.trades)
+                ..orderBy(<OrderClauseGenerator<$TradesTable>>[
+                  (t) => OrderingTerm.desc(t.openedAt),
+                  (t) => OrderingTerm.desc(t.createdAt),
+                ]))
+              .get();
       return LedgerSnapshot(
         profile: profile,
         wallets: wallets,
         agendas: agendas,
         entries: entries,
         settlements: settlements,
+        savingsGoals: savingsGoals,
+        debts: debts,
+        habits: habits,
+        habitLogs: habitLogs,
+        investments: investments,
+        trades: trades,
       );
     });
   }
@@ -103,6 +147,12 @@ class LedgerRepository {
   }
 
   Future<void> _clearAll() async {
+    await _db.delete(_db.trades).go();
+    await _db.delete(_db.investments).go();
+    await _db.delete(_db.habitLogs).go();
+    await _db.delete(_db.habits).go();
+    await _db.delete(_db.debts).go();
+    await _db.delete(_db.savingsGoals).go();
     await _db.delete(_db.settlements).go();
     await _db.delete(_db.entries).go();
     await _db.delete(_db.agendas).go();
@@ -384,6 +434,167 @@ class LedgerRepository {
         kind: kindExpense,
         occurredAt: atToday(9, 15),
       );
+
+      // Planning sample data: savings, debts, habits, investments, trades.
+      await _db
+          .into(_db.savingsGoals)
+          .insert(
+            SavingsGoalsCompanion.insert(
+              id: 'sg_emergency',
+              name: '@seed:savings_emergency',
+              targetMinor: _idr(10000000),
+              savedMinor: Value<int>(_idr(3500000)),
+              colorKey: 'violet',
+              createdAt: now,
+            ),
+          );
+      await _db
+          .into(_db.savingsGoals)
+          .insert(
+            SavingsGoalsCompanion.insert(
+              id: 'sg_holiday',
+              name: '@seed:savings_holiday',
+              targetMinor: _idr(5000000),
+              savedMinor: Value<int>(_idr(1250000)),
+              colorKey: 'ocean',
+              createdAt: now.add(const Duration(seconds: 1)),
+            ),
+          );
+      await _db
+          .into(_db.debts)
+          .insert(
+            DebtsCompanion.insert(
+              id: 'debt_laptop',
+              name: '@seed:debt_laptop',
+              direction: debtOwedByMe,
+              totalMinor: _idr(6000000),
+              paidMinor: Value<int>(_idr(1500000)),
+              note: const Value<String>('@seed:debt_laptop_note'),
+              createdAt: now,
+            ),
+          );
+      await _db
+          .into(_db.debts)
+          .insert(
+            DebtsCompanion.insert(
+              id: 'debt_friend',
+              name: '@seed:debt_friend',
+              direction: debtOwedToMe,
+              totalMinor: _idr(500000),
+              paidMinor: Value<int>(_idr(200000)),
+              createdAt: now.add(const Duration(seconds: 1)),
+            ),
+          );
+      await _db
+          .into(_db.habits)
+          .insert(
+            HabitsCompanion.insert(
+              id: 'habit_water',
+              name: '@seed:habit_water',
+              colorKey: 'ocean',
+              createdAt: now,
+            ),
+          );
+      await _db
+          .into(_db.habits)
+          .insert(
+            HabitsCompanion.insert(
+              id: 'habit_exercise',
+              name: '@seed:habit_exercise',
+              colorKey: 'forest',
+              createdAt: now.add(const Duration(seconds: 1)),
+            ),
+          );
+      Future<void> addHabitLog(String id, String habitId, int daysAgo) async {
+        final DateTime day = DateTime(
+          today.year,
+          today.month,
+          today.day - daysAgo,
+        );
+        await _db
+            .into(_db.habitLogs)
+            .insert(
+              HabitLogsCompanion.insert(
+                id: id,
+                habitId: habitId,
+                day: dayKey(day),
+                createdAt: now,
+              ),
+            );
+      }
+
+      for (final int offset in <int>[0, 1, 2, 3]) {
+        await addHabitLog('hl_water_$offset', 'habit_water', offset);
+      }
+      for (final int offset in <int>[1, 3, 5]) {
+        await addHabitLog('hl_exercise_$offset', 'habit_exercise', offset);
+      }
+      await _db
+          .into(_db.investments)
+          .insert(
+            InvestmentsCompanion.insert(
+              id: 'inv_bbca',
+              name: '@seed:investment_bbca',
+              type: investmentTypeStock,
+              costMinor: _idr(4000000),
+              valueMinor: _idr(4350000),
+              createdAt: now,
+            ),
+          );
+      await _db
+          .into(_db.investments)
+          .insert(
+            InvestmentsCompanion.insert(
+              id: 'inv_fund',
+              name: '@seed:investment_fund',
+              type: investmentTypeFund,
+              costMinor: _idr(2000000),
+              valueMinor: _idr(2060000),
+              createdAt: now.add(const Duration(seconds: 1)),
+            ),
+          );
+      await _db
+          .into(_db.investments)
+          .insert(
+            InvestmentsCompanion.insert(
+              id: 'inv_gold',
+              name: '@seed:investment_gold',
+              type: investmentTypeGold,
+              costMinor: _idr(1500000),
+              valueMinor: _idr(1620000),
+              createdAt: now.add(const Duration(seconds: 2)),
+            ),
+          );
+      await _db
+          .into(_db.trades)
+          .insert(
+            TradesCompanion.insert(
+              id: 'trade_bbca',
+              symbol: 'BBCA',
+              direction: tradeDirectionLong,
+              quantity: 100,
+              entryPriceMinor: _idr(95000),
+              exitPriceMinor: Value<int?>(_idr(98500)),
+              feeMinor: Value<int>(_idr(15000)),
+              openedAt: now.subtract(const Duration(days: 12)),
+              closedAt: Value<DateTime?>(now.subtract(const Duration(days: 5))),
+              createdAt: now,
+            ),
+          );
+      await _db
+          .into(_db.trades)
+          .insert(
+            TradesCompanion.insert(
+              id: 'trade_tlkm',
+              symbol: 'TLKM',
+              direction: tradeDirectionLong,
+              quantity: 200,
+              entryPriceMinor: _idr(3800),
+              feeMinor: Value<int>(_idr(10000)),
+              openedAt: now.subtract(const Duration(days: 3)),
+              createdAt: now.add(const Duration(seconds: 1)),
+            ),
+          );
     });
     await _publish();
   }
@@ -956,6 +1167,495 @@ class LedgerRepository {
     });
     if (changed) await _publish();
     return resultEntryId;
+  }
+
+  // ---------------------------------------------------------------------
+  // Savings goals
+  // ---------------------------------------------------------------------
+
+  Future<String> addSavingsGoal({
+    required String name,
+    required int targetMinor,
+    int savedMinor = 0,
+    required String colorKey,
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('goal name required');
+    }
+    if (targetMinor <= 0 || !Money.isValidMinor(targetMinor)) {
+      throw const InvalidLedgerInputException('invalid target');
+    }
+    if (savedMinor < 0 ||
+        !Money.isValidMinor(savedMinor) ||
+        savedMinor > targetMinor) {
+      throw const InvalidLedgerInputException('invalid saved amount');
+    }
+    if (!walletColorKeys.contains(colorKey)) {
+      throw const InvalidLedgerInputException('invalid color');
+    }
+    final DateTime now = clock();
+    final String id = newId('savings');
+    await _db
+        .into(_db.savingsGoals)
+        .insert(
+          SavingsGoalsCompanion.insert(
+            id: id,
+            name: cleanName,
+            targetMinor: targetMinor,
+            savedMinor: Value<int>(savedMinor),
+            colorKey: colorKey,
+            createdAt: now,
+          ),
+        );
+    await _publish();
+    return id;
+  }
+
+  Future<void> depositToSavings(String goalId, int amountMinor) async {
+    if (amountMinor <= 0 || !Money.isValidMinor(amountMinor)) {
+      throw const InvalidLedgerInputException('invalid deposit');
+    }
+    await _db.transaction(() async {
+      final SavingsGoal? goal = await (_db.select(
+        _db.savingsGoals,
+      )..where((SavingsGoals t) => t.id.equals(goalId))).getSingleOrNull();
+      if (goal == null) {
+        throw const NotFoundLedgerException('savings goal missing');
+      }
+      final int next = addMinor(goal.savedMinor, amountMinor);
+      await (_db.update(_db.savingsGoals)
+            ..where((SavingsGoals t) => t.id.equals(goalId)))
+          .write(SavingsGoalsCompanion(savedMinor: Value<int>(next)));
+    });
+    await _publish();
+  }
+
+  Future<void> deleteSavingsGoal(String goalId) async {
+    await _db.transaction(() async {
+      final SavingsGoal? goal = await (_db.select(
+        _db.savingsGoals,
+      )..where((SavingsGoals t) => t.id.equals(goalId))).getSingleOrNull();
+      if (goal == null) {
+        throw const NotFoundLedgerException('savings goal missing');
+      }
+      await (_db.delete(
+        _db.savingsGoals,
+      )..where((SavingsGoals t) => t.id.equals(goalId))).go();
+    });
+    await _publish();
+  }
+
+  // ---------------------------------------------------------------------
+  // Debts
+  // ---------------------------------------------------------------------
+
+  Future<String> addDebt({
+    required String name,
+    required String direction,
+    required int totalMinor,
+    String note = '',
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('debt name required');
+    }
+    if (direction != debtOwedByMe && direction != debtOwedToMe) {
+      throw const InvalidLedgerInputException('invalid debt direction');
+    }
+    if (totalMinor <= 0 || !Money.isValidMinor(totalMinor)) {
+      throw const InvalidLedgerInputException('invalid debt total');
+    }
+    final DateTime now = clock();
+    final String id = newId('debt');
+    await _db
+        .into(_db.debts)
+        .insert(
+          DebtsCompanion.insert(
+            id: id,
+            name: cleanName,
+            direction: direction,
+            totalMinor: totalMinor,
+            note: Value<String>(note.trim()),
+            createdAt: now,
+          ),
+        );
+    await _publish();
+    return id;
+  }
+
+  /// Records a debt payment. When [walletId] is provided a matching ledger
+  /// entry (expense for money owed by the user, income for money owed to the
+  /// user) is created atomically in the same transaction.
+  Future<void> recordDebtPayment({
+    required String debtId,
+    required int amountMinor,
+    String? walletId,
+  }) async {
+    if (amountMinor <= 0 || !Money.isValidMinor(amountMinor)) {
+      throw const InvalidLedgerInputException('invalid payment');
+    }
+    final DateTime now = clock();
+    await _db.transaction(() async {
+      final Debt? debt = await (_db.select(
+        _db.debts,
+      )..where((Debts t) => t.id.equals(debtId))).getSingleOrNull();
+      if (debt == null) {
+        throw const NotFoundLedgerException('debt missing');
+      }
+      final int remaining = debtRemainingMinor(debt);
+      if (amountMinor > remaining) {
+        throw const InvalidLedgerInputException('payment exceeds remaining');
+      }
+      if (walletId != null) {
+        final Wallet? wallet =
+            await (_db.select(_db.wallets)..where(
+                  (Wallets t) =>
+                      t.id.equals(walletId) & t.archived.equals(false),
+                ))
+                .getSingleOrNull();
+        if (wallet == null) {
+          throw const NotFoundLedgerException('wallet missing');
+        }
+        final bool isPayable = debt.direction == debtOwedByMe;
+        if (isPayable) {
+          final List<Entry> entries = await _db.select(_db.entries).get();
+          final int balance = walletBalanceMinor(wallet, entries);
+          if (subtractMinor(balance, amountMinor) < 0) {
+            throw const InsufficientFundsException();
+          }
+        }
+        await _db
+            .into(_db.entries)
+            .insert(
+              EntriesCompanion.insert(
+                id: newId('entry'),
+                walletId: walletId,
+                title: debt.name,
+                category: 'cat_other',
+                amountMinor: amountMinor,
+                kind: isPayable ? kindExpense : kindIncome,
+                day: dayKey(now),
+                occurredAt: now,
+                source: Value<String>('debt:${debt.id}'),
+                createdAt: now,
+              ),
+            );
+      }
+      await (_db.update(
+        _db.debts,
+      )..where((Debts t) => t.id.equals(debtId))).write(
+        DebtsCompanion(
+          paidMinor: Value<int>(addMinor(debt.paidMinor, amountMinor)),
+        ),
+      );
+    });
+    await _publish();
+  }
+
+  Future<void> deleteDebt(String debtId) async {
+    await _db.transaction(() async {
+      final Debt? debt = await (_db.select(
+        _db.debts,
+      )..where((Debts t) => t.id.equals(debtId))).getSingleOrNull();
+      if (debt == null) {
+        throw const NotFoundLedgerException('debt missing');
+      }
+      await (_db.delete(
+        _db.debts,
+      )..where((Debts t) => t.id.equals(debtId))).go();
+    });
+    await _publish();
+  }
+
+  // ---------------------------------------------------------------------
+  // Habits
+  // ---------------------------------------------------------------------
+
+  Future<String> addHabit({
+    required String name,
+    required String colorKey,
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('habit name required');
+    }
+    if (!walletColorKeys.contains(colorKey)) {
+      throw const InvalidLedgerInputException('invalid color');
+    }
+    final DateTime now = clock();
+    final String id = newId('habit');
+    await _db
+        .into(_db.habits)
+        .insert(
+          HabitsCompanion.insert(
+            id: id,
+            name: cleanName,
+            colorKey: colorKey,
+            createdAt: now,
+          ),
+        );
+    await _publish();
+    return id;
+  }
+
+  Future<void> toggleHabitLog(String habitId, String day) async {
+    final DateTime? parsed = DateTime.tryParse(day);
+    if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day) || parsed == null) {
+      throw const InvalidLedgerInputException('invalid habit day');
+    }
+    final DateTime now = clock();
+    await _db.transaction(() async {
+      final Habit? habit = await (_db.select(
+        _db.habits,
+      )..where((Habits t) => t.id.equals(habitId))).getSingleOrNull();
+      if (habit == null) {
+        throw const NotFoundLedgerException('habit missing');
+      }
+      final HabitLog? existing =
+          await (_db.select(_db.habitLogs)..where(
+                (HabitLogs t) => t.habitId.equals(habitId) & t.day.equals(day),
+              ))
+              .getSingleOrNull();
+      if (existing != null) {
+        await (_db.delete(
+          _db.habitLogs,
+        )..where((HabitLogs t) => t.id.equals(existing.id))).go();
+      } else {
+        await _db
+            .into(_db.habitLogs)
+            .insert(
+              HabitLogsCompanion.insert(
+                id: newId('habit_log'),
+                habitId: habitId,
+                day: day,
+                createdAt: now,
+              ),
+            );
+      }
+    });
+    await _publish();
+  }
+
+  Future<void> deleteHabit(String habitId) async {
+    await _db.transaction(() async {
+      final Habit? habit = await (_db.select(
+        _db.habits,
+      )..where((Habits t) => t.id.equals(habitId))).getSingleOrNull();
+      if (habit == null) {
+        throw const NotFoundLedgerException('habit missing');
+      }
+      await (_db.delete(
+        _db.habitLogs,
+      )..where((HabitLogs t) => t.habitId.equals(habitId))).go();
+      await (_db.delete(
+        _db.habits,
+      )..where((Habits t) => t.id.equals(habitId))).go();
+    });
+    await _publish();
+  }
+
+  // ---------------------------------------------------------------------
+  // Investments
+  // ---------------------------------------------------------------------
+
+  Future<String> addInvestment({
+    required String name,
+    required String type,
+    required int costMinor,
+    required int valueMinor,
+    String note = '',
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('investment name required');
+    }
+    if (!investmentTypes.contains(type)) {
+      throw const InvalidLedgerInputException('invalid investment type');
+    }
+    if (costMinor <= 0 || !Money.isValidMinor(costMinor)) {
+      throw const InvalidLedgerInputException('invalid cost');
+    }
+    if (valueMinor < 0 || !Money.isValidMinor(valueMinor)) {
+      throw const InvalidLedgerInputException('invalid value');
+    }
+    final DateTime now = clock();
+    final String id = newId('investment');
+    await _db
+        .into(_db.investments)
+        .insert(
+          InvestmentsCompanion.insert(
+            id: id,
+            name: cleanName,
+            type: type,
+            costMinor: costMinor,
+            valueMinor: valueMinor,
+            note: Value<String>(note.trim()),
+            createdAt: now,
+          ),
+        );
+    await _publish();
+    return id;
+  }
+
+  Future<void> updateInvestmentValue(
+    String investmentId,
+    int valueMinor,
+  ) async {
+    if (valueMinor < 0 || !Money.isValidMinor(valueMinor)) {
+      throw const InvalidLedgerInputException('invalid value');
+    }
+    await _db.transaction(() async {
+      final Investment? item = await (_db.select(
+        _db.investments,
+      )..where((Investments t) => t.id.equals(investmentId))).getSingleOrNull();
+      if (item == null) {
+        throw const NotFoundLedgerException('investment missing');
+      }
+      await (_db.update(_db.investments)
+            ..where((Investments t) => t.id.equals(investmentId)))
+          .write(InvestmentsCompanion(valueMinor: Value<int>(valueMinor)));
+    });
+    await _publish();
+  }
+
+  Future<void> deleteInvestment(String investmentId) async {
+    await _db.transaction(() async {
+      final Investment? item = await (_db.select(
+        _db.investments,
+      )..where((Investments t) => t.id.equals(investmentId))).getSingleOrNull();
+      if (item == null) {
+        throw const NotFoundLedgerException('investment missing');
+      }
+      await (_db.delete(
+        _db.investments,
+      )..where((Investments t) => t.id.equals(investmentId))).go();
+    });
+    await _publish();
+  }
+
+  // ---------------------------------------------------------------------
+  // Trading journal
+  // ---------------------------------------------------------------------
+
+  Future<String> addTrade({
+    required String symbol,
+    required String direction,
+    required int quantity,
+    required int entryPriceMinor,
+    int? exitPriceMinor,
+    int feeMinor = 0,
+    String note = '',
+    DateTime? openedAt,
+  }) async {
+    final String cleanSymbol = symbol.trim().toUpperCase();
+    if (cleanSymbol.isEmpty) {
+      throw const InvalidLedgerInputException('symbol required');
+    }
+    if (direction != tradeDirectionLong && direction != tradeDirectionShort) {
+      throw const InvalidLedgerInputException('invalid direction');
+    }
+    if (quantity <= 0 || quantity > 1000000000) {
+      throw const InvalidLedgerInputException('invalid quantity');
+    }
+    if (entryPriceMinor <= 0 || !Money.isValidMinor(entryPriceMinor)) {
+      throw const InvalidLedgerInputException('invalid entry price');
+    }
+    if (feeMinor < 0 || !Money.isValidMinor(feeMinor)) {
+      throw const InvalidLedgerInputException('invalid fee');
+    }
+    if (exitPriceMinor != null) {
+      if (exitPriceMinor <= 0 || !Money.isValidMinor(exitPriceMinor)) {
+        throw const InvalidLedgerInputException('invalid exit price');
+      }
+      tradePnlMinor(
+        direction: direction,
+        quantity: quantity,
+        entryPriceMinor: entryPriceMinor,
+        exitPriceMinor: exitPriceMinor,
+        feeMinor: feeMinor,
+      );
+    }
+    final DateTime now = clock();
+    final DateTime opened = openedAt ?? now;
+    final String id = newId('trade');
+    await _db
+        .into(_db.trades)
+        .insert(
+          TradesCompanion.insert(
+            id: id,
+            symbol: cleanSymbol,
+            direction: direction,
+            quantity: quantity,
+            entryPriceMinor: entryPriceMinor,
+            exitPriceMinor: Value<int?>(exitPriceMinor),
+            feeMinor: Value<int>(feeMinor),
+            note: Value<String>(note.trim()),
+            openedAt: opened,
+            closedAt: Value<DateTime?>(exitPriceMinor == null ? null : now),
+            createdAt: now,
+          ),
+        );
+    await _publish();
+    return id;
+  }
+
+  Future<void> closeTrade({
+    required String tradeId,
+    required int exitPriceMinor,
+    int? feeMinor,
+  }) async {
+    if (exitPriceMinor <= 0 || !Money.isValidMinor(exitPriceMinor)) {
+      throw const InvalidLedgerInputException('invalid exit price');
+    }
+    final DateTime now = clock();
+    await _db.transaction(() async {
+      final Trade? trade = await (_db.select(
+        _db.trades,
+      )..where((Trades t) => t.id.equals(tradeId))).getSingleOrNull();
+      if (trade == null) {
+        throw const NotFoundLedgerException('trade missing');
+      }
+      if (trade.exitPriceMinor != null) {
+        throw const InvalidLedgerInputException('trade already closed');
+      }
+      final int nextFee = feeMinor ?? trade.feeMinor;
+      if (nextFee < 0 || !Money.isValidMinor(nextFee)) {
+        throw const InvalidLedgerInputException('invalid fee');
+      }
+      tradePnlMinor(
+        direction: trade.direction,
+        quantity: trade.quantity,
+        entryPriceMinor: trade.entryPriceMinor,
+        exitPriceMinor: exitPriceMinor,
+        feeMinor: nextFee,
+      );
+      await (_db.update(
+        _db.trades,
+      )..where((Trades t) => t.id.equals(tradeId))).write(
+        TradesCompanion(
+          exitPriceMinor: Value<int?>(exitPriceMinor),
+          feeMinor: Value<int>(nextFee),
+          closedAt: Value<DateTime?>(now),
+        ),
+      );
+    });
+    await _publish();
+  }
+
+  Future<void> deleteTrade(String tradeId) async {
+    await _db.transaction(() async {
+      final Trade? trade = await (_db.select(
+        _db.trades,
+      )..where((Trades t) => t.id.equals(tradeId))).getSingleOrNull();
+      if (trade == null) {
+        throw const NotFoundLedgerException('trade missing');
+      }
+      await (_db.delete(
+        _db.trades,
+      )..where((Trades t) => t.id.equals(tradeId))).go();
+    });
+    await _publish();
   }
 
   Future<void> close() async {

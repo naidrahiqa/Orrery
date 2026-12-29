@@ -81,15 +81,6 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
     );
   }
 
-  Future<void> _showSoon(String feature) async {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    await showUnavailableSheet(
-      context,
-      title: l10n.quickAddUnavailableTitle(feature),
-      body: l10n.quickAddUnavailableBody,
-    );
-  }
-
   void _openRoute(String location) {
     ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
     context.push(location);
@@ -400,12 +391,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                     icon: Icons.pie_chart_rounded,
                                     background: colors.peach,
                                     iconColor: colors.bad,
-                                    soonLabel: l10n.comingSoonBadge,
-                                    onTap: () => unawaited(
-                                      _showSoon(
-                                        l10n.financeShortcutInvestments,
-                                      ),
-                                    ),
+                                    onTap: () => _openRoute('/investments'),
                                   ),
                                 ];
                                 if (shortcutColumns == 1) {

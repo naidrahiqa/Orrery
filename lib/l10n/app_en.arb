@@ -553,5 +553,284 @@
     }
   },
   "quickAddMore": "More",
-  "statisticsSpending": "Spending"
+  "statisticsSpending": "Spending",
+  "seed_savings_emergency": "Emergency fund",
+  "seed_savings_holiday": "Holiday fund",
+  "seed_debt_laptop": "Laptop installment",
+  "seed_debt_laptop_note": "Paid monthly",
+  "seed_debt_friend": "Loan to Adit",
+  "seed_habit_water": "Drink water",
+  "seed_habit_exercise": "Exercise",
+  "seed_investment_bbca": "BBCA shares",
+  "seed_investment_fund": "Money market fund",
+  "seed_investment_gold": "Digital gold",
+  "planDeleteConfirmTitle": "Delete {name}?",
+  "@planDeleteConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeleteConfirmBody": "This can’t be undone.",
+  "planInvalidName": "Enter a name.",
+  "planInvalidAmount": "Enter a valid amount.",
+  "planAmountTooLarge": "That amount is too large.",
+  "planOptionalHint": "Optional",
+  "planDeletedToast": "Deleted",
+  "savingsTitle": "Savings",
+  "savingsTotalSaved": "Total saved",
+  "savingsTotalTarget": "of {amount} target",
+  "@savingsTotalTarget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsGoalCount": "{count} goals",
+  "@savingsGoalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savingsEmptyTitle": "No savings goals yet",
+  "savingsEmptyBody": "Create a goal and add funds as you go.",
+  "savingsAddTitle": "New savings goal",
+  "savingsNameLabel": "Goal name",
+  "savingsNameHint": "Emergency fund",
+  "savingsTargetLabel": "Target amount",
+  "savingsInitialLabel": "Already saved",
+  "savingsAddFunds": "Add funds",
+  "savingsDepositTitle": "Add to {name}",
+  "@savingsDepositTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsDepositField": "Amount",
+  "savingsDeposited": "Funds added",
+  "savingsProgressLabel": "{saved} of {target}",
+  "@savingsProgressLabel": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsPercent": "{percent}%",
+  "@savingsPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "savingsInitialTooHigh": "Saved amount can’t be more than the target.",
+  "debtsTitle": "Debts",
+  "debtsOwedByMe": "I owe",
+  "debtsOwedToMe": "Owed to me",
+  "debtsNetLabel": "Net position",
+  "debtsEmptyTitle": "No debts tracked",
+  "debtsEmptyBody": "Track what you owe and what others owe you.",
+  "debtsAddTitle": "New debt",
+  "debtsNameLabel": "Name",
+  "debtsNameHint": "Laptop installment",
+  "debtsDirectionLabel": "Type",
+  "debtsTotalLabel": "Total amount",
+  "debtsNoteLabel": "Note",
+  "debtsPaidLabel": "{paid} of {total} paid",
+  "@debtsPaidLabel": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsRemaining": "Remaining {amount}",
+  "@debtsRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsRecordPayment": "Record payment",
+  "debtsPaymentTitle": "Payment for {name}",
+  "@debtsPaymentTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsPaymentField": "Payment amount",
+  "debtsPaymentWallet": "Link to wallet",
+  "debtsPaymentNoWallet": "Don’t link a wallet",
+  "debtsPaymentTooLarge": "Payment is larger than the remaining balance.",
+  "debtsPaymentRecorded": "Payment recorded",
+  "debtsSettledBadge": "Settled",
+  "habitsTitle": "Habits",
+  "habitsTodayProgress": "{done} of {total} done",
+  "@habitsTodayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsEmptyTitle": "No habits yet",
+  "habitsEmptyBody": "Add a habit and check in each day to build a streak.",
+  "habitsAddTitle": "New habit",
+  "habitsNameLabel": "Habit name",
+  "habitsNameHint": "Drink water",
+  "habitsColorLabel": "Color",
+  "habitsStreak": "{count} day streak",
+  "@habitsStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsStreakZero": "No streak yet",
+  "habitsDoneToday": "Done today",
+  "habitsNotDoneToday": "Not done yet today",
+  "habitsCheckDay": "Toggle {habit} for {day}",
+  "@habitsCheckDay": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentsTitle": "Investments",
+  "investmentsPortfolioValue": "Portfolio value",
+  "investmentsInvested": "Invested",
+  "investmentsReturn": "Return",
+  "investmentsAllocation": "Allocation",
+  "investmentsEmptyTitle": "No investments yet",
+  "investmentsEmptyBody": "Add holdings to track cost, value, and return.",
+  "investmentsAddTitle": "New investment",
+  "investmentsNameLabel": "Asset name",
+  "investmentsNameHint": "BBCA shares",
+  "investmentsTypeLabel": "Asset type",
+  "investmentsCostLabel": "Invested amount",
+  "investmentsValueLabel": "Current value",
+  "investmentsNoteLabel": "Note",
+  "investmentsUpdateValue": "Update value",
+  "investmentsUpdateTitle": "Update {name}",
+  "@investmentsUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentsValueUpdated": "Value updated",
+  "investmentTypeStock": "Stock",
+  "investmentTypeFund": "Fund",
+  "investmentTypeBond": "Bond",
+  "investmentTypeGold": "Gold",
+  "investmentTypeCrypto": "Crypto",
+  "investmentTypeOther": "Other",
+  "investmentsOfPortfolio": "{percent}% of portfolio",
+  "@investmentsOfPortfolio": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "tradingTitle": "Trading journal",
+  "tradingRealizedPnl": "Realized P&L",
+  "tradingWinRate": "Win rate",
+  "tradingOpenTrades": "Open",
+  "tradingClosedTrades": "Closed",
+  "tradingWinRateValue": "{rate}%",
+  "@tradingWinRateValue": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "tradingEmptyTitle": "No trades logged",
+  "tradingEmptyBody": "Record entries and close them to see your P&L.",
+  "tradingAddTitle": "New trade",
+  "tradingSymbolLabel": "Symbol",
+  "tradingSymbolHint": "BBCA",
+  "tradingDirectionLabel": "Direction",
+  "tradingDirectionLong": "Long",
+  "tradingDirectionShort": "Short",
+  "tradingQuantityLabel": "Quantity",
+  "tradingEntryLabel": "Entry price",
+  "tradingExitLabel": "Exit price",
+  "tradingFeeLabel": "Fee",
+  "tradingNoteLabel": "Note",
+  "tradingOpenBadge": "Open",
+  "tradingClosedBadge": "Closed",
+  "tradingCloseAction": "Close trade",
+  "tradingCloseTitle": "Close {symbol}",
+  "@tradingCloseTitle": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "tradingClosedToast": "Trade closed",
+  "tradingEntrySummary": "{qty} @ {price}",
+  "@tradingEntrySummary": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "tradingExitSummary": "Exit {price}",
+  "@tradingExitSummary": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "tradingNotClosed": "Not closed yet",
+  "tradingQuantityInvalid": "Quantity must be greater than zero.",
+  "tradingSymbolRequired": "Enter a symbol.",
+  "tradingInvalidPrice": "Enter a valid price.",
+  "planSavedToast": "Saved",
+  "investmentsReturnValue": "{amount} ({percent})",
+  "@investmentsReturnValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsRemainingLabel": "Remaining",
+  "habitsTodayLabel": "Today"
 }

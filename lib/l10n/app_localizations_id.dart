@@ -1096,4 +1096,430 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get statisticsSpending => 'Pengeluaran';
+
+  @override
+  String get seed_savings_emergency => 'Dana darurat';
+
+  @override
+  String get seed_savings_holiday => 'Dana liburan';
+
+  @override
+  String get seed_debt_laptop => 'Cicilan laptop';
+
+  @override
+  String get seed_debt_laptop_note => 'Dibayar bulanan';
+
+  @override
+  String get seed_debt_friend => 'Pinjaman Adit';
+
+  @override
+  String get seed_habit_water => 'Minum air';
+
+  @override
+  String get seed_habit_exercise => 'Olahraga';
+
+  @override
+  String get seed_investment_bbca => 'Saham BBCA';
+
+  @override
+  String get seed_investment_fund => 'Reksa dana pasar uang';
+
+  @override
+  String get seed_investment_gold => 'Emas digital';
+
+  @override
+  String planDeleteConfirmTitle(String name) {
+    return 'Hapus $name?';
+  }
+
+  @override
+  String get planDeleteConfirmBody => 'Tindakan ini tidak bisa dibatalkan.';
+
+  @override
+  String get planInvalidName => 'Masukkan nama.';
+
+  @override
+  String get planInvalidAmount => 'Masukkan nominal yang valid.';
+
+  @override
+  String get planAmountTooLarge => 'Nominal terlalu besar.';
+
+  @override
+  String get planOptionalHint => 'Opsional';
+
+  @override
+  String get planDeletedToast => 'Dihapus';
+
+  @override
+  String get savingsTitle => 'Tabungan';
+
+  @override
+  String get savingsTotalSaved => 'Total tabungan';
+
+  @override
+  String savingsTotalTarget(String amount) {
+    return 'dari target $amount';
+  }
+
+  @override
+  String savingsGoalCount(int count) {
+    return '$count tujuan';
+  }
+
+  @override
+  String get savingsEmptyTitle => 'Belum ada tujuan tabungan';
+
+  @override
+  String get savingsEmptyBody =>
+      'Buat tujuan lalu tambahkan dana sedikit demi sedikit.';
+
+  @override
+  String get savingsAddTitle => 'Tujuan tabungan baru';
+
+  @override
+  String get savingsNameLabel => 'Nama tujuan';
+
+  @override
+  String get savingsNameHint => 'Dana darurat';
+
+  @override
+  String get savingsTargetLabel => 'Nominal target';
+
+  @override
+  String get savingsInitialLabel => 'Sudah terkumpul';
+
+  @override
+  String get savingsAddFunds => 'Tambah dana';
+
+  @override
+  String savingsDepositTitle(String name) {
+    return 'Tambah ke $name';
+  }
+
+  @override
+  String get savingsDepositField => 'Nominal';
+
+  @override
+  String get savingsDeposited => 'Dana ditambahkan';
+
+  @override
+  String savingsProgressLabel(String saved, String target) {
+    return '$saved dari $target';
+  }
+
+  @override
+  String savingsPercent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get savingsInitialTooHigh =>
+      'Jumlah terkumpul tidak boleh melebihi target.';
+
+  @override
+  String get debtsTitle => 'Utang';
+
+  @override
+  String get debtsOwedByMe => 'Saya utang';
+
+  @override
+  String get debtsOwedToMe => 'Piutang';
+
+  @override
+  String get debtsNetLabel => 'Posisi bersih';
+
+  @override
+  String get debtsEmptyTitle => 'Belum ada utang tercatat';
+
+  @override
+  String get debtsEmptyBody => 'Catat utangmu dan utang orang lain kepadamu.';
+
+  @override
+  String get debtsAddTitle => 'Catat utang';
+
+  @override
+  String get debtsNameLabel => 'Nama';
+
+  @override
+  String get debtsNameHint => 'Cicilan laptop';
+
+  @override
+  String get debtsDirectionLabel => 'Jenis';
+
+  @override
+  String get debtsTotalLabel => 'Total nominal';
+
+  @override
+  String get debtsNoteLabel => 'Catatan';
+
+  @override
+  String debtsPaidLabel(String paid, String total) {
+    return '$paid dari $total terbayar';
+  }
+
+  @override
+  String debtsRemaining(String amount) {
+    return 'Sisa $amount';
+  }
+
+  @override
+  String get debtsRecordPayment => 'Catat bayar';
+
+  @override
+  String debtsPaymentTitle(String name) {
+    return 'Pembayaran $name';
+  }
+
+  @override
+  String get debtsPaymentField => 'Nominal bayar';
+
+  @override
+  String get debtsPaymentWallet => 'Hubungkan ke dompet';
+
+  @override
+  String get debtsPaymentNoWallet => 'Tanpa dompet';
+
+  @override
+  String get debtsPaymentTooLarge => 'Pembayaran melebihi sisa utang.';
+
+  @override
+  String get debtsPaymentRecorded => 'Pembayaran dicatat';
+
+  @override
+  String get debtsSettledBadge => 'Lunas';
+
+  @override
+  String get habitsTitle => 'Kebiasaan';
+
+  @override
+  String habitsTodayProgress(int done, int total) {
+    return '$done dari $total selesai';
+  }
+
+  @override
+  String get habitsEmptyTitle => 'Belum ada kebiasaan';
+
+  @override
+  String get habitsEmptyBody =>
+      'Tambah kebiasaan dan centang tiap hari untuk membangun streak.';
+
+  @override
+  String get habitsAddTitle => 'Kebiasaan baru';
+
+  @override
+  String get habitsNameLabel => 'Nama kebiasaan';
+
+  @override
+  String get habitsNameHint => 'Minum air';
+
+  @override
+  String get habitsColorLabel => 'Warna';
+
+  @override
+  String habitsStreak(int count) {
+    return 'Streak $count hari';
+  }
+
+  @override
+  String get habitsStreakZero => 'Belum ada streak';
+
+  @override
+  String get habitsDoneToday => 'Selesai hari ini';
+
+  @override
+  String get habitsNotDoneToday => 'Belum selesai hari ini';
+
+  @override
+  String habitsCheckDay(String habit, String day) {
+    return 'Ubah $habit untuk $day';
+  }
+
+  @override
+  String get investmentsTitle => 'Investasi';
+
+  @override
+  String get investmentsPortfolioValue => 'Nilai portofolio';
+
+  @override
+  String get investmentsInvested => 'Modal';
+
+  @override
+  String get investmentsReturn => 'Imbal hasil';
+
+  @override
+  String get investmentsAllocation => 'Alokasi';
+
+  @override
+  String get investmentsEmptyTitle => 'Belum ada investasi';
+
+  @override
+  String get investmentsEmptyBody =>
+      'Tambah kepemilikan untuk melacak modal, nilai, dan imbal hasil.';
+
+  @override
+  String get investmentsAddTitle => 'Investasi baru';
+
+  @override
+  String get investmentsNameLabel => 'Nama aset';
+
+  @override
+  String get investmentsNameHint => 'Saham BBCA';
+
+  @override
+  String get investmentsTypeLabel => 'Jenis aset';
+
+  @override
+  String get investmentsCostLabel => 'Nominal modal';
+
+  @override
+  String get investmentsValueLabel => 'Nilai sekarang';
+
+  @override
+  String get investmentsNoteLabel => 'Catatan';
+
+  @override
+  String get investmentsUpdateValue => 'Perbarui nilai';
+
+  @override
+  String investmentsUpdateTitle(String name) {
+    return 'Perbarui $name';
+  }
+
+  @override
+  String get investmentsValueUpdated => 'Nilai diperbarui';
+
+  @override
+  String get investmentTypeStock => 'Saham';
+
+  @override
+  String get investmentTypeFund => 'Reksa dana';
+
+  @override
+  String get investmentTypeBond => 'Obligasi';
+
+  @override
+  String get investmentTypeGold => 'Emas';
+
+  @override
+  String get investmentTypeCrypto => 'Kripto';
+
+  @override
+  String get investmentTypeOther => 'Lainnya';
+
+  @override
+  String investmentsOfPortfolio(int percent) {
+    return '$percent% portofolio';
+  }
+
+  @override
+  String get tradingTitle => 'Jurnal trading';
+
+  @override
+  String get tradingRealizedPnl => 'P&L terealisasi';
+
+  @override
+  String get tradingWinRate => 'Rasio menang';
+
+  @override
+  String get tradingOpenTrades => 'Terbuka';
+
+  @override
+  String get tradingClosedTrades => 'Ditutup';
+
+  @override
+  String tradingWinRateValue(int rate) {
+    return '$rate%';
+  }
+
+  @override
+  String get tradingEmptyTitle => 'Belum ada trade tercatat';
+
+  @override
+  String get tradingEmptyBody => 'Catat entri dan tutup untuk melihat P&L.';
+
+  @override
+  String get tradingAddTitle => 'Trade baru';
+
+  @override
+  String get tradingSymbolLabel => 'Simbol';
+
+  @override
+  String get tradingSymbolHint => 'BBCA';
+
+  @override
+  String get tradingDirectionLabel => 'Arah';
+
+  @override
+  String get tradingDirectionLong => 'Long';
+
+  @override
+  String get tradingDirectionShort => 'Short';
+
+  @override
+  String get tradingQuantityLabel => 'Jumlah';
+
+  @override
+  String get tradingEntryLabel => 'Harga masuk';
+
+  @override
+  String get tradingExitLabel => 'Harga keluar';
+
+  @override
+  String get tradingFeeLabel => 'Biaya';
+
+  @override
+  String get tradingNoteLabel => 'Catatan';
+
+  @override
+  String get tradingOpenBadge => 'Terbuka';
+
+  @override
+  String get tradingClosedBadge => 'Ditutup';
+
+  @override
+  String get tradingCloseAction => 'Tutup trade';
+
+  @override
+  String tradingCloseTitle(String symbol) {
+    return 'Tutup $symbol';
+  }
+
+  @override
+  String get tradingClosedToast => 'Trade ditutup';
+
+  @override
+  String tradingEntrySummary(String qty, String price) {
+    return '$qty @ $price';
+  }
+
+  @override
+  String tradingExitSummary(String price) {
+    return 'Keluar $price';
+  }
+
+  @override
+  String get tradingNotClosed => 'Belum ditutup';
+
+  @override
+  String get tradingQuantityInvalid => 'Jumlah harus lebih dari nol.';
+
+  @override
+  String get tradingSymbolRequired => 'Masukkan simbol.';
+
+  @override
+  String get tradingInvalidPrice => 'Masukkan harga yang valid.';
+
+  @override
+  String get planSavedToast => 'Tersimpan';
+
+  @override
+  String investmentsReturnValue(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String get debtsRemainingLabel => 'Sisa';
+
+  @override
+  String get habitsTodayLabel => 'Hari ini';
 }

@@ -553,5 +553,284 @@
     }
   },
   "quickAddMore": "Lainnya",
-  "statisticsSpending": "Pengeluaran"
+  "statisticsSpending": "Pengeluaran",
+  "seed_savings_emergency": "Dana darurat",
+  "seed_savings_holiday": "Dana liburan",
+  "seed_debt_laptop": "Cicilan laptop",
+  "seed_debt_laptop_note": "Dibayar bulanan",
+  "seed_debt_friend": "Pinjaman Adit",
+  "seed_habit_water": "Minum air",
+  "seed_habit_exercise": "Olahraga",
+  "seed_investment_bbca": "Saham BBCA",
+  "seed_investment_fund": "Reksa dana pasar uang",
+  "seed_investment_gold": "Emas digital",
+  "planDeleteConfirmTitle": "Hapus {name}?",
+  "@planDeleteConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "planDeleteConfirmBody": "Tindakan ini tidak bisa dibatalkan.",
+  "planInvalidName": "Masukkan nama.",
+  "planInvalidAmount": "Masukkan nominal yang valid.",
+  "planAmountTooLarge": "Nominal terlalu besar.",
+  "planOptionalHint": "Opsional",
+  "planDeletedToast": "Dihapus",
+  "savingsTitle": "Tabungan",
+  "savingsTotalSaved": "Total tabungan",
+  "savingsTotalTarget": "dari target {amount}",
+  "@savingsTotalTarget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsGoalCount": "{count} tujuan",
+  "@savingsGoalCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savingsEmptyTitle": "Belum ada tujuan tabungan",
+  "savingsEmptyBody": "Buat tujuan lalu tambahkan dana sedikit demi sedikit.",
+  "savingsAddTitle": "Tujuan tabungan baru",
+  "savingsNameLabel": "Nama tujuan",
+  "savingsNameHint": "Dana darurat",
+  "savingsTargetLabel": "Nominal target",
+  "savingsInitialLabel": "Sudah terkumpul",
+  "savingsAddFunds": "Tambah dana",
+  "savingsDepositTitle": "Tambah ke {name}",
+  "@savingsDepositTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsDepositField": "Nominal",
+  "savingsDeposited": "Dana ditambahkan",
+  "savingsProgressLabel": "{saved} dari {target}",
+  "@savingsProgressLabel": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsPercent": "{percent}%",
+  "@savingsPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "savingsInitialTooHigh": "Jumlah terkumpul tidak boleh melebihi target.",
+  "debtsTitle": "Utang",
+  "debtsOwedByMe": "Saya utang",
+  "debtsOwedToMe": "Piutang",
+  "debtsNetLabel": "Posisi bersih",
+  "debtsEmptyTitle": "Belum ada utang tercatat",
+  "debtsEmptyBody": "Catat utangmu dan utang orang lain kepadamu.",
+  "debtsAddTitle": "Catat utang",
+  "debtsNameLabel": "Nama",
+  "debtsNameHint": "Cicilan laptop",
+  "debtsDirectionLabel": "Jenis",
+  "debtsTotalLabel": "Total nominal",
+  "debtsNoteLabel": "Catatan",
+  "debtsPaidLabel": "{paid} dari {total} terbayar",
+  "@debtsPaidLabel": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsRemaining": "Sisa {amount}",
+  "@debtsRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsRecordPayment": "Catat bayar",
+  "debtsPaymentTitle": "Pembayaran {name}",
+  "@debtsPaymentTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsPaymentField": "Nominal bayar",
+  "debtsPaymentWallet": "Hubungkan ke dompet",
+  "debtsPaymentNoWallet": "Tanpa dompet",
+  "debtsPaymentTooLarge": "Pembayaran melebihi sisa utang.",
+  "debtsPaymentRecorded": "Pembayaran dicatat",
+  "debtsSettledBadge": "Lunas",
+  "habitsTitle": "Kebiasaan",
+  "habitsTodayProgress": "{done} dari {total} selesai",
+  "@habitsTodayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsEmptyTitle": "Belum ada kebiasaan",
+  "habitsEmptyBody": "Tambah kebiasaan dan centang tiap hari untuk membangun streak.",
+  "habitsAddTitle": "Kebiasaan baru",
+  "habitsNameLabel": "Nama kebiasaan",
+  "habitsNameHint": "Minum air",
+  "habitsColorLabel": "Warna",
+  "habitsStreak": "Streak {count} hari",
+  "@habitsStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsStreakZero": "Belum ada streak",
+  "habitsDoneToday": "Selesai hari ini",
+  "habitsNotDoneToday": "Belum selesai hari ini",
+  "habitsCheckDay": "Ubah {habit} untuk {day}",
+  "@habitsCheckDay": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentsTitle": "Investasi",
+  "investmentsPortfolioValue": "Nilai portofolio",
+  "investmentsInvested": "Modal",
+  "investmentsReturn": "Imbal hasil",
+  "investmentsAllocation": "Alokasi",
+  "investmentsEmptyTitle": "Belum ada investasi",
+  "investmentsEmptyBody": "Tambah kepemilikan untuk melacak modal, nilai, dan imbal hasil.",
+  "investmentsAddTitle": "Investasi baru",
+  "investmentsNameLabel": "Nama aset",
+  "investmentsNameHint": "Saham BBCA",
+  "investmentsTypeLabel": "Jenis aset",
+  "investmentsCostLabel": "Nominal modal",
+  "investmentsValueLabel": "Nilai sekarang",
+  "investmentsNoteLabel": "Catatan",
+  "investmentsUpdateValue": "Perbarui nilai",
+  "investmentsUpdateTitle": "Perbarui {name}",
+  "@investmentsUpdateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "investmentsValueUpdated": "Nilai diperbarui",
+  "investmentTypeStock": "Saham",
+  "investmentTypeFund": "Reksa dana",
+  "investmentTypeBond": "Obligasi",
+  "investmentTypeGold": "Emas",
+  "investmentTypeCrypto": "Kripto",
+  "investmentTypeOther": "Lainnya",
+  "investmentsOfPortfolio": "{percent}% portofolio",
+  "@investmentsOfPortfolio": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "tradingTitle": "Jurnal trading",
+  "tradingRealizedPnl": "P&L terealisasi",
+  "tradingWinRate": "Rasio menang",
+  "tradingOpenTrades": "Terbuka",
+  "tradingClosedTrades": "Ditutup",
+  "tradingWinRateValue": "{rate}%",
+  "@tradingWinRateValue": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "tradingEmptyTitle": "Belum ada trade tercatat",
+  "tradingEmptyBody": "Catat entri dan tutup untuk melihat P&L.",
+  "tradingAddTitle": "Trade baru",
+  "tradingSymbolLabel": "Simbol",
+  "tradingSymbolHint": "BBCA",
+  "tradingDirectionLabel": "Arah",
+  "tradingDirectionLong": "Long",
+  "tradingDirectionShort": "Short",
+  "tradingQuantityLabel": "Jumlah",
+  "tradingEntryLabel": "Harga masuk",
+  "tradingExitLabel": "Harga keluar",
+  "tradingFeeLabel": "Biaya",
+  "tradingNoteLabel": "Catatan",
+  "tradingOpenBadge": "Terbuka",
+  "tradingClosedBadge": "Ditutup",
+  "tradingCloseAction": "Tutup trade",
+  "tradingCloseTitle": "Tutup {symbol}",
+  "@tradingCloseTitle": {
+    "placeholders": {
+      "symbol": {
+        "type": "String"
+      }
+    }
+  },
+  "tradingClosedToast": "Trade ditutup",
+  "tradingEntrySummary": "{qty} @ {price}",
+  "@tradingEntrySummary": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "tradingExitSummary": "Keluar {price}",
+  "@tradingExitSummary": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "tradingNotClosed": "Belum ditutup",
+  "tradingQuantityInvalid": "Jumlah harus lebih dari nol.",
+  "tradingSymbolRequired": "Masukkan simbol.",
+  "tradingInvalidPrice": "Masukkan harga yang valid.",
+  "planSavedToast": "Tersimpan",
+  "investmentsReturnValue": "{amount} ({percent})",
+  "@investmentsReturnValue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "debtsRemainingLabel": "Sisa",
+  "habitsTodayLabel": "Hari ini"
 }
