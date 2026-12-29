@@ -18,17 +18,19 @@ class PlanningScreenFrame extends ConsumerWidget {
     super.key,
     required this.title,
     required this.backKey,
-    required this.addKey,
-    required this.addLabel,
-    required this.onAdd,
+    this.addKey,
+    this.addLabel,
+    this.onAdd,
+    this.fallbackLocation = '/finance',
     required this.builder,
   });
 
   final String title;
   final Key backKey;
-  final Key addKey;
-  final String addLabel;
-  final VoidCallback onAdd;
+  final Key? addKey;
+  final String? addLabel;
+  final VoidCallback? onAdd;
+  final String fallbackLocation;
   final Widget Function(BuildContext context, LedgerSnapshot snapshot) builder;
 
   @override
@@ -49,7 +51,7 @@ class PlanningScreenFrame extends ConsumerWidget {
             if (context.canPop()) {
               context.pop();
             } else {
-              context.go('/finance');
+              context.go(fallbackLocation);
             }
           },
         ),
@@ -67,14 +69,18 @@ class PlanningScreenFrame extends ConsumerWidget {
         ),
       ],
     );
-    final Widget addButton = OrreryPill(
-      key: addKey,
-      label: addLabel,
-      icon: Icons.add_rounded,
-      background: colors.brand,
-      foreground: colors.onBrand,
-      onTap: onAdd,
-    );
+    final String? label = addLabel;
+    final VoidCallback? action = onAdd;
+    final Widget? addButton = label == null || action == null
+        ? null
+        : OrreryPill(
+            key: addKey,
+            label: label,
+            icon: Icons.add_rounded,
+            background: colors.brand,
+            foreground: colors.onBrand,
+            onTap: action,
+          );
 
     return Scaffold(
       backgroundColor: colors.bg,
@@ -87,7 +93,9 @@ class PlanningScreenFrame extends ConsumerWidget {
               children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(12, 8, 16, 4),
-                  child: factor >= 1.45
+                  child: addButton == null
+                      ? titleRow
+                      : factor >= 1.45
                       ? Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[

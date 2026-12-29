@@ -57,7 +57,7 @@ class OrreryKeypad extends StatelessWidget {
                             : () => onKey(rows[r][i]),
                         child: rows[r][i] == 'delete'
                             ? Icon(
-                                Icons.backspace_outlined,
+                                Icons.backspace_rounded,
                                 size: 22,
                                 color: colors.ink,
                               )

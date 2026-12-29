@@ -1520,4 +1520,568 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitsTodayLabel => 'Today';
+
+  @override
+  String get budgetTitle => 'Budget';
+
+  @override
+  String get budgetMonthPrev => 'Previous month';
+
+  @override
+  String get budgetMonthNext => 'Next month';
+
+  @override
+  String get budgetUsedLabel => 'Used';
+
+  @override
+  String get budgetAvailableLabel => 'Available';
+
+  @override
+  String budgetOfTotal(String amount) {
+    return 'Of $amount';
+  }
+
+  @override
+  String get budgetCategoriesTitle => 'Categories';
+
+  @override
+  String get budgetEditAction => 'Edit';
+
+  @override
+  String get budgetCreateAction => 'Create budget';
+
+  @override
+  String get budgetEmptyTitle => 'No budget for this month';
+
+  @override
+  String get budgetEmptyBody =>
+      'Set a monthly limit and split it across categories so spending stays intentional.';
+
+  @override
+  String get budgetEditorTitleNew => 'Create budget';
+
+  @override
+  String get budgetEditorTitleEdit => 'Edit budget';
+
+  @override
+  String get budgetEditorMonth => 'Month';
+
+  @override
+  String get budgetEditorTotal => 'Total budget';
+
+  @override
+  String get budgetEditorTotalInvalid => 'Enter a total greater than zero.';
+
+  @override
+  String get budgetEditorAllocations => 'Category limits';
+
+  @override
+  String get budgetEditorAllocationsOver =>
+      'Category limits can’t exceed the total budget.';
+
+  @override
+  String get budgetEditorSave => 'Save budget';
+
+  @override
+  String get budgetEditorWarnings => 'Warnings';
+
+  @override
+  String get budgetEditorWarn80 => 'Warn at 80%';
+
+  @override
+  String get budgetEditorWarnLimit => 'Warn at the limit';
+
+  @override
+  String get budgetEditorDelete => 'Delete budget';
+
+  @override
+  String get budgetSavedToast => 'Budget saved';
+
+  @override
+  String get budgetDeletedToast => 'Budget deleted';
+
+  @override
+  String budgetOverBy(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String budgetRemaining(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String budgetCategorySpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String get budgetViewBills => 'Upcoming bills';
+
+  @override
+  String get budgetViewWishlist => 'Wishlist';
+
+  @override
+  String get budgetOverviewLabel => 'Monthly overview';
+
+  @override
+  String get budgetSpentThisMonth => 'Spent this month';
+
+  @override
+  String get billsTitle => 'Bills';
+
+  @override
+  String get billsUpcomingTitle => 'Upcoming bills';
+
+  @override
+  String get billsDueThisMonth => 'Due this month';
+
+  @override
+  String billsRemainingMonth(String month) {
+    return 'Left in $month';
+  }
+
+  @override
+  String billsPaidOfTotal(String paid, String total) {
+    return '$paid of $total';
+  }
+
+  @override
+  String get billsUnpaidSection => 'To pay';
+
+  @override
+  String get billsPaidSection => 'Paid';
+
+  @override
+  String get billsAddTitle => 'New bill';
+
+  @override
+  String get billsEditTitle => 'Edit bill';
+
+  @override
+  String get billsEmptyTitle => 'No bills yet';
+
+  @override
+  String get billsEmptyBody =>
+      'Add recurring bills so due dates and payments stay in one place.';
+
+  @override
+  String get billsNameLabel => 'Name';
+
+  @override
+  String get billsNameRequired => 'Enter a name.';
+
+  @override
+  String get billsAmountLabel => 'Amount';
+
+  @override
+  String get billsAmountInvalid => 'Enter a valid amount.';
+
+  @override
+  String get billsDueDayLabel => 'Due day';
+
+  @override
+  String get billsDueDayInvalid => 'Choose a day between 1 and 31.';
+
+  @override
+  String get billsRepeatLabel => 'Repeat';
+
+  @override
+  String get billsRepeatMonthly => 'Every month';
+
+  @override
+  String get billsWalletLabel => 'Wallet';
+
+  @override
+  String get billsNoWallet => 'No wallet';
+
+  @override
+  String get billsWalletRequired => 'Choose a wallet to pay from.';
+
+  @override
+  String get billsReminderLabel => 'Reminder';
+
+  @override
+  String get billsReminderSameDay => 'Same day';
+
+  @override
+  String billsReminderDays(int days) {
+    return '$days days before';
+  }
+
+  @override
+  String billsReminderLabelDays(int days) {
+    return 'Remind $days days before';
+  }
+
+  @override
+  String get billsSave => 'Save bill';
+
+  @override
+  String get billsSavedToast => 'Bill saved';
+
+  @override
+  String get billsDeletedToast => 'Bill deleted';
+
+  @override
+  String get billsPayAction => 'Mark as paid';
+
+  @override
+  String get billsPayConfirmTitle => 'Record payment?';
+
+  @override
+  String get billsPayConfirmBody =>
+      'Make sure you’ve paid. Orrery only records the transaction.';
+
+  @override
+  String get billsPayConfirmAction => 'Yes, paid';
+
+  @override
+  String get billsPaymentRecorded => 'Payment recorded';
+
+  @override
+  String get billsPaidBadge => 'Paid';
+
+  @override
+  String get billsUnpaidBadge => 'Unpaid';
+
+  @override
+  String get billsOverdueBadge => 'Overdue';
+
+  @override
+  String billsDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get billsNoBillsMonth => 'No bills due this month.';
+
+  @override
+  String billsOverBudgetNote(String amount) {
+    return 'Paying now will exceed the bills budget by $amount.';
+  }
+
+  @override
+  String get billsEditAction => 'Edit bill';
+
+  @override
+  String get billsAddAction => 'Add bill';
+
+  @override
+  String get billsPaymentDetailTitle => 'Payment details';
+
+  @override
+  String billsPayFromWallet(String wallet) {
+    return 'Pay from $wallet';
+  }
+
+  @override
+  String get wishlistTitle => 'Wishlist';
+
+  @override
+  String get wishlistToBuy => 'Want to buy';
+
+  @override
+  String get wishlistAddTitle => 'Add item';
+
+  @override
+  String get wishlistEditTitle => 'Edit item';
+
+  @override
+  String get wishlistNameLabel => 'Name';
+
+  @override
+  String get wishlistNameRequired => 'Enter a name.';
+
+  @override
+  String get wishlistPriceLabel => 'Price';
+
+  @override
+  String get wishlistPriceInvalid => 'Enter a valid price.';
+
+  @override
+  String get wishlistSave => 'Save item';
+
+  @override
+  String get wishlistSavedToast => 'Item saved';
+
+  @override
+  String get wishlistDeletedToast => 'Item deleted';
+
+  @override
+  String get wishlistEmptyTitle => 'Nothing on your wishlist';
+
+  @override
+  String get wishlistEmptyBody =>
+      'Add something you’re considering and see how it affects your budget before buying.';
+
+  @override
+  String get wishlistSimulationTitle => 'Purchase simulation';
+
+  @override
+  String get wishlistAvailableNow => 'Available now';
+
+  @override
+  String get wishlistAfterPurchase => 'After buying';
+
+  @override
+  String wishlistPerDayNote(String amount, int days) {
+    return 'If bought today, about $amount per day is left for the next $days days.';
+  }
+
+  @override
+  String get wishlistRecordPurchase => 'Record purchase';
+
+  @override
+  String get wishlistLater => 'Maybe later';
+
+  @override
+  String get wishlistChooseWallet => 'Pay from';
+
+  @override
+  String get wishlistPurchasedToast => 'Purchase recorded';
+
+  @override
+  String get wishlistSimulateHint =>
+      'See how this purchase affects your budget.';
+
+  @override
+  String get focusTitle => 'Focus';
+
+  @override
+  String get focusReadyTitle => 'Ready to focus';
+
+  @override
+  String get focusSelectActivity => 'What are you working on?';
+
+  @override
+  String get focusActivityHint => 'e.g. Concept presentation';
+
+  @override
+  String get focusActivityRequired => 'Enter an activity first.';
+
+  @override
+  String get focusStart => 'Start';
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusResume => 'Resume';
+
+  @override
+  String get focusFinish => 'Finish';
+
+  @override
+  String get focusFinishEarlyTitle => 'End session early?';
+
+  @override
+  String get focusFinishEarlyBody =>
+      'Your focused time so far will still be saved.';
+
+  @override
+  String get focusFinishEarlyConfirm => 'End session';
+
+  @override
+  String get focusKeepGoing => 'Keep going';
+
+  @override
+  String get focusBreakTitle => 'Take a short break';
+
+  @override
+  String get focusBreakBody => 'Five minutes to reset before the next session.';
+
+  @override
+  String get focusSkipBreak => 'Skip break';
+
+  @override
+  String get focusNextSession => 'Next session';
+
+  @override
+  String get focusSessionClearedTitle => 'Session complete';
+
+  @override
+  String focusSessionClearedBody(int minutes) {
+    return 'Nice work. You focused for $minutes minutes.';
+  }
+
+  @override
+  String get focusHistoryTitle => 'Focus history';
+
+  @override
+  String get focusStatsTitle => 'Focus statistics';
+
+  @override
+  String get focusToday => 'Today';
+
+  @override
+  String get focusYesterday => 'Yesterday';
+
+  @override
+  String get focusOlder => 'Earlier';
+
+  @override
+  String focusMinutesCount(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String focusSessionMeta(String time, int minutes) {
+    return '$time • $minutes min';
+  }
+
+  @override
+  String get focusSevenDayMinutes => 'Minutes in 7 days';
+
+  @override
+  String focusSevenDayValue(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String focusSessionsDone(int count) {
+    return '$count sessions completed';
+  }
+
+  @override
+  String get focusAverageLabel => 'Average';
+
+  @override
+  String focusAverageValue(int minutes) {
+    return '$minutes min per session';
+  }
+
+  @override
+  String get focusHistoryAction => 'History';
+
+  @override
+  String get focusStatsAction => 'Statistics';
+
+  @override
+  String get focusStartAction => 'Start focus';
+
+  @override
+  String get focusNoHistory => 'No focus sessions yet.';
+
+  @override
+  String focusSessionOf(int current, String total) {
+    return 'Session $current of $total';
+  }
+
+  @override
+  String get focusEndedEarly => 'Ended early';
+
+  @override
+  String get focusCompleted => 'Completed';
+
+  @override
+  String get focusReadyHint => 'Choose a duration and start when you’re ready.';
+
+  @override
+  String get focusChooseDuration => 'Duration';
+
+  @override
+  String get focusInterrupted => 'Session ended early';
+
+  @override
+  String get focusBack => 'Back';
+
+  @override
+  String get focusHistoryEmptyTitle => 'No sessions yet';
+
+  @override
+  String get focusHistoryEmptyBody =>
+      'Start a focus session and it will appear here.';
+
+  @override
+  String get focusStatTotal => 'Total sessions';
+
+  @override
+  String get focusStatMinutes => 'Total minutes';
+
+  @override
+  String get focusStatDays => 'Active days';
+
+  @override
+  String get seed_bill_rent => 'Room rent';
+
+  @override
+  String get seed_bill_internet => 'Home internet';
+
+  @override
+  String get seed_bill_electricity => 'Electricity';
+
+  @override
+  String get seed_wishlist_shoes => 'Running shoes';
+
+  @override
+  String get seed_wishlist_headphones => 'Headphones';
+
+  @override
+  String get seed_focus_presentation => 'Concept presentation';
+
+  @override
+  String get seed_focus_mikrotik => 'MikroTik study';
+
+  @override
+  String get seed_focus_design => 'Design revision';
+
+  @override
+  String get seed_focus_writing => 'Writing practice';
+
+  @override
+  String get seed_focus_reading => 'Reading';
+
+  @override
+  String get seed_focus_research => 'Research';
+
+  @override
+  String get budgetWarningBadge => '80% used';
+
+  @override
+  String get budgetReachedBadge => 'Limit reached';
+
+  @override
+  String get budgetOverBadge => 'Over budget';
+
+  @override
+  String get budgetNoCategories =>
+      'No category limits yet. Edit the budget to split your total.';
+
+  @override
+  String focusSavedMinutes(int minutes) {
+    return 'Saved $minutes minutes of focus.';
+  }
+
+  @override
+  String get focusSeeStats => 'See statistics';
+
+  @override
+  String get focusRecentActivities => 'Recent activities';
+
+  @override
+  String billsPaidOn(String date) {
+    return 'Paid $date';
+  }
+
+  @override
+  String get billsNoWalletOption => 'Cash / decide later';
+
+  @override
+  String get focusNoActivity => 'No activity';
+
+  @override
+  String get wishlistSimulateAction => 'Simulate';
+
+  @override
+  String get focusRunningTitle => 'Focus session';
+
+  @override
+  String get focusPausedTitle => 'Paused';
+
+  @override
+  String get focusBreakHeader => 'Break';
+
+  @override
+  String get focusInterruptedTitle => 'Session interrupted';
 }

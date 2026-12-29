@@ -1522,4 +1522,569 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get habitsTodayLabel => 'Hari ini';
+
+  @override
+  String get budgetTitle => 'Anggaran';
+
+  @override
+  String get budgetMonthPrev => 'Bulan sebelumnya';
+
+  @override
+  String get budgetMonthNext => 'Bulan berikutnya';
+
+  @override
+  String get budgetUsedLabel => 'Terpakai';
+
+  @override
+  String get budgetAvailableLabel => 'Masih tersedia';
+
+  @override
+  String budgetOfTotal(String amount) {
+    return 'Dari $amount';
+  }
+
+  @override
+  String get budgetCategoriesTitle => 'Kategori';
+
+  @override
+  String get budgetEditAction => 'Edit';
+
+  @override
+  String get budgetCreateAction => 'Buat anggaran';
+
+  @override
+  String get budgetEmptyTitle => 'Belum ada anggaran bulan ini';
+
+  @override
+  String get budgetEmptyBody =>
+      'Atur batas bulanan dan bagi ke kategori agar pengeluaran lebih terkendali.';
+
+  @override
+  String get budgetEditorTitleNew => 'Buat anggaran';
+
+  @override
+  String get budgetEditorTitleEdit => 'Edit anggaran';
+
+  @override
+  String get budgetEditorMonth => 'Bulan';
+
+  @override
+  String get budgetEditorTotal => 'Anggaran total';
+
+  @override
+  String get budgetEditorTotalInvalid => 'Masukkan total lebih dari nol.';
+
+  @override
+  String get budgetEditorAllocations => 'Batas per kategori';
+
+  @override
+  String get budgetEditorAllocationsOver =>
+      'Batas kategori tidak boleh melebihi total anggaran.';
+
+  @override
+  String get budgetEditorSave => 'Simpan anggaran';
+
+  @override
+  String get budgetEditorWarnings => 'Peringatan';
+
+  @override
+  String get budgetEditorWarn80 => 'Peringatkan saat 80%';
+
+  @override
+  String get budgetEditorWarnLimit => 'Peringatkan saat mencapai batas';
+
+  @override
+  String get budgetEditorDelete => 'Hapus anggaran';
+
+  @override
+  String get budgetSavedToast => 'Anggaran tersimpan';
+
+  @override
+  String get budgetDeletedToast => 'Anggaran dihapus';
+
+  @override
+  String budgetOverBy(String amount) {
+    return 'Melebihi $amount';
+  }
+
+  @override
+  String budgetRemaining(String amount) {
+    return 'Sisa $amount';
+  }
+
+  @override
+  String budgetCategorySpentOf(String spent, String limit) {
+    return '$spent dari $limit';
+  }
+
+  @override
+  String get budgetViewBills => 'Tagihan mendatang';
+
+  @override
+  String get budgetViewWishlist => 'Daftar keinginan';
+
+  @override
+  String get budgetOverviewLabel => 'Ringkasan bulanan';
+
+  @override
+  String get budgetSpentThisMonth => 'Pengeluaran bulan ini';
+
+  @override
+  String get billsTitle => 'Tagihan';
+
+  @override
+  String get billsUpcomingTitle => 'Tagihan mendatang';
+
+  @override
+  String get billsDueThisMonth => 'Jatuh tempo bulan ini';
+
+  @override
+  String billsRemainingMonth(String month) {
+    return 'Sisa $month';
+  }
+
+  @override
+  String billsPaidOfTotal(String paid, String total) {
+    return '$paid dari $total';
+  }
+
+  @override
+  String get billsUnpaidSection => 'Belum dibayar';
+
+  @override
+  String get billsPaidSection => 'Lunas';
+
+  @override
+  String get billsAddTitle => 'Tagihan baru';
+
+  @override
+  String get billsEditTitle => 'Edit tagihan';
+
+  @override
+  String get billsEmptyTitle => 'Belum ada tagihan';
+
+  @override
+  String get billsEmptyBody =>
+      'Tambahkan tagihan berulang agar jatuh tempo dan pembayaran tercatat rapi.';
+
+  @override
+  String get billsNameLabel => 'Nama';
+
+  @override
+  String get billsNameRequired => 'Masukkan nama.';
+
+  @override
+  String get billsAmountLabel => 'Nominal';
+
+  @override
+  String get billsAmountInvalid => 'Masukkan nominal yang valid.';
+
+  @override
+  String get billsDueDayLabel => 'Tanggal jatuh tempo';
+
+  @override
+  String get billsDueDayInvalid => 'Pilih tanggal antara 1 dan 31.';
+
+  @override
+  String get billsRepeatLabel => 'Ulangi';
+
+  @override
+  String get billsRepeatMonthly => 'Setiap bulan';
+
+  @override
+  String get billsWalletLabel => 'Dompet';
+
+  @override
+  String get billsNoWallet => 'Tanpa dompet';
+
+  @override
+  String get billsWalletRequired => 'Pilih dompet untuk pembayaran.';
+
+  @override
+  String get billsReminderLabel => 'Pengingat';
+
+  @override
+  String get billsReminderSameDay => 'Hari yang sama';
+
+  @override
+  String billsReminderDays(int days) {
+    return '$days hari sebelumnya';
+  }
+
+  @override
+  String billsReminderLabelDays(int days) {
+    return 'Ingatkan $days hari sebelumnya';
+  }
+
+  @override
+  String get billsSave => 'Simpan tagihan';
+
+  @override
+  String get billsSavedToast => 'Tagihan tersimpan';
+
+  @override
+  String get billsDeletedToast => 'Tagihan dihapus';
+
+  @override
+  String get billsPayAction => 'Tandai sudah dibayar';
+
+  @override
+  String get billsPayConfirmTitle => 'Catat pembayaran?';
+
+  @override
+  String get billsPayConfirmBody =>
+      'Pastikan kamu sudah membayar. Orrery hanya mencatat transaksi.';
+
+  @override
+  String get billsPayConfirmAction => 'Ya, sudah dibayar';
+
+  @override
+  String get billsPaymentRecorded => 'Pembayaran dicatat';
+
+  @override
+  String get billsPaidBadge => 'Lunas';
+
+  @override
+  String get billsUnpaidBadge => 'Belum dibayar';
+
+  @override
+  String get billsOverdueBadge => 'Terlambat';
+
+  @override
+  String billsDueOn(String date) {
+    return 'Jatuh tempo $date';
+  }
+
+  @override
+  String get billsNoBillsMonth => 'Tidak ada tagihan bulan ini.';
+
+  @override
+  String billsOverBudgetNote(String amount) {
+    return 'Jika dibayar sekarang, anggaran tagihan akan terlampaui $amount.';
+  }
+
+  @override
+  String get billsEditAction => 'Edit tagihan';
+
+  @override
+  String get billsAddAction => 'Tambah tagihan';
+
+  @override
+  String get billsPaymentDetailTitle => 'Rincian pembayaran';
+
+  @override
+  String billsPayFromWallet(String wallet) {
+    return 'Bayar dari $wallet';
+  }
+
+  @override
+  String get wishlistTitle => 'Daftar keinginan';
+
+  @override
+  String get wishlistToBuy => 'Ingin dibeli';
+
+  @override
+  String get wishlistAddTitle => 'Tambah barang';
+
+  @override
+  String get wishlistEditTitle => 'Edit barang';
+
+  @override
+  String get wishlistNameLabel => 'Nama';
+
+  @override
+  String get wishlistNameRequired => 'Masukkan nama.';
+
+  @override
+  String get wishlistPriceLabel => 'Harga';
+
+  @override
+  String get wishlistPriceInvalid => 'Masukkan harga yang valid.';
+
+  @override
+  String get wishlistSave => 'Simpan barang';
+
+  @override
+  String get wishlistSavedToast => 'Barang tersimpan';
+
+  @override
+  String get wishlistDeletedToast => 'Barang dihapus';
+
+  @override
+  String get wishlistEmptyTitle => 'Daftar keinginan masih kosong';
+
+  @override
+  String get wishlistEmptyBody =>
+      'Tambahkan barang yang sedang dipertimbangkan dan lihat dampaknya ke anggaran sebelum membeli.';
+
+  @override
+  String get wishlistSimulationTitle => 'Simulasi pembelian';
+
+  @override
+  String get wishlistAvailableNow => 'Sisa sekarang';
+
+  @override
+  String get wishlistAfterPurchase => 'Setelah beli';
+
+  @override
+  String wishlistPerDayNote(String amount, int days) {
+    return 'Jika dibeli hari ini, sisa anggaran untuk $days hari berikutnya sekitar $amount per hari.';
+  }
+
+  @override
+  String get wishlistRecordPurchase => 'Catat pembelian';
+
+  @override
+  String get wishlistLater => 'Tunda';
+
+  @override
+  String get wishlistChooseWallet => 'Bayar dari';
+
+  @override
+  String get wishlistPurchasedToast => 'Pembelian dicatat';
+
+  @override
+  String get wishlistSimulateHint =>
+      'Lihat dampak pembelian ini ke anggaranmu.';
+
+  @override
+  String get focusTitle => 'Fokus';
+
+  @override
+  String get focusReadyTitle => 'Siap fokus';
+
+  @override
+  String get focusSelectActivity => 'Kegiatan apa yang sedang dikerjakan?';
+
+  @override
+  String get focusActivityHint => 'Contoh: Presentasi konsep';
+
+  @override
+  String get focusActivityRequired => 'Isi kegiatan terlebih dahulu.';
+
+  @override
+  String get focusStart => 'Mulai';
+
+  @override
+  String get focusPause => 'Jeda';
+
+  @override
+  String get focusResume => 'Lanjutkan';
+
+  @override
+  String get focusFinish => 'Selesaikan';
+
+  @override
+  String get focusFinishEarlyTitle => 'Akhiri sesi lebih awal?';
+
+  @override
+  String get focusFinishEarlyBody =>
+      'Waktu fokus yang sudah berjalan tetap akan disimpan.';
+
+  @override
+  String get focusFinishEarlyConfirm => 'Akhiri sesi';
+
+  @override
+  String get focusKeepGoing => 'Lanjut fokus';
+
+  @override
+  String get focusBreakTitle => 'Istirahat sejenak';
+
+  @override
+  String get focusBreakBody =>
+      'Lima menit untuk menyegarkan pikiran sebelum sesi berikutnya.';
+
+  @override
+  String get focusSkipBreak => 'Lewati istirahat';
+
+  @override
+  String get focusNextSession => 'Sesi berikutnya';
+
+  @override
+  String get focusSessionClearedTitle => 'Sesi selesai';
+
+  @override
+  String focusSessionClearedBody(int minutes) {
+    return 'Kerja bagus. Kamu fokus selama $minutes menit.';
+  }
+
+  @override
+  String get focusHistoryTitle => 'Riwayat fokus';
+
+  @override
+  String get focusStatsTitle => 'Statistik fokus';
+
+  @override
+  String get focusToday => 'Hari ini';
+
+  @override
+  String get focusYesterday => 'Kemarin';
+
+  @override
+  String get focusOlder => 'Sebelumnya';
+
+  @override
+  String focusMinutesCount(int minutes) {
+    return '$minutes menit';
+  }
+
+  @override
+  String focusSessionMeta(String time, int minutes) {
+    return '$time • $minutes menit';
+  }
+
+  @override
+  String get focusSevenDayMinutes => 'Menit dalam 7 hari';
+
+  @override
+  String focusSevenDayValue(int minutes) {
+    return '$minutes menit';
+  }
+
+  @override
+  String focusSessionsDone(int count) {
+    return '$count sesi selesai';
+  }
+
+  @override
+  String get focusAverageLabel => 'Rata-rata';
+
+  @override
+  String focusAverageValue(int minutes) {
+    return '$minutes menit per sesi';
+  }
+
+  @override
+  String get focusHistoryAction => 'Riwayat';
+
+  @override
+  String get focusStatsAction => 'Statistik';
+
+  @override
+  String get focusStartAction => 'Mulai fokus';
+
+  @override
+  String get focusNoHistory => 'Belum ada sesi fokus.';
+
+  @override
+  String focusSessionOf(int current, String total) {
+    return 'Sesi $current dari $total';
+  }
+
+  @override
+  String get focusEndedEarly => 'Diakhiri lebih awal';
+
+  @override
+  String get focusCompleted => 'Selesai';
+
+  @override
+  String get focusReadyHint => 'Pilih durasi dan mulai saat kamu siap.';
+
+  @override
+  String get focusChooseDuration => 'Durasi';
+
+  @override
+  String get focusInterrupted => 'Sesi diakhiri lebih awal';
+
+  @override
+  String get focusBack => 'Kembali';
+
+  @override
+  String get focusHistoryEmptyTitle => 'Belum ada sesi';
+
+  @override
+  String get focusHistoryEmptyBody =>
+      'Mulai sesi fokus dan riwayatnya akan muncul di sini.';
+
+  @override
+  String get focusStatTotal => 'Total sesi';
+
+  @override
+  String get focusStatMinutes => 'Total menit';
+
+  @override
+  String get focusStatDays => 'Hari aktif';
+
+  @override
+  String get seed_bill_rent => 'Sewa kamar';
+
+  @override
+  String get seed_bill_internet => 'Internet rumah';
+
+  @override
+  String get seed_bill_electricity => 'Listrik';
+
+  @override
+  String get seed_wishlist_shoes => 'Sepatu lari';
+
+  @override
+  String get seed_wishlist_headphones => 'Headphone';
+
+  @override
+  String get seed_focus_presentation => 'Presentasi konsep';
+
+  @override
+  String get seed_focus_mikrotik => 'Belajar MikroTik';
+
+  @override
+  String get seed_focus_design => 'Revisi desain';
+
+  @override
+  String get seed_focus_writing => 'Latihan menulis';
+
+  @override
+  String get seed_focus_reading => 'Membaca';
+
+  @override
+  String get seed_focus_research => 'Riset';
+
+  @override
+  String get budgetWarningBadge => '80% terpakai';
+
+  @override
+  String get budgetReachedBadge => 'Batas tercapai';
+
+  @override
+  String get budgetOverBadge => 'Melebihi batas';
+
+  @override
+  String get budgetNoCategories =>
+      'Belum ada batas kategori. Edit anggaran untuk membagi total.';
+
+  @override
+  String focusSavedMinutes(int minutes) {
+    return '$minutes menit fokus tersimpan.';
+  }
+
+  @override
+  String get focusSeeStats => 'Lihat statistik';
+
+  @override
+  String get focusRecentActivities => 'Kegiatan terakhir';
+
+  @override
+  String billsPaidOn(String date) {
+    return 'Dibayar $date';
+  }
+
+  @override
+  String get billsNoWalletOption => 'Tunai / pilih nanti';
+
+  @override
+  String get focusNoActivity => 'Tanpa kegiatan';
+
+  @override
+  String get wishlistSimulateAction => 'Simulasi';
+
+  @override
+  String get focusRunningTitle => 'Sesi fokus';
+
+  @override
+  String get focusPausedTitle => 'Dijeda';
+
+  @override
+  String get focusBreakHeader => 'Istirahat';
+
+  @override
+  String get focusInterruptedTitle => 'Sesi terhenti';
 }

@@ -832,5 +832,338 @@
     }
   },
   "debtsRemainingLabel": "Remaining",
-  "habitsTodayLabel": "Today"
+  "habitsTodayLabel": "Today",
+  "budgetTitle": "Budget",
+  "budgetMonthPrev": "Previous month",
+  "budgetMonthNext": "Next month",
+  "budgetUsedLabel": "Used",
+  "budgetAvailableLabel": "Available",
+  "budgetOfTotal": "Of {amount}",
+  "@budgetOfTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCategoriesTitle": "Categories",
+  "budgetEditAction": "Edit",
+  "budgetCreateAction": "Create budget",
+  "budgetEmptyTitle": "No budget for this month",
+  "budgetEmptyBody": "Set a monthly limit and split it across categories so spending stays intentional.",
+  "budgetEditorTitleNew": "Create budget",
+  "budgetEditorTitleEdit": "Edit budget",
+  "budgetEditorMonth": "Month",
+  "budgetEditorTotal": "Total budget",
+  "budgetEditorTotalInvalid": "Enter a total greater than zero.",
+  "budgetEditorAllocations": "Category limits",
+  "budgetEditorAllocationsOver": "Category limits can’t exceed the total budget.",
+  "budgetEditorSave": "Save budget",
+  "budgetEditorWarnings": "Warnings",
+  "budgetEditorWarn80": "Warn at 80%",
+  "budgetEditorWarnLimit": "Warn at the limit",
+  "budgetEditorDelete": "Delete budget",
+  "budgetSavedToast": "Budget saved",
+  "budgetDeletedToast": "Budget deleted",
+  "budgetOverBy": "Over by {amount}",
+  "@budgetOverBy": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetRemaining": "{amount} left",
+  "@budgetRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCategorySpentOf": "{spent} of {limit}",
+  "@budgetCategorySpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetViewBills": "Upcoming bills",
+  "budgetViewWishlist": "Wishlist",
+  "budgetOverviewLabel": "Monthly overview",
+  "budgetSpentThisMonth": "Spent this month",
+  "billsTitle": "Bills",
+  "billsUpcomingTitle": "Upcoming bills",
+  "billsDueThisMonth": "Due this month",
+  "billsRemainingMonth": "Left in {month}",
+  "@billsRemainingMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "billsPaidOfTotal": "{paid} of {total}",
+  "@billsPaidOfTotal": {
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "billsUnpaidSection": "To pay",
+  "billsPaidSection": "Paid",
+  "billsAddTitle": "New bill",
+  "billsEditTitle": "Edit bill",
+  "billsEmptyTitle": "No bills yet",
+  "billsEmptyBody": "Add recurring bills so due dates and payments stay in one place.",
+  "billsNameLabel": "Name",
+  "billsNameRequired": "Enter a name.",
+  "billsAmountLabel": "Amount",
+  "billsAmountInvalid": "Enter a valid amount.",
+  "billsDueDayLabel": "Due day",
+  "billsDueDayInvalid": "Choose a day between 1 and 31.",
+  "billsRepeatLabel": "Repeat",
+  "billsRepeatMonthly": "Every month",
+  "billsWalletLabel": "Wallet",
+  "billsNoWallet": "No wallet",
+  "billsWalletRequired": "Choose a wallet to pay from.",
+  "billsReminderLabel": "Reminder",
+  "billsReminderSameDay": "Same day",
+  "billsReminderDays": "{days} days before",
+  "@billsReminderDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "billsReminderLabelDays": "Remind {days} days before",
+  "@billsReminderLabelDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "billsSave": "Save bill",
+  "billsSavedToast": "Bill saved",
+  "billsDeletedToast": "Bill deleted",
+  "billsPayAction": "Mark as paid",
+  "billsPayConfirmTitle": "Record payment?",
+  "billsPayConfirmBody": "Make sure you’ve paid. Orrery only records the transaction.",
+  "billsPayConfirmAction": "Yes, paid",
+  "billsPaymentRecorded": "Payment recorded",
+  "billsPaidBadge": "Paid",
+  "billsUnpaidBadge": "Unpaid",
+  "billsOverdueBadge": "Overdue",
+  "billsDueOn": "Due {date}",
+  "@billsDueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billsNoBillsMonth": "No bills due this month.",
+  "billsOverBudgetNote": "Paying now will exceed the bills budget by {amount}.",
+  "@billsOverBudgetNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billsEditAction": "Edit bill",
+  "billsAddAction": "Add bill",
+  "billsPaymentDetailTitle": "Payment details",
+  "billsPayFromWallet": "Pay from {wallet}",
+  "@billsPayFromWallet": {
+    "placeholders": {
+      "wallet": {
+        "type": "String"
+      }
+    }
+  },
+  "wishlistTitle": "Wishlist",
+  "wishlistToBuy": "Want to buy",
+  "wishlistAddTitle": "Add item",
+  "wishlistEditTitle": "Edit item",
+  "wishlistNameLabel": "Name",
+  "wishlistNameRequired": "Enter a name.",
+  "wishlistPriceLabel": "Price",
+  "wishlistPriceInvalid": "Enter a valid price.",
+  "wishlistSave": "Save item",
+  "wishlistSavedToast": "Item saved",
+  "wishlistDeletedToast": "Item deleted",
+  "wishlistEmptyTitle": "Nothing on your wishlist",
+  "wishlistEmptyBody": "Add something you’re considering and see how it affects your budget before buying.",
+  "wishlistSimulationTitle": "Purchase simulation",
+  "wishlistAvailableNow": "Available now",
+  "wishlistAfterPurchase": "After buying",
+  "wishlistPerDayNote": "If bought today, about {amount} per day is left for the next {days} days.",
+  "@wishlistPerDayNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "wishlistRecordPurchase": "Record purchase",
+  "wishlistLater": "Maybe later",
+  "wishlistChooseWallet": "Pay from",
+  "wishlistPurchasedToast": "Purchase recorded",
+  "wishlistSimulateHint": "See how this purchase affects your budget.",
+  "focusTitle": "Focus",
+  "focusReadyTitle": "Ready to focus",
+  "focusSelectActivity": "What are you working on?",
+  "focusActivityHint": "e.g. Concept presentation",
+  "focusActivityRequired": "Enter an activity first.",
+  "focusStart": "Start",
+  "focusPause": "Pause",
+  "focusResume": "Resume",
+  "focusFinish": "Finish",
+  "focusFinishEarlyTitle": "End session early?",
+  "focusFinishEarlyBody": "Your focused time so far will still be saved.",
+  "focusFinishEarlyConfirm": "End session",
+  "focusKeepGoing": "Keep going",
+  "focusBreakTitle": "Take a short break",
+  "focusBreakBody": "Five minutes to reset before the next session.",
+  "focusSkipBreak": "Skip break",
+  "focusNextSession": "Next session",
+  "focusSessionClearedTitle": "Session complete",
+  "focusSessionClearedBody": "Nice work. You focused for {minutes} minutes.",
+  "@focusSessionClearedBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusHistoryTitle": "Focus history",
+  "focusStatsTitle": "Focus statistics",
+  "focusToday": "Today",
+  "focusYesterday": "Yesterday",
+  "focusOlder": "Earlier",
+  "focusMinutesCount": "{minutes} min",
+  "@focusMinutesCount": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSessionMeta": "{time} • {minutes} min",
+  "@focusSessionMeta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSevenDayMinutes": "Minutes in 7 days",
+  "focusSevenDayValue": "{minutes} minutes",
+  "@focusSevenDayValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSessionsDone": "{count} sessions completed",
+  "@focusSessionsDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusAverageLabel": "Average",
+  "focusAverageValue": "{minutes} min per session",
+  "@focusAverageValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusHistoryAction": "History",
+  "focusStatsAction": "Statistics",
+  "focusStartAction": "Start focus",
+  "focusNoHistory": "No focus sessions yet.",
+  "focusSessionOf": "Session {current} of {total}",
+  "@focusSessionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "focusEndedEarly": "Ended early",
+  "focusCompleted": "Completed",
+  "focusReadyHint": "Choose a duration and start when you’re ready.",
+  "focusChooseDuration": "Duration",
+  "focusInterrupted": "Session ended early",
+  "focusBack": "Back",
+  "focusHistoryEmptyTitle": "No sessions yet",
+  "focusHistoryEmptyBody": "Start a focus session and it will appear here.",
+  "focusStatTotal": "Total sessions",
+  "focusStatMinutes": "Total minutes",
+  "focusStatDays": "Active days",
+  "seed_bill_rent": "Room rent",
+  "seed_bill_internet": "Home internet",
+  "seed_bill_electricity": "Electricity",
+  "seed_wishlist_shoes": "Running shoes",
+  "seed_wishlist_headphones": "Headphones",
+  "seed_focus_presentation": "Concept presentation",
+  "seed_focus_mikrotik": "MikroTik study",
+  "seed_focus_design": "Design revision",
+  "seed_focus_writing": "Writing practice",
+  "seed_focus_reading": "Reading",
+  "seed_focus_research": "Research",
+  "budgetWarningBadge": "80% used",
+  "budgetReachedBadge": "Limit reached",
+  "budgetOverBadge": "Over budget",
+  "budgetNoCategories": "No category limits yet. Edit the budget to split your total.",
+  "focusSavedMinutes": "Saved {minutes} minutes of focus.",
+  "@focusSavedMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSeeStats": "See statistics",
+  "focusRecentActivities": "Recent activities",
+  "billsPaidOn": "Paid {date}",
+  "@billsPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billsNoWalletOption": "Cash / decide later",
+  "focusNoActivity": "No activity",
+  "wishlistSimulateAction": "Simulate",
+  "focusRunningTitle": "Focus session",
+  "focusPausedTitle": "Paused",
+  "focusBreakHeader": "Break",
+  "focusInterruptedTitle": "Session interrupted"
 }

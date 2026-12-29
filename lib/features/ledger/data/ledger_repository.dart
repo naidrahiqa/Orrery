@@ -8,6 +8,8 @@ import 'package:path/path.dart' as p;
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/ids.dart';
+import '../../budget/domain/budget_math.dart';
+import '../../focus/domain/focus_math.dart';
 import '../../planning/domain/planning_math.dart';
 import '../domain/ledger_exceptions.dart';
 import '../domain/ledger_math.dart';
@@ -124,6 +126,45 @@ class LedgerRepository {
                   (t) => OrderingTerm.desc(t.createdAt),
                 ]))
               .get();
+      final List<MonthlyBudget> monthlyBudgets =
+          await (_db.select(_db.monthlyBudgets)
+                ..orderBy(<OrderClauseGenerator<$MonthlyBudgetsTable>>[
+                  (t) => OrderingTerm.desc(t.month),
+                ]))
+              .get();
+      final List<BudgetAllocation> budgetAllocations =
+          await (_db.select(_db.budgetAllocations)
+                ..orderBy(<OrderClauseGenerator<$BudgetAllocationsTable>>[
+                  (t) => OrderingTerm.asc(t.month),
+                  (t) => OrderingTerm.asc(t.category),
+                ]))
+              .get();
+      final List<Bill> bills =
+          await (_db.select(_db.bills)
+                ..orderBy(<OrderClauseGenerator<$BillsTable>>[
+                  (t) => OrderingTerm.asc(t.dueDay),
+                  (t) => OrderingTerm.asc(t.createdAt),
+                ]))
+              .get();
+      final List<BillPayment> billPayments =
+          await (_db.select(_db.billPayments)
+                ..orderBy(<OrderClauseGenerator<$BillPaymentsTable>>[
+                  (t) => OrderingTerm.desc(t.paidAt),
+                ]))
+              .get();
+      final List<WishlistItem> wishlistItems =
+          await (_db.select(_db.wishlistItems)
+                ..orderBy(<OrderClauseGenerator<$WishlistItemsTable>>[
+                  (t) => OrderingTerm.asc(t.createdAt),
+                ]))
+              .get();
+      final List<FocusSession> focusSessions =
+          await (_db.select(_db.focusSessions)
+                ..orderBy(<OrderClauseGenerator<$FocusSessionsTable>>[
+                  (t) => OrderingTerm.desc(t.endedAt),
+                  (t) => OrderingTerm.desc(t.createdAt),
+                ]))
+              .get();
       return LedgerSnapshot(
         profile: profile,
         wallets: wallets,
@@ -136,6 +177,12 @@ class LedgerRepository {
         habitLogs: habitLogs,
         investments: investments,
         trades: trades,
+        monthlyBudgets: monthlyBudgets,
+        budgetAllocations: budgetAllocations,
+        bills: bills,
+        billPayments: billPayments,
+        wishlistItems: wishlistItems,
+        focusSessions: focusSessions,
       );
     });
   }
@@ -147,6 +194,12 @@ class LedgerRepository {
   }
 
   Future<void> _clearAll() async {
+    await _db.delete(_db.focusSessions).go();
+    await _db.delete(_db.wishlistItems).go();
+    await _db.delete(_db.billPayments).go();
+    await _db.delete(_db.bills).go();
+    await _db.delete(_db.budgetAllocations).go();
+    await _db.delete(_db.monthlyBudgets).go();
     await _db.delete(_db.trades).go();
     await _db.delete(_db.investments).go();
     await _db.delete(_db.habitLogs).go();
@@ -595,6 +648,202 @@ class LedgerRepository {
               createdAt: now.add(const Duration(seconds: 1)),
             ),
           );
+
+      // Monthly budget, bills, wishlist and focus sample data (schema v3).
+      final String currentMonth = monthKey(today);
+      await _db
+          .into(_db.monthlyBudgets)
+          .insert(
+            MonthlyBudgetsCompanion.insert(
+              month: currentMonth,
+              totalLimitMinor: _idr(5000000),
+              updatedAt: now,
+            ),
+          );
+      final Map<String, int> allocations = <String, int>{
+        'cat_bills': _idr(1600000),
+        'cat_food': _idr(1400000),
+        'cat_home': _idr(1000000),
+        'cat_transport': _idr(1000000),
+      };
+      for (final MapEntry<String, int> entry in allocations.entries) {
+        await _db
+            .into(_db.budgetAllocations)
+            .insert(
+              BudgetAllocationsCompanion.insert(
+                id: '${currentMonth}_${entry.key}',
+                month: currentMonth,
+                category: entry.key,
+                limitMinor: entry.value,
+              ),
+            );
+      }
+      Future<void> addBill({
+        required String id,
+        required String nameKey,
+        required int amountWhole,
+        required int dueDay,
+        required String iconKey,
+      }) async {
+        await _db
+            .into(_db.bills)
+            .insert(
+              BillsCompanion.insert(
+                id: id,
+                name: nameKey,
+                amountMinor: _idr(amountWhole),
+                dueDay: dueDay,
+                repeatRule: const Value<String>(billRepeatMonthly),
+                walletId: const Value<String?>('w_bca'),
+                reminderDays: const Value<int>(2),
+                iconKey: Value<String>(iconKey),
+                createdAt: now,
+              ),
+            );
+      }
+
+      await addBill(
+        id: 'bill_rent',
+        nameKey: '@seed:bill_rent',
+        amountWhole: 1000000,
+        dueDay: 3,
+        iconKey: 'home',
+      );
+      await addBill(
+        id: 'bill_internet',
+        nameKey: '@seed:bill_internet',
+        amountWhole: 350000,
+        dueDay: 20,
+        iconKey: 'wifi',
+      );
+      await addBill(
+        id: 'bill_electricity',
+        nameKey: '@seed:bill_electricity',
+        amountWhole: 150000,
+        dueDay: 25,
+        iconKey: 'zap',
+      );
+      await _db
+          .into(_db.billPayments)
+          .insert(
+            BillPaymentsCompanion.insert(
+              id: 'bp_rent_$currentMonth',
+              billId: 'bill_rent',
+              month: currentMonth,
+              entryId: const Value<String?>('e_rent'),
+              amountMinor: _idr(1000000),
+              paidAt: now,
+            ),
+          );
+      await _db
+          .into(_db.wishlistItems)
+          .insert(
+            WishlistItemsCompanion.insert(
+              id: 'wish_shoes',
+              name: '@seed:wishlist_shoes',
+              priceMinor: _idr(650000),
+              iconKey: const Value<String>('footprints'),
+              createdAt: now,
+            ),
+          );
+      await _db
+          .into(_db.wishlistItems)
+          .insert(
+            WishlistItemsCompanion.insert(
+              id: 'wish_headphones',
+              name: '@seed:wishlist_headphones',
+              priceMinor: _idr(850000),
+              iconKey: const Value<String>('headphones'),
+              createdAt: now.add(const Duration(seconds: 1)),
+            ),
+          );
+      Future<void> addFocus({
+        required String id,
+        required String titleKey,
+        required int daysAgo,
+        required int hour,
+        required int minute,
+        required int minutes,
+        required String iconKey,
+      }) async {
+        final DateTime ended = DateTime(
+          today.year,
+          today.month,
+          today.day - daysAgo,
+          hour,
+          minute,
+        );
+        await _db
+            .into(_db.focusSessions)
+            .insert(
+              FocusSessionsCompanion.insert(
+                id: id,
+                title: titleKey,
+                plannedMinutes: minutes,
+                focusedSeconds: minutes * 60,
+                status: focusStatusCompleted,
+                iconKey: Value<String>(iconKey),
+                startedAt: ended.subtract(Duration(minutes: minutes)),
+                endedAt: ended,
+                createdAt: now,
+              ),
+            );
+      }
+
+      await addFocus(
+        id: 'fs_presentation',
+        titleKey: '@seed:focus_presentation',
+        daysAgo: 0,
+        hour: 9,
+        minute: 55,
+        minutes: 25,
+        iconKey: 'timer',
+      );
+      await addFocus(
+        id: 'fs_mikrotik',
+        titleKey: '@seed:focus_mikrotik',
+        daysAgo: 1,
+        hour: 20,
+        minute: 50,
+        minutes: 50,
+        iconKey: 'book',
+      );
+      await addFocus(
+        id: 'fs_design',
+        titleKey: '@seed:focus_design',
+        daysAgo: 1,
+        hour: 14,
+        minute: 25,
+        minutes: 25,
+        iconKey: 'edit',
+      );
+      await addFocus(
+        id: 'fs_writing',
+        titleKey: '@seed:focus_writing',
+        daysAgo: 2,
+        hour: 8,
+        minute: 50,
+        minutes: 50,
+        iconKey: 'edit',
+      );
+      await addFocus(
+        id: 'fs_reading',
+        titleKey: '@seed:focus_reading',
+        daysAgo: 4,
+        hour: 20,
+        minute: 50,
+        minutes: 50,
+        iconKey: 'book',
+      );
+      await addFocus(
+        id: 'fs_research',
+        titleKey: '@seed:focus_research',
+        daysAgo: 5,
+        hour: 10,
+        minute: 50,
+        minutes: 50,
+        iconKey: 'timer',
+      );
     });
     await _publish();
   }
@@ -836,6 +1085,12 @@ class LedgerRepository {
       )..where((Settlements t) => t.entryId.equals(entryId))).get();
       if (linked.isNotEmpty) {
         throw const LinkedEntryException('entry linked to agenda');
+      }
+      final List<BillPayment> billLinked = await (_db.select(
+        _db.billPayments,
+      )..where((BillPayments t) => t.entryId.equals(entryId))).get();
+      if (billLinked.isNotEmpty) {
+        throw const LinkedEntryException('entry linked to bill');
       }
       if (isTransferSource(entry.source)) {
         final List<Entry> pair = await (_db.select(
@@ -1654,6 +1909,491 @@ class LedgerRepository {
       await (_db.delete(
         _db.trades,
       )..where((Trades t) => t.id.equals(tradeId))).go();
+    });
+    await _publish();
+  }
+
+  // ---------------------------------------------------------------------
+  // Monthly budgets, bills, and wishlist
+  // ---------------------------------------------------------------------
+
+  Future<void> saveMonthlyBudget({
+    required String month,
+    required int totalLimitMinor,
+    required Map<String, int> allocations,
+    bool warnAt80 = true,
+    bool warnAtLimit = true,
+  }) async {
+    if (!isMonthKey(month)) {
+      throw const InvalidLedgerInputException('invalid budget month');
+    }
+    if (totalLimitMinor <= 0 || !Money.isValidMinor(totalLimitMinor)) {
+      throw const InvalidLedgerInputException('invalid budget total');
+    }
+    int allocationTotal = 0;
+    for (final MapEntry<String, int> entry in allocations.entries) {
+      if (!budgetCategoryKeys.contains(entry.key)) {
+        throw const InvalidLedgerInputException('invalid budget category');
+      }
+      if (entry.value < 0 || !Money.isValidMinor(entry.value)) {
+        throw const InvalidLedgerInputException('invalid allocation');
+      }
+      if (entry.value > 0) {
+        allocationTotal = addMinor(allocationTotal, entry.value);
+      }
+    }
+    if (allocationTotal > totalLimitMinor) {
+      throw const InvalidLedgerInputException('allocations exceed total');
+    }
+    final DateTime now = clock();
+    await _db.transaction(() async {
+      await _db
+          .into(_db.monthlyBudgets)
+          .insertOnConflictUpdate(
+            MonthlyBudgetsCompanion.insert(
+              month: month,
+              totalLimitMinor: totalLimitMinor,
+              warnAt80: Value<bool>(warnAt80),
+              warnAtLimit: Value<bool>(warnAtLimit),
+              updatedAt: now,
+            ),
+          );
+      await (_db.delete(
+        _db.budgetAllocations,
+      )..where((BudgetAllocations t) => t.month.equals(month))).go();
+      for (final MapEntry<String, int> entry in allocations.entries) {
+        if (entry.value <= 0) continue;
+        await _db
+            .into(_db.budgetAllocations)
+            .insert(
+              BudgetAllocationsCompanion.insert(
+                id: '${month}_${entry.key}',
+                month: month,
+                category: entry.key,
+                limitMinor: entry.value,
+              ),
+            );
+      }
+    });
+    await _publish();
+  }
+
+  Future<void> deleteMonthlyBudget(String month) async {
+    if (!isMonthKey(month)) {
+      throw const InvalidLedgerInputException('invalid budget month');
+    }
+    await _db.transaction(() async {
+      await (_db.delete(
+        _db.budgetAllocations,
+      )..where((BudgetAllocations t) => t.month.equals(month))).go();
+      await (_db.delete(
+        _db.monthlyBudgets,
+      )..where((MonthlyBudgets t) => t.month.equals(month))).go();
+    });
+    await _publish();
+  }
+
+  Future<String> addBill({
+    required String name,
+    required int amountMinor,
+    required int dueDay,
+    String? walletId,
+    int reminderDays = 2,
+    String iconKey = 'receipt',
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('bill name required');
+    }
+    if (amountMinor <= 0 || !Money.isValidMinor(amountMinor)) {
+      throw const InvalidLedgerInputException('invalid bill amount');
+    }
+    if (dueDay < 1 || dueDay > 31) {
+      throw const InvalidLedgerInputException('invalid due day');
+    }
+    if (reminderDays < 0 || reminderDays > 30) {
+      throw const InvalidLedgerInputException('invalid reminder');
+    }
+    final DateTime now = clock();
+    final String id = newId('bill');
+    await _db.transaction(() async {
+      if (walletId != null) {
+        final Wallet? wallet =
+            await (_db.select(_db.wallets)..where(
+                  (Wallets t) =>
+                      t.id.equals(walletId) & t.archived.equals(false),
+                ))
+                .getSingleOrNull();
+        if (wallet == null) {
+          throw const NotFoundLedgerException('wallet missing');
+        }
+      }
+      await _db
+          .into(_db.bills)
+          .insert(
+            BillsCompanion.insert(
+              id: id,
+              name: cleanName,
+              amountMinor: amountMinor,
+              dueDay: dueDay,
+              repeatRule: const Value<String>(billRepeatMonthly),
+              walletId: Value<String?>(walletId),
+              reminderDays: Value<int>(reminderDays),
+              iconKey: Value<String>(iconKey),
+              createdAt: now,
+            ),
+          );
+    });
+    await _publish();
+    return id;
+  }
+
+  Future<void> updateBill({
+    required String billId,
+    required String name,
+    required int amountMinor,
+    required int dueDay,
+    String? walletId,
+    int reminderDays = 2,
+    String iconKey = 'receipt',
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('bill name required');
+    }
+    if (amountMinor <= 0 || !Money.isValidMinor(amountMinor)) {
+      throw const InvalidLedgerInputException('invalid bill amount');
+    }
+    if (dueDay < 1 || dueDay > 31) {
+      throw const InvalidLedgerInputException('invalid due day');
+    }
+    if (reminderDays < 0 || reminderDays > 30) {
+      throw const InvalidLedgerInputException('invalid reminder');
+    }
+    await _db.transaction(() async {
+      final Bill? bill = await (_db.select(
+        _db.bills,
+      )..where((Bills t) => t.id.equals(billId))).getSingleOrNull();
+      if (bill == null) {
+        throw const NotFoundLedgerException('bill missing');
+      }
+      if (walletId != null) {
+        final Wallet? wallet =
+            await (_db.select(_db.wallets)..where(
+                  (Wallets t) =>
+                      t.id.equals(walletId) & t.archived.equals(false),
+                ))
+                .getSingleOrNull();
+        if (wallet == null) {
+          throw const NotFoundLedgerException('wallet missing');
+        }
+      }
+      await (_db.update(
+        _db.bills,
+      )..where((Bills t) => t.id.equals(billId))).write(
+        BillsCompanion(
+          name: Value<String>(cleanName),
+          amountMinor: Value<int>(amountMinor),
+          dueDay: Value<int>(dueDay),
+          walletId: Value<String?>(walletId),
+          reminderDays: Value<int>(reminderDays),
+          iconKey: Value<String>(iconKey),
+        ),
+      );
+    });
+    await _publish();
+  }
+
+  Future<void> deleteBill(String billId) async {
+    await _db.transaction(() async {
+      final Bill? bill = await (_db.select(
+        _db.bills,
+      )..where((Bills t) => t.id.equals(billId))).getSingleOrNull();
+      if (bill == null) {
+        throw const NotFoundLedgerException('bill missing');
+      }
+      await (_db.delete(
+        _db.billPayments,
+      )..where((BillPayments t) => t.billId.equals(billId))).go();
+      await (_db.delete(
+        _db.bills,
+      )..where((Bills t) => t.id.equals(billId))).go();
+    });
+    await _publish();
+  }
+
+  /// Marks a bill paid for [month] and records an atomic ledger expense in
+  /// the bill's wallet (or [walletIdOverride]). Returns the created entry id.
+  Future<String> recordBillPayment({
+    required String billId,
+    required String month,
+    String? walletIdOverride,
+  }) async {
+    if (!isMonthKey(month)) {
+      throw const InvalidLedgerInputException('invalid bill month');
+    }
+    final DateTime now = clock();
+    final String paymentId = newId('bill_payment');
+    final String entryId = newId('entry');
+    await _db.transaction(() async {
+      final Bill? bill = await (_db.select(
+        _db.bills,
+      )..where((Bills t) => t.id.equals(billId))).getSingleOrNull();
+      if (bill == null || bill.archived) {
+        throw const NotFoundLedgerException('bill missing');
+      }
+      final BillPayment? existing =
+          await (_db.select(_db.billPayments)..where(
+                (BillPayments t) =>
+                    t.billId.equals(billId) & t.month.equals(month),
+              ))
+              .getSingleOrNull();
+      if (existing != null) {
+        throw const InvalidLedgerInputException('bill already paid');
+      }
+      final String? walletId = walletIdOverride ?? bill.walletId;
+      if (walletId == null) {
+        throw const InvalidLedgerInputException('bill wallet required');
+      }
+      final Wallet? wallet =
+          await (_db.select(_db.wallets)..where(
+                (Wallets t) => t.id.equals(walletId) & t.archived.equals(false),
+              ))
+              .getSingleOrNull();
+      if (wallet == null) {
+        throw const NotFoundLedgerException('wallet missing');
+      }
+      final List<Entry> entries = await _db.select(_db.entries).get();
+      final int balance = walletBalanceMinor(wallet, entries);
+      if (subtractMinor(balance, bill.amountMinor) < 0) {
+        throw const InsufficientFundsException();
+      }
+      final DateTime monthDate = monthFromKey(month);
+      final String currentKey = monthKey(now);
+      final DateTime occurredAt = currentKey == month
+          ? now
+          : DateTime(
+              monthDate.year,
+              monthDate.month,
+              billDueDate(bill, monthDate).day,
+              9,
+            );
+      await _db
+          .into(_db.entries)
+          .insert(
+            EntriesCompanion.insert(
+              id: entryId,
+              walletId: walletId,
+              title: bill.name,
+              category: 'cat_bills',
+              amountMinor: bill.amountMinor,
+              kind: kindExpense,
+              day: dayKey(occurredAt),
+              occurredAt: occurredAt,
+              note: const Value<String>(''),
+              source: Value<String>('bill:${bill.id}:$month'),
+              createdAt: now,
+            ),
+          );
+      await _db
+          .into(_db.billPayments)
+          .insert(
+            BillPaymentsCompanion.insert(
+              id: paymentId,
+              billId: billId,
+              month: month,
+              entryId: Value<String?>(entryId),
+              amountMinor: bill.amountMinor,
+              paidAt: now,
+            ),
+          );
+    });
+    await _publish();
+    return entryId;
+  }
+
+  Future<void> purchaseWishlistItem({
+    required String itemId,
+    required String walletId,
+  }) async {
+    final DateTime now = clock();
+    final String entryId = newId('entry');
+    await _db.transaction(() async {
+      final WishlistItem? item = await (_db.select(
+        _db.wishlistItems,
+      )..where((WishlistItems t) => t.id.equals(itemId))).getSingleOrNull();
+      if (item == null || item.archived) {
+        throw const NotFoundLedgerException('wishlist item missing');
+      }
+      final Wallet? wallet =
+          await (_db.select(_db.wallets)..where(
+                (Wallets t) => t.id.equals(walletId) & t.archived.equals(false),
+              ))
+              .getSingleOrNull();
+      if (wallet == null) {
+        throw const NotFoundLedgerException('wallet missing');
+      }
+      final List<Entry> entries = await _db.select(_db.entries).get();
+      final int balance = walletBalanceMinor(wallet, entries);
+      if (subtractMinor(balance, item.priceMinor) < 0) {
+        throw const InsufficientFundsException();
+      }
+      await _db
+          .into(_db.entries)
+          .insert(
+            EntriesCompanion.insert(
+              id: entryId,
+              walletId: walletId,
+              title: item.name,
+              category: 'cat_shopping',
+              amountMinor: item.priceMinor,
+              kind: kindExpense,
+              day: dayKey(now),
+              occurredAt: now,
+              note: const Value<String>(''),
+              source: Value<String>('wishlist:${item.id}'),
+              createdAt: now,
+            ),
+          );
+      await (_db.update(_db.wishlistItems)
+            ..where((WishlistItems t) => t.id.equals(itemId)))
+          .write(const WishlistItemsCompanion(archived: Value<bool>(true)));
+    });
+    await _publish();
+  }
+
+  Future<String> addWishlistItem({
+    required String name,
+    required int priceMinor,
+    String iconKey = 'shopping',
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('wishlist name required');
+    }
+    if (priceMinor <= 0 || !Money.isValidMinor(priceMinor)) {
+      throw const InvalidLedgerInputException('invalid wishlist price');
+    }
+    final DateTime now = clock();
+    final String id = newId('wish');
+    await _db
+        .into(_db.wishlistItems)
+        .insert(
+          WishlistItemsCompanion.insert(
+            id: id,
+            name: cleanName,
+            priceMinor: priceMinor,
+            iconKey: Value<String>(iconKey),
+            createdAt: now,
+          ),
+        );
+    await _publish();
+    return id;
+  }
+
+  Future<void> updateWishlistItem({
+    required String itemId,
+    required String name,
+    required int priceMinor,
+  }) async {
+    final String cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const InvalidLedgerInputException('wishlist name required');
+    }
+    if (priceMinor <= 0 || !Money.isValidMinor(priceMinor)) {
+      throw const InvalidLedgerInputException('invalid wishlist price');
+    }
+    await _db.transaction(() async {
+      final WishlistItem? item = await (_db.select(
+        _db.wishlistItems,
+      )..where((WishlistItems t) => t.id.equals(itemId))).getSingleOrNull();
+      if (item == null) {
+        throw const NotFoundLedgerException('wishlist item missing');
+      }
+      await (_db.update(
+        _db.wishlistItems,
+      )..where((WishlistItems t) => t.id.equals(itemId))).write(
+        WishlistItemsCompanion(
+          name: Value<String>(cleanName),
+          priceMinor: Value<int>(priceMinor),
+        ),
+      );
+    });
+    await _publish();
+  }
+
+  Future<void> deleteWishlistItem(String itemId) async {
+    await _db.transaction(() async {
+      final WishlistItem? item = await (_db.select(
+        _db.wishlistItems,
+      )..where((WishlistItems t) => t.id.equals(itemId))).getSingleOrNull();
+      if (item == null) {
+        throw const NotFoundLedgerException('wishlist item missing');
+      }
+      await (_db.delete(
+        _db.wishlistItems,
+      )..where((WishlistItems t) => t.id.equals(itemId))).go();
+    });
+    await _publish();
+  }
+
+  // ---------------------------------------------------------------------
+  // Focus sessions
+  // ---------------------------------------------------------------------
+
+  Future<String> addFocusSession({
+    required String title,
+    required int plannedMinutes,
+    required int focusedSeconds,
+    required String status,
+    required DateTime startedAt,
+    required DateTime endedAt,
+    String iconKey = 'timer',
+  }) async {
+    final String cleanTitle = title.trim();
+    validateFocusSession(
+      title: cleanTitle,
+      plannedMinutes: plannedMinutes,
+      focusedSeconds: focusedSeconds,
+    );
+    if (status != focusStatusCompleted && status != focusStatusEndedEarly) {
+      throw const InvalidLedgerInputException('invalid focus status');
+    }
+    if (endedAt.isBefore(startedAt)) {
+      throw const InvalidLedgerInputException('invalid focus range');
+    }
+    final DateTime now = clock();
+    final String id = newId('focus');
+    await _db
+        .into(_db.focusSessions)
+        .insert(
+          FocusSessionsCompanion.insert(
+            id: id,
+            title: cleanTitle,
+            plannedMinutes: plannedMinutes,
+            focusedSeconds: focusedSeconds,
+            status: status,
+            iconKey: Value<String>(iconKey),
+            startedAt: startedAt,
+            endedAt: endedAt,
+            createdAt: now,
+          ),
+        );
+    await _publish();
+    return id;
+  }
+
+  Future<void> deleteFocusSession(String sessionId) async {
+    await _db.transaction(() async {
+      final FocusSession? session = await (_db.select(
+        _db.focusSessions,
+      )..where((FocusSessions t) => t.id.equals(sessionId))).getSingleOrNull();
+      if (session == null) {
+        throw const NotFoundLedgerException('focus session missing');
+      }
+      await (_db.delete(
+        _db.focusSessions,
+      )..where((FocusSessions t) => t.id.equals(sessionId))).go();
     });
     await _publish();
   }

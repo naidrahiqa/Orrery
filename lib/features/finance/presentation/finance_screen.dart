@@ -21,7 +21,6 @@ import '../../ledger/data/orrery_database.dart';
 import '../../ledger/domain/ledger_math.dart';
 import '../../ledger/domain/ledger_snapshot.dart';
 import '../../ledger/presentation/add_wallet_dialog.dart';
-import '../../ledger/presentation/budget_dialogs.dart';
 import '../../ledger/presentation/entry_card.dart';
 import '../../ledger/presentation/ledger_labels.dart';
 import 'finance_widgets.dart';
@@ -70,14 +69,6 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
       context,
       repository: ref.read(activeLedgerRepositoryProvider),
       walletCount: walletCount,
-    );
-  }
-
-  Future<void> _setBudget(int currentLimit) async {
-    await showDailyBudgetDialog(
-      context,
-      repository: ref.read(activeLedgerRepositoryProvider),
-      initialLimitMinor: currentLimit,
     );
   }
 
@@ -369,9 +360,23 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                     icon: Icons.savings_rounded,
                                     background: colors.mint,
                                     iconColor: colors.good,
-                                    onTap: () => unawaited(
-                                      _setBudget(snapshot.dailyLimitMinor),
-                                    ),
+                                    onTap: () => _openRoute('/budget'),
+                                  ),
+                                  FinanceShortcutTile(
+                                    key: const Key('finance-shortcut-bills'),
+                                    label: l10n.billsTitle,
+                                    icon: Icons.receipt_long_rounded,
+                                    background: colors.sky,
+                                    iconColor: colors.brand,
+                                    onTap: () => _openRoute('/bills'),
+                                  ),
+                                  FinanceShortcutTile(
+                                    key: const Key('finance-shortcut-wishlist'),
+                                    label: l10n.wishlistTitle,
+                                    icon: Icons.favorite_rounded,
+                                    background: colors.tint,
+                                    iconColor: colors.brand,
+                                    onTap: () => _openRoute('/wishlist'),
                                   ),
                                   FinanceShortcutTile(
                                     key: const Key(
@@ -484,7 +489,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                         ? Padding(
                             padding: EdgeInsets.symmetric(horizontal: inset),
                             child: OrreryEmptyState(
-                              icon: Icons.account_balance_wallet_outlined,
+                              icon: Icons.account_balance_wallet_rounded,
                               title: l10n.financeEmptyTitle,
                               body: l10n.financeEmptyBody,
                               actionLabel: l10n.financeAddWallet,
@@ -742,7 +747,16 @@ class _TotalChip extends StatelessWidget {
         color: background,
         borderRadius: BorderRadius.circular(99),
       ),
-      child: Text('$label $amount', style: OrreryTypography.labelSmall(color)),
+      child: Text.rich(
+        TextSpan(
+          children: <InlineSpan>[
+            TextSpan(text: label),
+            const TextSpan(text: ' '),
+            TextSpan(text: amount),
+          ],
+        ),
+        style: OrreryTypography.labelSmall(color),
+      ),
     );
   }
 }

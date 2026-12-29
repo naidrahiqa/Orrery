@@ -2870,6 +2870,1032 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get habitsTodayLabel;
+
+  /// No description provided for @budgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget'**
+  String get budgetTitle;
+
+  /// No description provided for @budgetMonthPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get budgetMonthPrev;
+
+  /// No description provided for @budgetMonthNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get budgetMonthNext;
+
+  /// No description provided for @budgetUsedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get budgetUsedLabel;
+
+  /// No description provided for @budgetAvailableLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get budgetAvailableLabel;
+
+  /// No description provided for @budgetOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Of {amount}'**
+  String budgetOfTotal(String amount);
+
+  /// No description provided for @budgetCategoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get budgetCategoriesTitle;
+
+  /// No description provided for @budgetEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get budgetEditAction;
+
+  /// No description provided for @budgetCreateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create budget'**
+  String get budgetCreateAction;
+
+  /// No description provided for @budgetEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No budget for this month'**
+  String get budgetEmptyTitle;
+
+  /// No description provided for @budgetEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly limit and split it across categories so spending stays intentional.'**
+  String get budgetEmptyBody;
+
+  /// No description provided for @budgetEditorTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create budget'**
+  String get budgetEditorTitleNew;
+
+  /// No description provided for @budgetEditorTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get budgetEditorTitleEdit;
+
+  /// No description provided for @budgetEditorMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get budgetEditorMonth;
+
+  /// No description provided for @budgetEditorTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total budget'**
+  String get budgetEditorTotal;
+
+  /// No description provided for @budgetEditorTotalInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a total greater than zero.'**
+  String get budgetEditorTotalInvalid;
+
+  /// No description provided for @budgetEditorAllocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Category limits'**
+  String get budgetEditorAllocations;
+
+  /// No description provided for @budgetEditorAllocationsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Category limits can’t exceed the total budget.'**
+  String get budgetEditorAllocationsOver;
+
+  /// No description provided for @budgetEditorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save budget'**
+  String get budgetEditorSave;
+
+  /// No description provided for @budgetEditorWarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Warnings'**
+  String get budgetEditorWarnings;
+
+  /// No description provided for @budgetEditorWarn80.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn at 80%'**
+  String get budgetEditorWarn80;
+
+  /// No description provided for @budgetEditorWarnLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn at the limit'**
+  String get budgetEditorWarnLimit;
+
+  /// No description provided for @budgetEditorDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete budget'**
+  String get budgetEditorDelete;
+
+  /// No description provided for @budgetSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget saved'**
+  String get budgetSavedToast;
+
+  /// No description provided for @budgetDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget deleted'**
+  String get budgetDeletedToast;
+
+  /// No description provided for @budgetOverBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String budgetOverBy(String amount);
+
+  /// No description provided for @budgetRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetRemaining(String amount);
+
+  /// No description provided for @budgetCategorySpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetCategorySpentOf(String spent, String limit);
+
+  /// No description provided for @budgetViewBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming bills'**
+  String get budgetViewBills;
+
+  /// No description provided for @budgetViewWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get budgetViewWishlist;
+
+  /// No description provided for @budgetOverviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly overview'**
+  String get budgetOverviewLabel;
+
+  /// No description provided for @budgetSpentThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent this month'**
+  String get budgetSpentThisMonth;
+
+  /// No description provided for @billsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get billsTitle;
+
+  /// No description provided for @billsUpcomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming bills'**
+  String get billsUpcomingTitle;
+
+  /// No description provided for @billsDueThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Due this month'**
+  String get billsDueThisMonth;
+
+  /// No description provided for @billsRemainingMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Left in {month}'**
+  String billsRemainingMonth(String month);
+
+  /// No description provided for @billsPaidOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} of {total}'**
+  String billsPaidOfTotal(String paid, String total);
+
+  /// No description provided for @billsUnpaidSection.
+  ///
+  /// In en, this message translates to:
+  /// **'To pay'**
+  String get billsUnpaidSection;
+
+  /// No description provided for @billsPaidSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billsPaidSection;
+
+  /// No description provided for @billsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New bill'**
+  String get billsAddTitle;
+
+  /// No description provided for @billsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit bill'**
+  String get billsEditTitle;
+
+  /// No description provided for @billsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills yet'**
+  String get billsEmptyTitle;
+
+  /// No description provided for @billsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring bills so due dates and payments stay in one place.'**
+  String get billsEmptyBody;
+
+  /// No description provided for @billsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get billsNameLabel;
+
+  /// No description provided for @billsNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get billsNameRequired;
+
+  /// No description provided for @billsAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get billsAmountLabel;
+
+  /// No description provided for @billsAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount.'**
+  String get billsAmountInvalid;
+
+  /// No description provided for @billsDueDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due day'**
+  String get billsDueDayLabel;
+
+  /// No description provided for @billsDueDayInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day between 1 and 31.'**
+  String get billsDueDayInvalid;
+
+  /// No description provided for @billsRepeatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get billsRepeatLabel;
+
+  /// No description provided for @billsRepeatMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get billsRepeatMonthly;
+
+  /// No description provided for @billsWalletLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get billsWalletLabel;
+
+  /// No description provided for @billsNoWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'No wallet'**
+  String get billsNoWallet;
+
+  /// No description provided for @billsWalletRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wallet to pay from.'**
+  String get billsWalletRequired;
+
+  /// No description provided for @billsReminderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder'**
+  String get billsReminderLabel;
+
+  /// No description provided for @billsReminderSameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Same day'**
+  String get billsReminderSameDay;
+
+  /// No description provided for @billsReminderDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days before'**
+  String billsReminderDays(int days);
+
+  /// No description provided for @billsReminderLabelDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind {days} days before'**
+  String billsReminderLabelDays(int days);
+
+  /// No description provided for @billsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save bill'**
+  String get billsSave;
+
+  /// No description provided for @billsSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill saved'**
+  String get billsSavedToast;
+
+  /// No description provided for @billsDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill deleted'**
+  String get billsDeletedToast;
+
+  /// No description provided for @billsPayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get billsPayAction;
+
+  /// No description provided for @billsPayConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record payment?'**
+  String get billsPayConfirmTitle;
+
+  /// No description provided for @billsPayConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure you’ve paid. Orrery only records the transaction.'**
+  String get billsPayConfirmBody;
+
+  /// No description provided for @billsPayConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, paid'**
+  String get billsPayConfirmAction;
+
+  /// No description provided for @billsPaymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment recorded'**
+  String get billsPaymentRecorded;
+
+  /// No description provided for @billsPaidBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billsPaidBadge;
+
+  /// No description provided for @billsUnpaidBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get billsUnpaidBadge;
+
+  /// No description provided for @billsOverdueBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get billsOverdueBadge;
+
+  /// No description provided for @billsDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String billsDueOn(String date);
+
+  /// No description provided for @billsNoBillsMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills due this month.'**
+  String get billsNoBillsMonth;
+
+  /// No description provided for @billsOverBudgetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Paying now will exceed the bills budget by {amount}.'**
+  String billsOverBudgetNote(String amount);
+
+  /// No description provided for @billsEditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit bill'**
+  String get billsEditAction;
+
+  /// No description provided for @billsAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill'**
+  String get billsAddAction;
+
+  /// No description provided for @billsPaymentDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details'**
+  String get billsPaymentDetailTitle;
+
+  /// No description provided for @billsPayFromWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay from {wallet}'**
+  String billsPayFromWallet(String wallet);
+
+  /// No description provided for @wishlistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get wishlistTitle;
+
+  /// No description provided for @wishlistToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to buy'**
+  String get wishlistToBuy;
+
+  /// No description provided for @wishlistAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get wishlistAddTitle;
+
+  /// No description provided for @wishlistEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get wishlistEditTitle;
+
+  /// No description provided for @wishlistNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get wishlistNameLabel;
+
+  /// No description provided for @wishlistNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name.'**
+  String get wishlistNameRequired;
+
+  /// No description provided for @wishlistPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get wishlistPriceLabel;
+
+  /// No description provided for @wishlistPriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price.'**
+  String get wishlistPriceInvalid;
+
+  /// No description provided for @wishlistSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save item'**
+  String get wishlistSave;
+
+  /// No description provided for @wishlistSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Item saved'**
+  String get wishlistSavedToast;
+
+  /// No description provided for @wishlistDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Item deleted'**
+  String get wishlistDeletedToast;
+
+  /// No description provided for @wishlistEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your wishlist'**
+  String get wishlistEmptyTitle;
+
+  /// No description provided for @wishlistEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something you’re considering and see how it affects your budget before buying.'**
+  String get wishlistEmptyBody;
+
+  /// No description provided for @wishlistSimulationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase simulation'**
+  String get wishlistSimulationTitle;
+
+  /// No description provided for @wishlistAvailableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Available now'**
+  String get wishlistAvailableNow;
+
+  /// No description provided for @wishlistAfterPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'After buying'**
+  String get wishlistAfterPurchase;
+
+  /// No description provided for @wishlistPerDayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If bought today, about {amount} per day is left for the next {days} days.'**
+  String wishlistPerDayNote(String amount, int days);
+
+  /// No description provided for @wishlistRecordPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Record purchase'**
+  String get wishlistRecordPurchase;
+
+  /// No description provided for @wishlistLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get wishlistLater;
+
+  /// No description provided for @wishlistChooseWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay from'**
+  String get wishlistChooseWallet;
+
+  /// No description provided for @wishlistPurchasedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase recorded'**
+  String get wishlistPurchasedToast;
+
+  /// No description provided for @wishlistSimulateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See how this purchase affects your budget.'**
+  String get wishlistSimulateHint;
+
+  /// No description provided for @focusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get focusTitle;
+
+  /// No description provided for @focusReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to focus'**
+  String get focusReadyTitle;
+
+  /// No description provided for @focusSelectActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working on?'**
+  String get focusSelectActivity;
+
+  /// No description provided for @focusActivityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Concept presentation'**
+  String get focusActivityHint;
+
+  /// No description provided for @focusActivityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an activity first.'**
+  String get focusActivityRequired;
+
+  /// No description provided for @focusStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get focusStart;
+
+  /// No description provided for @focusPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get focusPause;
+
+  /// No description provided for @focusResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get focusResume;
+
+  /// No description provided for @focusFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get focusFinish;
+
+  /// No description provided for @focusFinishEarlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'End session early?'**
+  String get focusFinishEarlyTitle;
+
+  /// No description provided for @focusFinishEarlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focused time so far will still be saved.'**
+  String get focusFinishEarlyBody;
+
+  /// No description provided for @focusFinishEarlyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get focusFinishEarlyConfirm;
+
+  /// No description provided for @focusKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get focusKeepGoing;
+
+  /// No description provided for @focusBreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a short break'**
+  String get focusBreakTitle;
+
+  /// No description provided for @focusBreakBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Five minutes to reset before the next session.'**
+  String get focusBreakBody;
+
+  /// No description provided for @focusSkipBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip break'**
+  String get focusSkipBreak;
+
+  /// No description provided for @focusNextSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Next session'**
+  String get focusNextSession;
+
+  /// No description provided for @focusSessionClearedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session complete'**
+  String get focusSessionClearedTitle;
+
+  /// No description provided for @focusSessionClearedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work. You focused for {minutes} minutes.'**
+  String focusSessionClearedBody(int minutes);
+
+  /// No description provided for @focusHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus history'**
+  String get focusHistoryTitle;
+
+  /// No description provided for @focusStatsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus statistics'**
+  String get focusStatsTitle;
+
+  /// No description provided for @focusToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get focusToday;
+
+  /// No description provided for @focusYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get focusYesterday;
+
+  /// No description provided for @focusOlder.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get focusOlder;
+
+  /// No description provided for @focusMinutesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String focusMinutesCount(int minutes);
+
+  /// No description provided for @focusSessionMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} • {minutes} min'**
+  String focusSessionMeta(String time, int minutes);
+
+  /// No description provided for @focusSevenDayMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes in 7 days'**
+  String get focusSevenDayMinutes;
+
+  /// No description provided for @focusSevenDayValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String focusSevenDayValue(int minutes);
+
+  /// No description provided for @focusSessionsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sessions completed'**
+  String focusSessionsDone(int count);
+
+  /// No description provided for @focusAverageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get focusAverageLabel;
+
+  /// No description provided for @focusAverageValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min per session'**
+  String focusAverageValue(int minutes);
+
+  /// No description provided for @focusHistoryAction.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get focusHistoryAction;
+
+  /// No description provided for @focusStatsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get focusStatsAction;
+
+  /// No description provided for @focusStartAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus'**
+  String get focusStartAction;
+
+  /// No description provided for @focusNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus sessions yet.'**
+  String get focusNoHistory;
+
+  /// No description provided for @focusSessionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {current} of {total}'**
+  String focusSessionOf(int current, String total);
+
+  /// No description provided for @focusEndedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended early'**
+  String get focusEndedEarly;
+
+  /// No description provided for @focusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get focusCompleted;
+
+  /// No description provided for @focusReadyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a duration and start when you’re ready.'**
+  String get focusReadyHint;
+
+  /// No description provided for @focusChooseDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get focusChooseDuration;
+
+  /// No description provided for @focusInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Session ended early'**
+  String get focusInterrupted;
+
+  /// No description provided for @focusBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get focusBack;
+
+  /// No description provided for @focusHistoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions yet'**
+  String get focusHistoryEmptyTitle;
+
+  /// No description provided for @focusHistoryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a focus session and it will appear here.'**
+  String get focusHistoryEmptyBody;
+
+  /// No description provided for @focusStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total sessions'**
+  String get focusStatTotal;
+
+  /// No description provided for @focusStatMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Total minutes'**
+  String get focusStatMinutes;
+
+  /// No description provided for @focusStatDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get focusStatDays;
+
+  /// No description provided for @seed_bill_rent.
+  ///
+  /// In en, this message translates to:
+  /// **'Room rent'**
+  String get seed_bill_rent;
+
+  /// No description provided for @seed_bill_internet.
+  ///
+  /// In en, this message translates to:
+  /// **'Home internet'**
+  String get seed_bill_internet;
+
+  /// No description provided for @seed_bill_electricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get seed_bill_electricity;
+
+  /// No description provided for @seed_wishlist_shoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Running shoes'**
+  String get seed_wishlist_shoes;
+
+  /// No description provided for @seed_wishlist_headphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Headphones'**
+  String get seed_wishlist_headphones;
+
+  /// No description provided for @seed_focus_presentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Concept presentation'**
+  String get seed_focus_presentation;
+
+  /// No description provided for @seed_focus_mikrotik.
+  ///
+  /// In en, this message translates to:
+  /// **'MikroTik study'**
+  String get seed_focus_mikrotik;
+
+  /// No description provided for @seed_focus_design.
+  ///
+  /// In en, this message translates to:
+  /// **'Design revision'**
+  String get seed_focus_design;
+
+  /// No description provided for @seed_focus_writing.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing practice'**
+  String get seed_focus_writing;
+
+  /// No description provided for @seed_focus_reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get seed_focus_reading;
+
+  /// No description provided for @seed_focus_research.
+  ///
+  /// In en, this message translates to:
+  /// **'Research'**
+  String get seed_focus_research;
+
+  /// No description provided for @budgetWarningBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'80% used'**
+  String get budgetWarningBadge;
+
+  /// No description provided for @budgetReachedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit reached'**
+  String get budgetReachedBadge;
+
+  /// No description provided for @budgetOverBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Over budget'**
+  String get budgetOverBadge;
+
+  /// No description provided for @budgetNoCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No category limits yet. Edit the budget to split your total.'**
+  String get budgetNoCategories;
+
+  /// No description provided for @focusSavedMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {minutes} minutes of focus.'**
+  String focusSavedMinutes(int minutes);
+
+  /// No description provided for @focusSeeStats.
+  ///
+  /// In en, this message translates to:
+  /// **'See statistics'**
+  String get focusSeeStats;
+
+  /// No description provided for @focusRecentActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activities'**
+  String get focusRecentActivities;
+
+  /// No description provided for @billsPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {date}'**
+  String billsPaidOn(String date);
+
+  /// No description provided for @billsNoWalletOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash / decide later'**
+  String get billsNoWalletOption;
+
+  /// No description provided for @focusNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity'**
+  String get focusNoActivity;
+
+  /// No description provided for @wishlistSimulateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulate'**
+  String get wishlistSimulateAction;
+
+  /// No description provided for @focusRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus session'**
+  String get focusRunningTitle;
+
+  /// No description provided for @focusPausedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get focusPausedTitle;
+
+  /// No description provided for @focusBreakHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get focusBreakHeader;
+
+  /// No description provided for @focusInterruptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session interrupted'**
+  String get focusInterruptedTitle;
 }
 
 class _AppLocalizationsDelegate

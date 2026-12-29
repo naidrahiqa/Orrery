@@ -130,7 +130,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
             )
           else if (_tab == _QuickTab.scan)
             _NoticeCard(
-              icon: Icons.document_scanner_outlined,
+              icon: Icons.document_scanner_rounded,
               message: l10n.quickAddScanUnavailable,
             )
           else
@@ -193,6 +193,22 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                   iconColor: colors.brand,
                   semanticLabel: l10n.quickAddTradingJournal,
                   onTap: () => _openFeature('/trading'),
+                ),
+                _ActionTile(
+                  label: l10n.budgetTitle,
+                  icon: Icons.savings_rounded,
+                  background: colors.mint,
+                  iconColor: colors.good,
+                  semanticLabel: l10n.budgetTitle,
+                  onTap: () => _openFeature('/budget'),
+                ),
+                _ActionTile(
+                  label: l10n.focusTitle,
+                  icon: Icons.timer_rounded,
+                  background: colors.peach,
+                  iconColor: colors.bad,
+                  semanticLabel: l10n.focusTitle,
+                  onTap: () => _openFeature('/focus'),
                 ),
               ];
               if (singleColumn) {

@@ -94,7 +94,7 @@ void main() {
   testWidgets(
     'finance privacy, search, period navigation and budget shortcut',
     (WidgetTester tester) async {
-      final Harness harness = await pumpOrrery(tester);
+      await pumpOrrery(tester);
       await onboardDemo(tester);
       await tester.tap(_key('nav-finance'));
       await tester.pumpAndSettle();
@@ -148,17 +148,15 @@ void main() {
       expect(_key('finance-chart-tooltip'), findsOneWidget);
       expect(find.textContaining('Income IDR 8,000,000'), findsWidgets);
 
-      // Budget shortcut opens the daily budget sheet and saves a new limit.
+      // Budget shortcut opens the monthly budget screen.
       await _scrollTo(tester, _key('finance-shortcut-budget'));
       await tester.tap(_key('finance-shortcut-budget'));
       await tester.pumpAndSettle();
-      await tester.enterText(_key('daily-budget-field'), '200000');
-      await tester.tap(find.widgetWithText(OrreryPrimaryButton, 'Save'));
+      expect(_key('budget-summary'), findsOneWidget);
+      expect(find.text('December 2026'), findsOneWidget);
+      await tester.tap(_key('budget-back'));
       await tester.pumpAndSettle();
-      expect(_key('daily-budget-field'), findsNothing);
-      final LedgerSnapshot snapshot = await harness.demo.loadSnapshot();
-      expect(snapshot.dailyLimitMinor, 20000000);
-      expect(snapshot.availableForDay(harness.now), 14200000);
+      expect(find.text('Finance'), findsWidgets);
       await _drainTimers(tester);
     },
   );

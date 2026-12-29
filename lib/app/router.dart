@@ -5,9 +5,15 @@ import 'package:material_ui/material_ui.dart';
 import '../design_system/tokens/orrery_tokens.dart';
 import '../features/agenda/presentation/agenda_screen.dart';
 import '../features/appearance/presentation/appearance_screen.dart';
+import '../features/budget/presentation/bills_screen.dart';
+import '../features/budget/presentation/budget_screen.dart';
+import '../features/budget/presentation/wishlist_screen.dart';
 import '../features/composer/domain/quick_entry_parser.dart';
 import '../features/composer/presentation/composer_screen.dart';
 import '../features/finance/presentation/finance_screen.dart';
+import '../features/focus/presentation/focus_history_screen.dart';
+import '../features/focus/presentation/focus_screen.dart';
+import '../features/focus/presentation/focus_stats_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/ledger/application/ledger_providers.dart';
 import '../features/ledger/presentation/entry_detail_screen.dart';
@@ -180,6 +186,36 @@ GoRouter createOrreryRouter({
         path: '/trading',
         builder: (BuildContext context, GoRouterState state) =>
             const TradingJournalScreen(),
+      ),
+      GoRoute(
+        path: '/budget',
+        builder: (BuildContext context, GoRouterState state) =>
+            const BudgetScreen(),
+      ),
+      GoRoute(
+        path: '/bills',
+        builder: (BuildContext context, GoRouterState state) =>
+            const BillsScreen(),
+      ),
+      GoRoute(
+        path: '/wishlist',
+        builder: (BuildContext context, GoRouterState state) =>
+            const WishlistScreen(),
+      ),
+      GoRoute(
+        path: '/focus',
+        builder: (BuildContext context, GoRouterState state) =>
+            const FocusScreen(),
+      ),
+      GoRoute(
+        path: '/focus/history',
+        builder: (BuildContext context, GoRouterState state) =>
+            const FocusHistoryScreen(),
+      ),
+      GoRoute(
+        path: '/focus/stats',
+        builder: (BuildContext context, GoRouterState state) =>
+            const FocusStatsScreen(),
       ),
       GoRoute(
         path: '/appearance',

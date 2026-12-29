@@ -16,6 +16,12 @@ class LedgerSnapshot {
     required this.habitLogs,
     required this.investments,
     required this.trades,
+    required this.monthlyBudgets,
+    required this.budgetAllocations,
+    required this.bills,
+    required this.billPayments,
+    required this.wishlistItems,
+    required this.focusSessions,
   });
 
   final Profile? profile;
@@ -29,6 +35,12 @@ class LedgerSnapshot {
   final List<HabitLog> habitLogs;
   final List<Investment> investments;
   final List<Trade> trades;
+  final List<MonthlyBudget> monthlyBudgets;
+  final List<BudgetAllocation> budgetAllocations;
+  final List<Bill> bills;
+  final List<BillPayment> billPayments;
+  final List<WishlistItem> wishlistItems;
+  final List<FocusSession> focusSessions;
 
   String get currency => profile?.currency ?? 'IDR';
   int get dailyLimitMinor => profile?.dailyLimitMinor ?? 0;

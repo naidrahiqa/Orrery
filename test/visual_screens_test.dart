@@ -65,6 +65,15 @@ Future<void> _openQuickFeature(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> _scrollTo(WidgetTester tester, Finder target) async {
+  await tester.scrollUntilVisible(
+    target,
+    220,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(_loadFonts);
 
@@ -351,5 +360,119 @@ void main() {
     await onboardDemo(tester);
     await _openQuickFeature(tester, 'Jurnal trading');
     await _capture(tester, 'trading_lunar_id');
+  });
+
+  testWidgets('budget solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Budget');
+    await _capture(tester, 'budget_solar_en');
+  });
+
+  testWidgets('budget lunar indonesian', (WidgetTester tester) async {
+    await pumpOrrery(
+      tester,
+      devicePixelRatio: 2,
+      initialPrefs: _appearance(theme: 'lunar', locale: 'indonesian'),
+    );
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Anggaran');
+    await _capture(tester, 'budget_lunar_id');
+  });
+
+  testWidgets('bills solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Budget');
+    await tester.tap(_key('budget-open-bills'));
+    await tester.pumpAndSettle();
+    await _capture(tester, 'bills_solar_en');
+  });
+
+  testWidgets('wishlist lunar indonesian', (WidgetTester tester) async {
+    await pumpOrrery(
+      tester,
+      devicePixelRatio: 2,
+      initialPrefs: _appearance(theme: 'lunar', locale: 'indonesian'),
+    );
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Anggaran');
+    await tester.tap(_key('budget-open-wishlist'));
+    await tester.pumpAndSettle();
+    await _capture(tester, 'wishlist_lunar_id');
+  });
+
+  testWidgets('focus ready solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Focus');
+    await _capture(tester, 'focus_ready_solar_en');
+  });
+
+  testWidgets('focus running solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Focus');
+    await tester.enterText(
+      _key('focus-activity-field'),
+      'Concept presentation',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(_key('focus-start'));
+    await tester.pump(const Duration(seconds: 2));
+    await _capture(tester, 'focus_running_solar_en');
+    await tester.tap(_key('focus-pause'));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('focus history lunar indonesian', (WidgetTester tester) async {
+    await pumpOrrery(
+      tester,
+      devicePixelRatio: 2,
+      initialPrefs: _appearance(theme: 'lunar', locale: 'indonesian'),
+    );
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Fokus');
+    await _scrollTo(tester, _key('focus-open-history'));
+    await tester.tap(_key('focus-open-history'));
+    await tester.pumpAndSettle();
+    await _capture(tester, 'focus_history_lunar_id');
+  });
+
+  testWidgets('focus stats solar', (WidgetTester tester) async {
+    await pumpOrrery(tester, devicePixelRatio: 2, initialPrefs: _appearance());
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Focus');
+    await _scrollTo(tester, _key('focus-open-history'));
+    await tester.tap(_key('focus-open-history'));
+    await tester.pumpAndSettle();
+    await _scrollTo(tester, _key('focus-history-open-stats'));
+    await tester.tap(_key('focus-history-open-stats'));
+    await tester.pumpAndSettle();
+    await _capture(tester, 'focus_stats_solar_en');
+  });
+
+  testWidgets('budget large text narrow', (WidgetTester tester) async {
+    await pumpOrrery(
+      tester,
+      size: const Size(320, 640),
+      devicePixelRatio: 2,
+      initialPrefs: _appearance(textScale: 'huge', reducedMotion: true),
+    );
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Budget');
+    await _capture(tester, 'budget_large_text_320');
+  });
+
+  testWidgets('focus ready large text narrow', (WidgetTester tester) async {
+    await pumpOrrery(
+      tester,
+      size: const Size(320, 640),
+      devicePixelRatio: 2,
+      initialPrefs: _appearance(textScale: 'huge', reducedMotion: true),
+    );
+    await onboardDemo(tester);
+    await _openQuickFeature(tester, 'Focus');
+    await _capture(tester, 'focus_ready_large_text_320');
   });
 }

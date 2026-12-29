@@ -564,7 +564,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 440),
                           child: OrreryEmptyState(
-                            icon: Icons.account_balance_wallet_outlined,
+                            icon: Icons.account_balance_wallet_rounded,
                             title: l10n.composerNoWalletTitle,
                             body: l10n.composerNoWalletBody,
                             actionLabel: l10n.composerGoToFinance,

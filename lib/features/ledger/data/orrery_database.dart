@@ -147,6 +147,82 @@ class Trades extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
+class MonthlyBudgets extends Table {
+  TextColumn get month => text()();
+  IntColumn get totalLimitMinor => integer()();
+  BoolColumn get warnAt80 => boolean().withDefault(const Constant(true))();
+  BoolColumn get warnAtLimit => boolean().withDefault(const Constant(true))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{month};
+}
+
+class BudgetAllocations extends Table {
+  TextColumn get id => text()();
+  TextColumn get month => text()();
+  TextColumn get category => text()();
+  IntColumn get limitMinor => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class Bills extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get amountMinor => integer()();
+  IntColumn get dueDay => integer()();
+  TextColumn get repeatRule => text().withDefault(const Constant('monthly'))();
+  TextColumn get walletId => text().nullable()();
+  IntColumn get reminderDays => integer().withDefault(const Constant(2))();
+  TextColumn get iconKey => text().withDefault(const Constant('receipt'))();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class BillPayments extends Table {
+  TextColumn get id => text()();
+  TextColumn get billId => text()();
+  TextColumn get month => text()();
+  TextColumn get entryId => text().nullable()();
+  IntColumn get amountMinor => integer()();
+  DateTimeColumn get paidAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class WishlistItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get priceMinor => integer()();
+  TextColumn get iconKey => text().withDefault(const Constant('shopping'))();
+  BoolColumn get archived => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+class FocusSessions extends Table {
+  TextColumn get id => text()();
+  TextColumn get title => text()();
+  IntColumn get plannedMinutes => integer()();
+  IntColumn get focusedSeconds => integer()();
+  TextColumn get status => text()();
+  TextColumn get iconKey => text().withDefault(const Constant('timer'))();
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get endedAt => dateTime()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
 @DriftDatabase(
   tables: <Type>[
     Profiles,
@@ -160,13 +236,19 @@ class Trades extends Table {
     HabitLogs,
     Investments,
     Trades,
+    MonthlyBudgets,
+    BudgetAllocations,
+    Bills,
+    BillPayments,
+    WishlistItems,
+    FocusSessions,
   ],
 )
 class OrreryDatabase extends _$OrreryDatabase {
   OrreryDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -181,6 +263,14 @@ class OrreryDatabase extends _$OrreryDatabase {
         await m.createTable(habitLogs);
         await m.createTable(investments);
         await m.createTable(trades);
+      }
+      if (from < 3) {
+        await m.createTable(monthlyBudgets);
+        await m.createTable(budgetAllocations);
+        await m.createTable(bills);
+        await m.createTable(billPayments);
+        await m.createTable(wishlistItems);
+        await m.createTable(focusSessions);
       }
     },
   );
