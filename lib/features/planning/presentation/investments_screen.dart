@@ -5,6 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
@@ -252,7 +254,7 @@ class InvestmentsScreen extends ConsumerWidget {
             const SizedBox(height: 22),
             if (items.isEmpty)
               OrreryEmptyState(
-                icon: Icons.pie_chart_rounded,
+                icon: OrrerySymbols.pie_chart_rounded,
                 title: l10n.investmentsEmptyTitle,
                 body: l10n.investmentsEmptyBody,
                 actionLabel: l10n.investmentsAddTitle,
@@ -558,7 +560,7 @@ class _InvestmentCard extends StatelessWidget {
                   child: OrreryPill(
                     key: ValueKey<String>('investment-update-${item.id}'),
                     label: l10n.investmentsUpdateValue,
-                    icon: Icons.edit_rounded,
+                    icon: OrrerySymbols.edit_rounded,
                     background: colors.tint,
                     foreground: colors.brand,
                     onTap: onUpdate,
@@ -567,7 +569,7 @@ class _InvestmentCard extends StatelessWidget {
               ),
               OrreryIconButton(
                 key: ValueKey<String>('investment-delete-${item.id}'),
-                icon: Icons.delete_outline_rounded,
+                icon: OrrerySymbols.delete_outline_rounded,
                 label: l10n.actionDelete,
                 size: 42,
                 iconSize: 20,
@@ -680,7 +682,7 @@ class _InvestmentDialogState extends State<_InvestmentDialog> {
     final OrreryColors colors = context.colors;
     return OrreryDialog(
       title: l10n.investmentsAddTitle,
-      icon: Icons.pie_chart_rounded,
+      icon: OrrerySymbols.pie_chart_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -862,7 +864,7 @@ class _InvestmentValueDialogState extends State<_InvestmentValueDialog> {
       title: l10n.investmentsUpdateTitle(
         localizedSeedText(l10n, widget.item.name),
       ),
-      icon: Icons.edit_rounded,
+      icon: OrrerySymbols.edit_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,

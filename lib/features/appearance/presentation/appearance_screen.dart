@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../design_system/icons/orrery_symbols.dart';
 
 import '../../../core/app_info.dart';
 import '../../../core/formatting/money.dart';
@@ -10,6 +14,7 @@ import '../../../design_system/tokens/orrery_haptics.dart';
 import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
+import '../../../design_system/widgets/orrery_feedback.dart';
 import '../../../design_system/widgets/orrery_inputs.dart';
 import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
@@ -17,6 +22,10 @@ import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/appearance_controller.dart';
 import '../domain/appearance_settings.dart';
+import '../../ledger/application/ledger_providers.dart';
+import '../../profile/application/profile_avatar_controller.dart';
+import '../../profile/presentation/profile_avatar.dart';
+import '../../profile/presentation/profile_sheet.dart';
 import 'dynamic_palette_scope.dart';
 
 class AppearanceScreen extends ConsumerWidget {
@@ -71,7 +80,7 @@ class AppearanceScreen extends ConsumerWidget {
                   children: <Widget>[
                     OrreryIconButton(
                       key: const Key('appearance-back'),
-                      icon: Icons.arrow_back_rounded,
+                      icon: OrrerySymbols.arrow_back_rounded,
                       label: l10n.actionBack,
                       background: colors.surface,
                       onTap: () {
@@ -94,6 +103,8 @@ class AppearanceScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 14),
+                _ProfileCard(),
                 const SizedBox(height: 14),
                 _PreviewCard(languageCode: languageCode, l10n: l10n),
                 const SizedBox(height: 14),
@@ -296,6 +307,63 @@ class AppearanceScreen extends ConsumerWidget {
   }
 }
 
+class _ProfileCard extends ConsumerWidget {
+  const _ProfileCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final OrreryColors colors = context.colors;
+    final DataProfile profile = ref.watch(activeProfileProvider);
+    final String name = profile == DataProfile.none
+        ? ''
+        : ref.watch(ledgerProvider).value?.profile?.name ?? '';
+    ref.watch(profileAvatarProvider);
+    final String modeLabel = switch (profile) {
+      DataProfile.demo => l10n.profileDemo,
+      DataProfile.local => l10n.profileLocal,
+      DataProfile.none => l10n.profileNone,
+    };
+    return OrreryCard(
+      key: const Key('appearance-profile'),
+      padding: const EdgeInsets.all(16),
+      onTap: () => unawaited(
+        showOrrerySheet<void>(
+          context: context,
+          builder: (BuildContext sheetContext) => const ProfileSheet(),
+        ),
+      ),
+      semanticLabel: l10n.profileEdit,
+      child: Row(
+        children: <Widget>[
+          OrreryProfileAvatar(name: name, size: 54),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  l10n.profileEdit,
+                  style: OrreryTypography.cardTitle(colors.ink),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  modeLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: OrreryTypography.bodySmall(colors.muted),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(OrrerySymbols.edit_rounded, size: 20, color: colors.muted),
+        ],
+      ),
+    );
+  }
+}
+
 class _PreviewCard extends StatelessWidget {
   const _PreviewCard({required this.languageCode, required this.l10n});
 
@@ -354,7 +422,7 @@ class _PreviewCard extends StatelessWidget {
                 children: <Widget>[
                   OrreryPill(
                     label: l10n.financeIncome,
-                    icon: Icons.south_west_rounded,
+                    icon: OrrerySymbols.south_west_rounded,
                     background: colors.onHero.withValues(alpha: 0.16),
                     foreground: colors.onHero,
                   ),
@@ -362,7 +430,7 @@ class _PreviewCard extends StatelessWidget {
                   Flexible(
                     child: OrreryPill(
                       label: l10n.financeExpense,
-                      icon: Icons.north_east_rounded,
+                      icon: OrrerySymbols.north_east_rounded,
                       background: colors.heroProgress,
                       foreground: colors.ink,
                     ),
@@ -420,7 +488,11 @@ class _AccentSwatch extends StatelessWidget {
                   ),
                 ),
                 child: selected
-                    ? Icon(Icons.check_rounded, color: colors.surface, size: 20)
+                    ? Icon(
+                        OrrerySymbols.check_rounded,
+                        color: colors.surface,
+                        size: 20,
+                      )
                     : null,
               ),
               const SizedBox(height: 6),

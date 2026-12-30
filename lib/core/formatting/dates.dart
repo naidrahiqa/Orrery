@@ -27,7 +27,7 @@ String formatFullDate(DateTime value, String languageCode) =>
     DateFormat('EEEE, d MMMM y', localeCodeFor(languageCode)).format(value);
 
 String formatHeaderDate(DateTime value, String languageCode) =>
-    DateFormat('EEE, d MMM', localeCodeFor(languageCode)).format(value);
+    DateFormat('EEEE, d MMMM', localeCodeFor(languageCode)).format(value);
 
 String formatMonthName(DateTime value, String languageCode) =>
     DateFormat('MMMM', localeCodeFor(languageCode)).format(value);
@@ -40,6 +40,9 @@ String formatTime(DateTime value, String languageCode) =>
 
 String formatShortDate(DateTime value, String languageCode) =>
     DateFormat('d MMM', localeCodeFor(languageCode)).format(value);
+
+String formatHolidayDate(DateTime value, String languageCode) =>
+    DateFormat('EEE, d MMM y', localeCodeFor(languageCode)).format(value);
 
 String formatEntryTimestamp(DateTime value, String languageCode) =>
     DateFormat('d MMM • HH:mm', localeCodeFor(languageCode)).format(value);

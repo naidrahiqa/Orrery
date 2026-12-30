@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import '../widgets/orrery_motion.dart';
 import 'orrery_colors.dart';
 import 'orrery_typography.dart';
 
@@ -240,6 +241,12 @@ abstract final class OrreryTheme {
           return colors.soft;
         }),
         trackOutlineColor: WidgetStatePropertyAll<Color>(colors.outline),
+      ),
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          for (final TargetPlatform platform in TargetPlatform.values)
+            platform: const OrrerySharedAxisPageTransitionsBuilder(),
+        },
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: colors.brand,

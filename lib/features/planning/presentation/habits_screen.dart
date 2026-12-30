@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -121,7 +123,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
                   Row(
                     children: <Widget>[
                       PlanIconBadge(
-                        icon: Icons.repeat_rounded,
+                        icon: OrrerySymbols.repeat_rounded,
                         background: colors.surface,
                         foreground: colors.good,
                       ),
@@ -166,7 +168,7 @@ class _HabitsScreenState extends ConsumerState<HabitsScreen> {
             const SizedBox(height: 16),
             if (habits.isEmpty)
               OrreryEmptyState(
-                icon: Icons.repeat_rounded,
+                icon: OrrerySymbols.repeat_rounded,
                 title: l10n.habitsEmptyTitle,
                 body: l10n.habitsEmptyBody,
                 actionLabel: l10n.habitsAddTitle,
@@ -240,7 +242,7 @@ class _HabitCard extends StatelessWidget {
           Row(
             children: <Widget>[
               PlanIconBadge(
-                icon: Icons.repeat_rounded,
+                icon: OrrerySymbols.repeat_rounded,
                 background: accent.withValues(alpha: 0.16),
                 foreground: accent,
               ),
@@ -271,7 +273,7 @@ class _HabitCard extends StatelessWidget {
               ),
               OrreryIconButton(
                 key: ValueKey<String>('habit-delete-${habit.id}'),
-                icon: Icons.delete_outline_rounded,
+                icon: OrrerySymbols.delete_outline_rounded,
                 label: l10n.actionDelete,
                 size: 40,
                 iconSize: 19,
@@ -383,7 +385,11 @@ class _HabitDayToggle extends StatelessWidget {
               ),
             ),
             child: done
-                ? Icon(Icons.check_rounded, size: 18, color: colors.onWallet)
+                ? Icon(
+                    OrrerySymbols.check_rounded,
+                    size: 18,
+                    color: colors.onWallet,
+                  )
                 : null,
           ),
         ),
@@ -449,7 +455,7 @@ class _HabitDialogState extends State<_HabitDialog> {
     final OrreryColors colors = context.colors;
     return OrreryDialog(
       title: l10n.habitsAddTitle,
-      icon: Icons.repeat_rounded,
+      icon: OrrerySymbols.repeat_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,

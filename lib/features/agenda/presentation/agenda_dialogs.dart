@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -213,7 +215,11 @@ class _AgendaPaymentSheetState extends State<_AgendaPaymentSheet> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Icon(Icons.lock_clock_rounded, size: 18, color: colors.warn),
+                  Icon(
+                    OrrerySymbols.lock_clock_rounded,
+                    size: 18,
+                    color: colors.warn,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -228,7 +234,7 @@ class _AgendaPaymentSheetState extends State<_AgendaPaymentSheet> {
           const SizedBox(height: 14),
           _ModeTile(
             title: l10n.agendaModeNew,
-            icon: Icons.receipt_long_rounded,
+            icon: OrrerySymbols.receipt_long_rounded,
             selected: _mode == AgendaPaymentMode.newPayment,
             enabled: walletAvailable && !_busy,
             onTap: () => setState(() {
@@ -239,7 +245,7 @@ class _AgendaPaymentSheetState extends State<_AgendaPaymentSheet> {
           const SizedBox(height: 8),
           _ModeTile(
             title: l10n.agendaUseExisting,
-            icon: Icons.link_rounded,
+            icon: OrrerySymbols.link_rounded,
             selected: _mode == AgendaPaymentMode.existing,
             enabled: candidates.isNotEmpty && !_busy,
             onTap: () => setState(() {
@@ -250,7 +256,7 @@ class _AgendaPaymentSheetState extends State<_AgendaPaymentSheet> {
           const SizedBox(height: 8),
           _ModeTile(
             title: l10n.agendaMarkDoneNoPay,
-            icon: Icons.check_circle_outline_rounded,
+            icon: OrrerySymbols.check_circle_outline_rounded,
             selected: _mode == AgendaPaymentMode.none,
             enabled: !_busy,
             onTap: () => setState(() {
@@ -263,7 +269,7 @@ class _AgendaPaymentSheetState extends State<_AgendaPaymentSheet> {
             if (wallet != null)
               OrreryPill(
                 label: localizedSeedText(l10n, wallet.name),
-                icon: Icons.account_balance_wallet_rounded,
+                icon: OrrerySymbols.account_balance_wallet_rounded,
                 background: colors.soft,
               ),
             const SizedBox(height: 12),
@@ -343,7 +349,7 @@ class _AgendaPaymentSheetState extends State<_AgendaPaymentSheet> {
           const SizedBox(height: 16),
           OrreryPrimaryButton(
             label: l10n.agendaComplete,
-            icon: Icons.check_rounded,
+            icon: OrrerySymbols.check_rounded,
             busy: _busy,
             onPressed:
                 _busy ||
@@ -422,8 +428,8 @@ class _ModeTile extends StatelessWidget {
               const SizedBox(width: 8),
               Icon(
                 selected
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_unchecked_rounded,
+                    ? OrrerySymbols.radio_button_checked_rounded
+                    : OrrerySymbols.radio_button_unchecked_rounded,
                 size: 20,
                 color: selected ? colors.brand : colors.muted,
               ),
@@ -482,8 +488,8 @@ class _ExistingEntryTile extends StatelessWidget {
             children: <Widget>[
               Icon(
                 selected
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_unchecked_rounded,
+                    ? OrrerySymbols.radio_button_checked_rounded
+                    : OrrerySymbols.radio_button_unchecked_rounded,
                 size: 20,
                 color: selected ? colors.brand : colors.muted,
               ),
@@ -660,7 +666,7 @@ class _AddAgendaDialogState extends State<_AddAgendaDialog> {
     final List<Wallet> wallets = widget.snapshot.wallets;
     return OrreryDialog(
       title: l10n.agendaAdd,
-      icon: Icons.event_available_rounded,
+      icon: OrrerySymbols.event_available_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,

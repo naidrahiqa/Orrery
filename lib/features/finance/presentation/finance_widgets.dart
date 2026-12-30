@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_tokens.dart';
@@ -81,41 +83,61 @@ class _CashFlowChartState extends State<CashFlowChart> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        if (selectedBucket != null) ...<Widget>[
-          Container(
-            key: const Key('finance-chart-tooltip'),
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: colors.soft,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  _bucketLabel(l10n, selectedBucket.index),
-                  style: OrreryTypography.label(colors.ink),
-                ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 14,
-                  runSpacing: 4,
-                  children: <Widget>[
-                    Text(
-                      '${l10n.financeIncome} ${amount(selectedBucket.incomeMinor)}',
-                      style: OrreryTypography.bodySmall(colors.good),
+        AnimatedSwitcher(
+          duration: OrreryMotion.of(context, OrreryMotion.fast),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (Widget child, Animation<double> animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: SlideTransition(
+                position: Tween<Offset>(
+                  begin: const Offset(0, 0.06),
+                  end: Offset.zero,
+                ).animate(animation),
+                child: child,
+              ),
+            );
+          },
+          child: selectedBucket == null
+              ? const SizedBox.shrink(key: ValueKey<String>('none'))
+              : Padding(
+                  key: ValueKey<int>(selectedBucket.index),
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Container(
+                    key: const Key('finance-chart-tooltip'),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: colors.soft,
+                      borderRadius: BorderRadius.circular(16),
                     ),
-                    Text(
-                      '${l10n.financeExpense} ${amount(selectedBucket.expenseMinor)}',
-                      style: OrreryTypography.bodySmall(colors.bad),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          _bucketLabel(l10n, selectedBucket.index),
+                          style: OrreryTypography.label(colors.ink),
+                        ),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 14,
+                          runSpacing: 4,
+                          children: <Widget>[
+                            Text(
+                              '${l10n.financeIncome} ${amount(selectedBucket.incomeMinor)}',
+                              style: OrreryTypography.bodySmall(colors.good),
+                            ),
+                            Text(
+                              '${l10n.financeExpense} ${amount(selectedBucket.expenseMinor)}',
+                              style: OrreryTypography.bodySmall(colors.bad),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-        ],
+        ),
         LayoutBuilder(
           builder: (BuildContext context, BoxConstraints constraints) {
             final double width = constraints.maxWidth;
@@ -152,7 +174,7 @@ class _CashFlowChartState extends State<CashFlowChart> {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              Icon(Icons.lock_rounded, size: 15, color: colors.muted),
+              Icon(OrrerySymbols.lock_rounded, size: 15, color: colors.muted),
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
@@ -216,90 +238,100 @@ class _BucketColumn extends StatelessWidget {
       child: OrreryPressable(
         onTap: onTap,
         semanticLabel: label,
-        child: AnimatedContainer(
+        child: AnimatedScale(
+          scale: selected ? 1.04 : 1,
           duration: OrreryMotion.of(context, OrreryMotion.fast),
-          margin: const EdgeInsets.symmetric(horizontal: 3),
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-          decoration: BoxDecoration(
-            color: selected ? colors.tint : Colors.transparent,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              SizedBox(
-                height: chartHeight,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: TweenAnimationBuilder<double>(
-                          tween: Tween<double>(begin: 0, end: incomeRatio),
-                          duration: OrreryMotion.of(
-                            context,
-                            privacy ? Duration.zero : OrreryMotion.chart,
-                          ),
-                          curve: OrreryMotion.curve(context),
-                          builder:
-                              (BuildContext context, double t, Widget? child) =>
-                                  Container(
-                                    height: math.max(
-                                      minBar * chartHeight,
-                                      chartHeight * t,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: colors.good.withValues(
-                                        alpha: 0.88,
-                                      ),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
+          curve: OrreryMotion.enterCurve,
+          alignment: Alignment.bottomCenter,
+          child: AnimatedContainer(
+            duration: OrreryMotion.of(context, OrreryMotion.fast),
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+            decoration: BoxDecoration(
+              color: selected ? colors.tint : Colors.transparent,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                SizedBox(
+                  height: chartHeight,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: <Widget>[
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween<double>(begin: 0, end: incomeRatio),
+                            duration: OrreryMotion.of(
+                              context,
+                              privacy ? Duration.zero : OrreryMotion.chart,
+                            ),
+                            curve: OrreryMotion.curve(context),
+                            builder:
+                                (
+                                  BuildContext context,
+                                  double t,
+                                  Widget? child,
+                                ) => Container(
+                                  height: math.max(
+                                    minBar * chartHeight,
+                                    chartHeight * t,
                                   ),
+                                  decoration: BoxDecoration(
+                                    color: colors.good.withValues(alpha: 0.88),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: TweenAnimationBuilder<double>(
-                          tween: Tween<double>(begin: 0, end: expenseRatio),
-                          duration: OrreryMotion.of(
-                            context,
-                            privacy ? Duration.zero : OrreryMotion.chart,
-                          ),
-                          curve: OrreryMotion.curve(context),
-                          builder:
-                              (BuildContext context, double t, Widget? child) =>
-                                  Container(
-                                    height: math.max(
-                                      minBar * chartHeight,
-                                      chartHeight * t,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: privacy
-                                          ? colors.outline
-                                          : colors.bad.withValues(alpha: 0.72),
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween<double>(begin: 0, end: expenseRatio),
+                            duration: OrreryMotion.of(
+                              context,
+                              privacy ? Duration.zero : OrreryMotion.chart,
+                            ),
+                            curve: OrreryMotion.curve(context),
+                            builder:
+                                (
+                                  BuildContext context,
+                                  double t,
+                                  Widget? child,
+                                ) => Container(
+                                  height: math.max(
+                                    minBar * chartHeight,
+                                    chartHeight * t,
                                   ),
+                                  decoration: BoxDecoration(
+                                    color: privacy
+                                        ? colors.outline
+                                        : colors.bad.withValues(alpha: 0.72),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                ),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: OrreryTypography.labelSmall(
-                  selected ? colors.brand : colors.muted,
+                const SizedBox(height: 8),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: OrreryTypography.labelSmall(
+                    selected ? colors.brand : colors.muted,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -337,8 +369,8 @@ class FinanceShortcutTile extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              width: 62,
-              height: 62,
+              width: 54,
+              height: 54,
               decoration: BoxDecoration(
                 color: background,
                 shape: BoxShape.circle,
@@ -352,7 +384,7 @@ class FinanceShortcutTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: OrreryTypography.label(colors.ink)
-                  .copyWith(fontSize: 13, fontWeight: FontWeight.w600),
+                  .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             if (soonLabel != null) ...<Widget>[
               const SizedBox(height: 2),

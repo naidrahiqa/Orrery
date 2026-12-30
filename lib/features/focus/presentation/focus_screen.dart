@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_elevation.dart';
@@ -202,7 +204,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
         final AppLocalizations l10n = AppLocalizations.of(dialogContext);
         return OrreryDialog(
           title: l10n.focusFinishEarlyTitle,
-          icon: Icons.timer_off_rounded,
+          icon: OrrerySymbols.timer_off_rounded,
           actions: <Widget>[
             OrreryGhostButton(
               label: l10n.focusKeepGoing,
@@ -304,7 +306,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                     children: <Widget>[
                       OrreryIconButton(
                         key: const Key('focus-back'),
-                        icon: Icons.arrow_back_rounded,
+                        icon: OrrerySymbols.arrow_back_rounded,
                         label: l10n.focusBack,
                         background: colors.surface,
                         onTap: _handleBack,
@@ -466,7 +468,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
             OrreryPrimaryButton(
               key: const Key('focus-start'),
               label: l10n.focusStart,
-              icon: Icons.play_arrow_rounded,
+              icon: OrrerySymbols.play_arrow_rounded,
               background: colors.onHero,
               foreground: colors.heroEnd,
               onPressed: _startSession,
@@ -481,7 +483,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
             child: OrreryPill(
               key: const Key('focus-open-history'),
               label: l10n.focusHistoryAction,
-              icon: Icons.history_rounded,
+              icon: OrrerySymbols.history_rounded,
               background: colors.surface,
               foreground: colors.ink,
               onTap: () => context.push('/focus/history'),
@@ -492,7 +494,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
             child: OrreryPill(
               key: const Key('focus-open-stats'),
               label: l10n.focusStatsAction,
-              icon: Icons.insights_rounded,
+              icon: OrrerySymbols.insights_rounded,
               background: colors.surface,
               foreground: colors.ink,
               onTap: () => context.push('/focus/stats'),
@@ -560,7 +562,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
               OrreryPrimaryButton(
                 key: const Key('focus-next-session'),
                 label: l10n.focusNextSession,
-                icon: Icons.skip_next_rounded,
+                icon: OrrerySymbols.skip_next_rounded,
                 background: colors.onHero,
                 foreground: colors.heroEnd,
                 onPressed: _resetToReady,
@@ -634,7 +636,7 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
               OrreryPrimaryButton(
                 key: const Key('focus-next-session'),
                 label: l10n.focusNextSession,
-                icon: Icons.replay_rounded,
+                icon: OrrerySymbols.replay_rounded,
                 background: colors.onHero,
                 foreground: colors.heroEnd,
                 onPressed: _resetToReady,
@@ -694,7 +696,9 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
               OrreryPrimaryButton(
                 key: Key(paused ? 'focus-resume' : 'focus-pause'),
                 label: paused ? l10n.focusResume : l10n.focusPause,
-                icon: paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                icon: paused
+                    ? OrrerySymbols.play_arrow_rounded
+                    : OrrerySymbols.pause_rounded,
                 background: colors.onHero,
                 foreground: colors.heroEnd,
                 onPressed: paused ? _resume : _pause,

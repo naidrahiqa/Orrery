@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -11,6 +13,7 @@ import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
+import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
@@ -115,6 +118,21 @@ class _AgendaScreenState extends ConsumerState<AgendaScreen> {
             final bool anyRunning = agendas.any(
               (Agenda a) => a.stage == stageRunning,
             );
+            final int remaining = total - done;
+            final String summaryTitle = total == 0 || remaining <= 0
+                ? l10n.agendaAllDone
+                : remaining == 1
+                ? l10n.agendaRemainingOne
+                : l10n.agendaRemainingMany(remaining);
+            String? highlightedPlannedId;
+            if (!anyRunning) {
+              for (final Agenda item in agendas) {
+                if (item.stage == stagePlanned) {
+                  highlightedPlannedId = item.id;
+                  break;
+                }
+              }
+            }
 
             Future<void> addAgenda() async {
               await showAddAgendaDialog(
@@ -148,57 +166,70 @@ class _AgendaScreenState extends ConsumerState<AgendaScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Semantics(
-                                header: true,
-                                child: Text(
-                                  l10n.agendaTitle,
-                                  style: OrreryTypography.screenTitle(
-                                    colors.ink,
+                        StaggeredEntrance(
+                          index: 0,
+                          offset: 8,
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Semantics(
+                                  header: true,
+                                  child: Text(
+                                    l10n.agendaTitle,
+                                    style: OrreryTypography.screenTitle(
+                                      colors.ink,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                            OrreryIconButton(
-                              key: const Key('agenda-add'),
-                              icon: Icons.calendar_month_outlined,
-                              label: l10n.agendaAdd,
-                              background: colors.surface,
-                              onTap: () => unawaited(addAgenda()),
-                            ),
-                          ],
+                              OrreryIconButton(
+                                key: const Key('agenda-add'),
+                                icon: OrrerySymbols.calendar_month_rounded,
+                                label: l10n.agendaAdd,
+                                background: colors.surface,
+                                onTap: () => unawaited(addAgenda()),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 8),
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Text(
-                                formatMonthYear(selectedDay, languageCode),
-                                style: OrreryTypography.sectionTitle(colors.ink)
-                                    .copyWith(fontSize: 19),
+                        StaggeredEntrance(
+                          index: 1,
+                          offset: 8,
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Text(
+                                  formatMonthYear(selectedDay, languageCode),
+                                  style: OrreryTypography.sectionTitle(
+                                    colors.ink,
+                                  ).copyWith(fontSize: 19),
+                                ),
                               ),
-                            ),
-                            OrreryPressable(
-                              onTap: () => shiftWeek(-1),
-                              semanticLabel: l10n.financePeriodPrev,
-                              child: const SizedBox(
-                                width: 40,
-                                height: 40,
-                                child: Icon(Icons.chevron_left_rounded),
+                              OrreryPressable(
+                                onTap: () => shiftWeek(-1),
+                                semanticLabel: l10n.financePeriodPrev,
+                                child: const SizedBox(
+                                  width: 40,
+                                  height: 40,
+                                  child: Icon(
+                                    OrrerySymbols.chevron_left_rounded,
+                                  ),
+                                ),
                               ),
-                            ),
-                            OrreryPressable(
-                              onTap: () => shiftWeek(1),
-                              semanticLabel: l10n.financePeriodNext,
-                              child: const SizedBox(
-                                width: 40,
-                                height: 40,
-                                child: Icon(Icons.chevron_right_rounded),
+                              OrreryPressable(
+                                onTap: () => shiftWeek(1),
+                                semanticLabel: l10n.financePeriodNext,
+                                child: const SizedBox(
+                                  width: 40,
+                                  height: 40,
+                                  child: Icon(
+                                    OrrerySymbols.chevron_right_rounded,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 6),
                         SizedBox(
@@ -208,19 +239,27 @@ class _AgendaScreenState extends ConsumerState<AgendaScreen> {
                               for (int i = 0; i < 7; i++) ...<Widget>[
                                 if (i > 0) const SizedBox(width: 4),
                                 Expanded(
-                                  child: _DayPill(
-                                    date: weekStart.add(Duration(days: i)),
-                                    weekdayLabel: weekdayFormat.format(
-                                      weekStart.add(Duration(days: i)),
+                                  child: StaggeredEntrance(
+                                    key: ValueKey<String>(
+                                      'agenda-day-${dayKey(weekStart.add(Duration(days: i)))}',
                                     ),
-                                    selected:
-                                        dayKey(
-                                          weekStart.add(Duration(days: i)),
-                                        ) ==
-                                        selectedKey,
-                                    onTap: () => setState(
-                                      () => _selectedDay = weekStart.add(
-                                        Duration(days: i),
+                                    index: i,
+                                    offset: 8,
+                                    scaleFrom: 0.94,
+                                    child: _DayPill(
+                                      date: weekStart.add(Duration(days: i)),
+                                      weekdayLabel: weekdayFormat.format(
+                                        weekStart.add(Duration(days: i)),
+                                      ),
+                                      selected:
+                                          dayKey(
+                                            weekStart.add(Duration(days: i)),
+                                          ) ==
+                                          selectedKey,
+                                      onTap: () => setState(
+                                        () => _selectedDay = weekStart.add(
+                                          Duration(days: i),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -230,54 +269,60 @@ class _AgendaScreenState extends ConsumerState<AgendaScreen> {
                           ),
                         ),
                         const SizedBox(height: 14),
-                        OrreryCard(
-                          color: colors.mint,
-                          borderRadius: BorderRadius.circular(26),
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: <Widget>[
-                              AgendaRing(
-                                done: done,
-                                total: total,
-                                size: 62,
-                                stroke: 6,
-                              ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Text(
-                                      l10n.agendaSummaryTitle,
-                                      style: OrreryTypography.sectionTitle(
-                                        colors.onMint,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      l10n.agendaProgressCount(done, total),
-                                      style: OrreryTypography.bodySmall(
-                                        colors.muted,
-                                      ).copyWith(fontWeight: FontWeight.w500),
-                                    ),
-                                    if (anyRunning) ...<Widget>[
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        l10n.agendaRunningHint,
-                                        style: OrreryTypography.labelSmall(
-                                          colors.good,
-                                        ),
-                                      ),
-                                    ],
-                                  ],
+                        StaggeredEntrance(
+                          index: 3,
+                          offset: 10,
+                          scaleFrom: 0.98,
+                          child: OrreryCard(
+                            color: colors.mint,
+                            borderRadius: BorderRadius.circular(26),
+                            padding: const EdgeInsets.all(16),
+                            child: Row(
+                              children: <Widget>[
+                                AgendaRing(
+                                  done: done,
+                                  total: total,
+                                  size: 62,
+                                  stroke: 6,
                                 ),
-                              ),
-                              Icon(
-                                Icons.north_east_rounded,
-                                color: colors.good,
-                                size: 20,
-                              ),
-                            ],
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        summaryTitle,
+                                        style: OrreryTypography.sectionTitle(
+                                          colors.onMint,
+                                        ).copyWith(fontSize: 19),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        l10n.agendaProgressCount(done, total),
+                                        style: OrreryTypography.bodySmall(
+                                          colors.muted,
+                                        ).copyWith(fontWeight: FontWeight.w500),
+                                      ),
+                                      if (anyRunning) ...<Widget>[
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          l10n.agendaRunningHint,
+                                          style: OrreryTypography.labelSmall(
+                                            colors.good,
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                                Icon(
+                                  OrrerySymbols.north_east_rounded,
+                                  color: colors.good,
+                                  size: 20,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -290,7 +335,7 @@ class _AgendaScreenState extends ConsumerState<AgendaScreen> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: inset),
                       child: OrreryEmptyState(
-                        icon: Icons.event_available_rounded,
+                        icon: OrrerySymbols.event_available_rounded,
                         title: l10n.agendaEmpty,
                         body: l10n.agendaEmptyHint,
                         actionLabel: l10n.agendaAdd,
@@ -306,40 +351,77 @@ class _AgendaScreenState extends ConsumerState<AgendaScreen> {
                       itemBuilder: (BuildContext context, int index) {
                         final Agenda agenda = allDayAgendas[index];
                         final bool busy = _busy.contains(agenda.id);
-                        return AgendaCard(
-                          key: ValueKey<String>('agenda-card-${agenda.id}'),
-                          agenda: agenda,
-                          languageCode: languageCode,
-                          privacy: privacy,
-                          busy: busy,
-                          onStart: () => unawaited(
-                            _run(
-                              agenda.id,
-                              () => ref
-                                  .read(activeLedgerRepositoryProvider)
-                                  .startAgenda(agenda.id),
-                              l10n,
-                            ),
-                          ),
-                          onPause: () => unawaited(
-                            _run(
-                              agenda.id,
-                              () => ref
-                                  .read(activeLedgerRepositoryProvider)
-                                  .pauseAgenda(agenda.id),
-                              l10n,
-                            ),
-                          ),
-                          onComplete: () => unawaited(
-                            showAgendaPaymentSheet(
+                        final bool highlighted =
+                            agenda.id == highlightedPlannedId;
+                        return StaggeredEntrance(
+                          key: ValueKey<String>('agenda-entrance-${agenda.id}'),
+                          index: index.clamp(0, 4),
+                          offset: 10,
+                          scaleFrom: 0.98,
+                          child: AnimatedSwitcher(
+                            duration: OrreryMotion.of(
                               context,
-                              repository: ref.read(
-                                activeLedgerRepositoryProvider,
+                              OrreryMotion.normal,
+                            ),
+                            switchInCurve: Curves.easeOutCubic,
+                            switchOutCurve: Curves.easeInCubic,
+                            transitionBuilder:
+                                (Widget child, Animation<double> animation) {
+                                  return FadeTransition(
+                                    opacity: animation,
+                                    child: ScaleTransition(
+                                      scale: Tween<double>(
+                                        begin: 0.97,
+                                        end: 1,
+                                      ).animate(animation),
+                                      child: child,
+                                    ),
+                                  );
+                                },
+                            child: KeyedSubtree(
+                              key: ValueKey<String>(
+                                '${agenda.id}-${agenda.stage}-$highlighted',
                               ),
-                              snapshot: snapshot,
-                              agenda: agenda,
-                              now: now,
-                              privacy: privacy,
+                              child: AgendaCard(
+                                key: ValueKey<String>(
+                                  'agenda-card-${agenda.id}',
+                                ),
+                                agenda: agenda,
+                                languageCode: languageCode,
+                                privacy: privacy,
+                                busy: busy,
+                                highlighted: highlighted,
+                                onStart: () => unawaited(
+                                  _run(
+                                    agenda.id,
+                                    () => ref
+                                        .read(activeLedgerRepositoryProvider)
+                                        .startAgenda(agenda.id),
+                                    l10n,
+                                  ),
+                                ),
+                                onPause: () => unawaited(
+                                  _run(
+                                    agenda.id,
+                                    () => ref
+                                        .read(activeLedgerRepositoryProvider)
+                                        .pauseAgenda(agenda.id),
+                                    l10n,
+                                  ),
+                                ),
+                                onComplete: () => unawaited(
+                                  showAgendaPaymentSheet(
+                                    context,
+                                    repository: ref.read(
+                                      activeLedgerRepositoryProvider,
+                                    ),
+                                    snapshot: snapshot,
+                                    agenda: agenda,
+                                    now: now,
+                                    privacy: privacy,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         );
@@ -382,10 +464,13 @@ class _DayPill extends StatelessWidget {
         : colors.muted;
     final bool weekend =
         date.weekday == DateTime.saturday || date.weekday == DateTime.sunday;
+    final Duration speed = OrreryMotion.of(context, OrreryMotion.fast);
     return OrreryPressable(
       onTap: onTap,
       semanticLabel: '$weekdayLabel ${date.day}',
-      child: Container(
+      child: AnimatedContainer(
+        duration: speed,
+        curve: OrreryMotion.enterCurve,
         height: 77,
         decoration: BoxDecoration(
           color: selected ? colors.brand : colors.soft,
@@ -413,7 +498,9 @@ class _DayPill extends StatelessWidget {
                     .copyWith(fontSize: 16, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 5),
-              Container(
+              AnimatedContainer(
+                duration: speed,
+                curve: OrreryMotion.enterCurve,
                 width: 4,
                 height: 4,
                 decoration: BoxDecoration(

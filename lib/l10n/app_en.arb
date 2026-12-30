@@ -1,6 +1,8 @@
 {
   "@@locale": "en",
   "appName": "Orrery",
+  "homeAllCaughtUp": "You’re all caught up.",
+  "homeNotifications": "Notifications",
   "navHome": "Home",
   "navFinance": "Finance",
   "navQuickAdd": "Quick add",
@@ -184,6 +186,16 @@
   "seed_tx_salary": "Monthly salary",
   "agendaTitle": "Agenda",
   "agendaSummaryTitle": "Today’s summary",
+  "agendaAllDone": "All done for today",
+  "agendaRemainingMany": "{count} activities left",
+  "@agendaRemainingMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaRemainingOne": "One activity left",
   "agendaProgressCount": "{done} of {total} done",
   "@agendaProgressCount": {
     "placeholders": {
@@ -195,7 +207,7 @@
       }
     }
   },
-  "agendaStart": "Start",
+  "agendaStart": "Start focus",
   "agendaPause": "Pause",
   "agendaComplete": "Complete",
   "agendaEmpty": "No agendas today yet.",
@@ -227,6 +239,8 @@
   "agendaStageRunning": "In progress",
   "agendaStageDone": "Done",
   "agendaStageCancelled": "Cancelled",
+  "agendaCategoryPersonal": "Personal",
+  "agendaCategoryWork": "Work",
   "agendaModeNew": "Record actual spending",
   "agendaPaymentTitle": "Complete agenda",
   "agendaPaymentBody": "Record the actual spending for “{title}”.",
@@ -321,7 +335,7 @@
   "financeShortcutTransfer": "Transfer",
   "financeShortcutBudget": "Budget",
   "financeShortcutStatistics": "Statistics",
-  "financeShortcutInvestments": "Investments",
+  "financeShortcutInvestments": "Investment",
   "financeWallets": "Wallets",
   "financeWalletCount": "Wallet {current} of {total}",
   "@financeWalletCount": {
@@ -381,13 +395,17 @@
   "oriTitle": "Ori",
   "oriHowCanIHelp": "How can I help?",
   "oriTodayTitle": "Today",
+  "oriScheduleDinner": "Schedule dinner",
   "oriGreeting": "Hi, I’m Ori.",
   "oriBody": "I help you understand your money and time. Ask anything, or pick one of the ideas below.",
   "oriLocalMode": "Local mode · cloud AI off",
-  "oriPhaseNote": "Cloud conversations connect in a later phase. The insights below are calculated directly from the data on this device.",
-  "oriSuggestionBudget": "How much budget is left today?",
-  "oriSuggestionSpending": "Where did my money go this month?",
-  "oriSuggestionAgenda": "What’s my next agenda?",
+  "oriPhaseNote": "Cloud AI is optional — add a free provider key in Ori settings. Without a key, insights stay calculated on this device.",
+  "oriSuggestionBudget": "Budget left",
+  "oriSuggestionSpending": "Monthly spending",
+  "oriSuggestionAgenda": "Next agenda",
+  "oriPromptAgenda": "What’s my next agenda?",
+  "oriPromptSpending": "Where did my money go this month?",
+  "oriPromptBudget": "What’s left in my budget?",
   "oriAskHint": "Ask Ori…",
   "oriSend": "Send message",
   "oriSpentToday": "Spent today",
@@ -1167,5 +1185,97 @@
   "focusRunningTitle": "Focus session",
   "focusPausedTitle": "Paused",
   "focusBreakHeader": "Break",
-  "focusInterruptedTitle": "Session interrupted"
+  "focusInterruptedTitle": "Session interrupted",
+  "profileEdit": "Edit profile",
+  "profilePhoto": "Profile photo",
+  "profilePhotoHint": "Choose a preset avatar or pick a photo from your gallery. Photos stay on this device.",
+  "profilePhotoGallery": "Choose from gallery",
+  "profilePhotoPresets": "Preset avatars",
+  "profilePhotoRemove": "Remove photo",
+  "profilePhotoPickFailed": "Couldn’t open the gallery. Try again.",
+  "profilePresetLabel": "Avatar preset {number}",
+  "@profilePresetLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "profileName": "Display name",
+  "profileNameHint": "How Ori greets you",
+  "profileNameSave": "Save name",
+  "profileNameSaved": "Name updated.",
+  "profileDemo": "Sample profile",
+  "profileLocal": "Local profile",
+  "profileNone": "No profile selected",
+  "profileLocalNote": "Local-first account. Data stays on this device.",
+  "sectionInfo": "Rates & holidays",
+  "homeWidgetsManage": "Manage widgets",
+  "homeWidgetsVisibility": "Show or hide home widgets",
+  "homeWidgetHide": "Hide widget",
+  "homeWidgetShow": "Show widget",
+  "homeWidgetsAllHidden": "All home widgets are hidden.",
+  "infoTitle": "Rates & holidays",
+  "infoRatesTitle": "Exchange rates",
+  "infoNextHoliday": "Next holiday",
+  "infoEmpty": "Load free exchange rates and Indonesian public holidays.",
+  "infoLoad": "Load data",
+  "infoRefresh": "Refresh",
+  "infoLoading": "Loading…",
+  "infoError": "Couldn’t load data. Check your connection.",
+  "infoUpdated": "Updated {time}",
+  "@infoUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "infoRate": "1 {code} = {amount}",
+  "@infoRate": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "infoHolidayOn": "{date} · {name}",
+  "@infoHolidayOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "infoNoHoliday": "No upcoming holiday found.",
+  "infoNoRates": "No rates available.",
+  "oriSettings": "Ori AI settings",
+  "oriAiMode": "AI mode",
+  "oriAiLocal": "Local only · no network",
+  "oriAiGroq": "Groq (free API key)",
+  "oriAiGemini": "Google Gemini (free API key)",
+  "oriAiOpenRouter": "OpenRouter (free models)",
+  "oriAiApiKey": "API key",
+  "oriAiApiKeyHint": "Stored on this device only",
+  "oriAiModel": "Model",
+  "oriAiModelHint": "Leave blank for default",
+  "oriAiSave": "Save AI settings",
+  "oriAiNote": "Cloud AI sends your question and a minimal ledger summary to the provider you choose. Privacy mode masks amounts. Your key stays on this device except when calling that provider.",
+  "oriCloudMode": "Cloud AI · {provider}",
+  "@oriCloudMode": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "oriThinking": "Ori is thinking…",
+  "oriCloudError": "Cloud AI couldn’t be reached — showing the local answer.",
+  "oriCloudMissingKey": "Add a free API key in Ori settings to use cloud AI."
 }

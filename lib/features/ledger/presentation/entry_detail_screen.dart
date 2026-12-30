@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -131,7 +133,7 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
       barrierColor: context.colors.scrim,
       builder: (BuildContext dialogContext) => OrreryDialog(
         title: l10n.entryVoidConfirmTitle,
-        icon: Icons.block_rounded,
+        icon: OrrerySymbols.block_rounded,
         actions: <Widget>[
           OrreryGhostButton(
             label: l10n.actionCancel,
@@ -230,7 +232,7 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
             child: Row(
               children: <Widget>[
                 OrreryIconButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: OrrerySymbols.arrow_back_rounded,
                   label: l10n.actionBack,
                   onTap: () => context.pop(),
                 ),
@@ -343,7 +345,7 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Icon(
-                                Icons.info_outline_rounded,
+                                OrrerySymbols.info_rounded,
                                 size: 18,
                                 color: colors.muted,
                               ),
@@ -410,7 +412,11 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Icon(Icons.link_rounded, size: 18, color: colors.warn),
+                        Icon(
+                          OrrerySymbols.link_rounded,
+                          size: 18,
+                          color: colors.warn,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -424,13 +430,13 @@ class _EntryDetailBodyState extends ConsumerState<_EntryDetailBody> {
                 else if (voided)
                   OrrerySecondaryButton(
                     label: l10n.entryRestoreAction,
-                    icon: Icons.restore_rounded,
+                    icon: OrrerySymbols.restore_rounded,
                     onPressed: _busy ? null : _restore,
                   )
                 else
                   OrrerySecondaryButton(
                     label: l10n.entryVoidAction,
-                    icon: Icons.block_rounded,
+                    icon: OrrerySymbols.block_rounded,
                     foreground: colors.bad,
                     background: colors.badSoft,
                     onPressed: _busy ? null : _void,

@@ -59,7 +59,11 @@ class _OrreryPressableState extends State<OrreryPressable> {
           context,
           _pressed ? OrreryMotion.press : OrreryMotion.fast,
         ),
-        curve: _pressed ? OrreryMotion.enterCurve : OrreryMotion.standardCurve,
+        curve: _pressed
+            ? OrreryMotion.enterCurve
+            : (OrreryMotion.reduced(context)
+                  ? Curves.linear
+                  : Curves.easeOutBack),
         child: GestureDetector(
           behavior: widget.behavior,
           excludeFromSemantics: true,

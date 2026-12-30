@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -12,6 +14,7 @@ import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
 import '../../../design_system/widgets/orrery_motion.dart';
+import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../agenda/presentation/agenda_dialogs.dart';
@@ -25,8 +28,11 @@ import '../../ledger/presentation/add_wallet_dialog.dart';
 import '../../ledger/presentation/budget_dialogs.dart';
 import '../../ledger/presentation/entry_card.dart';
 import '../../ledger/presentation/ledger_labels.dart';
+import '../../profile/presentation/profile_avatar.dart';
 import '../application/home_layout_controller.dart';
+import '../application/home_widget_sync.dart';
 import 'home_widgets.dart';
+import 'external_info_card.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -125,7 +131,8 @@ class HomeScreen extends ConsumerWidget {
     final bool privacy = ref.watch(
       appearanceControllerProvider.select((s) => s.privacyMode),
     );
-    final List<HomeSection> sections = ref.watch(homeLayoutProvider);
+    final HomeLayoutState layout = ref.watch(homeLayoutProvider);
+    final List<HomeSection> sections = layout.visibleSections;
     final DateTime now = ref.watch(clockProvider)();
     final String today = dayKey(now);
 
@@ -183,6 +190,19 @@ class HomeScreen extends ConsumerWidget {
             return localizedSeedText(l10n, wallet.name);
           }
 
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            unawaited(
+              OrreryHomeWidgetSync.sync(
+                l10n: l10n,
+                languageCode: languageCode,
+                totalBalanceMinor: snapshot.totalBalanceMinor,
+                availableMinor: available,
+                doneAgendas: doneAgendas,
+                totalAgendas: totalAgendas,
+                privacy: privacy,
+              ),
+            );
+          });
           final double textFactor =
               MediaQuery.textScalerOf(context).scale(14) / 14;
           final bool compactGreeting = textFactor >= 1.5;
@@ -228,13 +248,14 @@ class HomeScreen extends ConsumerWidget {
           if (emptyLedger) {
             return CustomScrollView(
               slivers: <Widget>[
-                _HomeAppBar(
-                  name: name,
-                  now: now,
-                  languageCode: languageCode,
-                  privacy: privacy,
+                _HomeAppBar(name: name, now: now, languageCode: languageCode),
+                SliverToBoxAdapter(
+                  child: StaggeredEntrance(
+                    index: 0,
+                    offset: 8,
+                    child: greetingBlock,
+                  ),
                 ),
-                SliverToBoxAdapter(child: greetingBlock),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
@@ -244,7 +265,7 @@ class HomeScreen extends ConsumerWidget {
                       OrreryLayout.bottomClearance(context) + 16,
                     ),
                     child: OrreryEmptyState(
-                      icon: Icons.auto_awesome_rounded,
+                      icon: OrrerySymbols.auto_awesome_rounded,
                       title: l10n.homeEmptyTitle,
                       body: l10n.homeEmptyBody,
                       actionLabel: l10n.homeWalletAddPrompt,
@@ -285,6 +306,13 @@ class HomeScreen extends ConsumerWidget {
                 total: totalAgendas,
                 bento: sideBySide,
                 onTap: () => context.go('/agenda'),
+                onReorder: () => unawaited(
+                  showOrrerySheet<void>(
+                    context: context,
+                    builder: (BuildContext sheetContext) =>
+                        const HomeReorderSheet(),
+                  ),
+                ),
               );
               final Widget wallet = WalletBalanceCard(
                 totalBalanceMinor: snapshot.totalBalanceMinor,
@@ -304,6 +332,8 @@ class HomeScreen extends ConsumerWidget {
               sectionWidgets.add(
                 StaggeredEntrance(
                   index: staggerIndex++,
+                  offset: 12,
+                  scaleFrom: 0.985,
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(inset, 0, inset, 12),
                     child: sideBySide
@@ -416,6 +446,11 @@ class HomeScreen extends ConsumerWidget {
                     onTap: () => context.go('/ori'),
                   ),
                 );
+              case HomeSection.info:
+                content = Padding(
+                  padding: EdgeInsets.fromLTRB(inset, 4, inset, 12),
+                  child: const ExternalInfoCard(),
+                );
               case HomeSection.todayAgenda:
                 final List<Agenda> sorted = List<Agenda>.of(todayAgendas)
                   ..sort(
@@ -434,44 +469,34 @@ class HomeScreen extends ConsumerWidget {
                       const SizedBox(height: 10),
                       if (sorted.isEmpty)
                         OrreryEmptyState(
-                          icon: Icons.event_available_rounded,
+                          icon: OrrerySymbols.event_available_rounded,
                           title: l10n.agendaEmpty,
                           body: l10n.agendaEmptyHint,
                           compact: true,
                         )
                       else
-                        for (final Agenda agenda in sorted)
-                          AgendaCompactRow(
-                            key: ValueKey<String>('home-agenda-${agenda.id}'),
-                            agenda: agenda,
-                            languageCode: languageCode,
-                            privacy: privacy,
-                            onOpen: () {
-                              if (agenda.stage == stagePlanned) {
-                                unawaited(
-                                  _startAgenda(context, ref, l10n, agenda.id),
-                                );
-                              } else if (agenda.stage == stageRunning) {
-                                unawaited(
-                                  _completeAgenda(
-                                    context,
-                                    ref,
-                                    snapshot,
-                                    agenda,
-                                    now,
-                                    l10n,
-                                    privacy,
-                                  ),
-                                );
-                              }
-                            },
-                            onStart: agenda.stage == stagePlanned
-                                ? () => unawaited(
+                        for (int i = 0; i < sorted.length; i++)
+                          StaggeredEntrance(
+                            key: ValueKey<String>(
+                              'home-agenda-entrance-${sorted[i].id}',
+                            ),
+                            index: i + 1,
+                            offset: 8,
+                            child: AgendaCompactRow(
+                              key: ValueKey<String>(
+                                'home-agenda-${sorted[i].id}',
+                              ),
+                              agenda: sorted[i],
+                              languageCode: languageCode,
+                              privacy: privacy,
+                              onOpen: () {
+                                final Agenda agenda = sorted[i];
+                                if (agenda.stage == stagePlanned) {
+                                  unawaited(
                                     _startAgenda(context, ref, l10n, agenda.id),
-                                  )
-                                : null,
-                            onComplete: agenda.stage == stageRunning
-                                ? () => unawaited(
+                                  );
+                                } else if (agenda.stage == stageRunning) {
+                                  unawaited(
                                     _completeAgenda(
                                       context,
                                       ref,
@@ -481,8 +506,33 @@ class HomeScreen extends ConsumerWidget {
                                       l10n,
                                       privacy,
                                     ),
-                                  )
-                                : null,
+                                  );
+                                }
+                              },
+                              onStart: sorted[i].stage == stagePlanned
+                                  ? () => unawaited(
+                                      _startAgenda(
+                                        context,
+                                        ref,
+                                        l10n,
+                                        sorted[i].id,
+                                      ),
+                                    )
+                                  : null,
+                              onComplete: sorted[i].stage == stageRunning
+                                  ? () => unawaited(
+                                      _completeAgenda(
+                                        context,
+                                        ref,
+                                        snapshot,
+                                        sorted[i],
+                                        now,
+                                        l10n,
+                                        privacy,
+                                      ),
+                                    )
+                                  : null,
+                            ),
                           ),
                     ],
                   ),
@@ -501,39 +551,87 @@ class HomeScreen extends ConsumerWidget {
                       const SizedBox(height: 10),
                       if (recent.isEmpty)
                         OrreryEmptyState(
-                          icon: Icons.receipt_long_rounded,
+                          icon: OrrerySymbols.receipt_long_rounded,
                           title: l10n.homeTransactionsEmpty,
                           body: l10n.financeEmptyBody,
                           compact: true,
                         )
                       else
-                        for (final Entry entry in recent)
-                          EntryCard(
-                            key: ValueKey<String>('home-entry-${entry.id}'),
-                            entry: entry,
-                            walletName: walletName(entry.walletId),
-                            languageCode: languageCode,
-                            privacy: privacy,
-                            onTap: () => context.push('/entry/${entry.id}'),
+                        for (int i = 0; i < recent.length; i++)
+                          StaggeredEntrance(
+                            key: ValueKey<String>(
+                              'home-entry-entrance-${recent[i].id}',
+                            ),
+                            index: i + 1,
+                            offset: 8,
+                            child: EntryCard(
+                              key: ValueKey<String>(
+                                'home-entry-${recent[i].id}',
+                              ),
+                              entry: recent[i],
+                              walletName: walletName(recent[i].walletId),
+                              languageCode: languageCode,
+                              privacy: privacy,
+                              onTap: () =>
+                                  context.push('/entry/${recent[i].id}'),
+                            ),
                           ),
                     ],
                   ),
                 );
             }
             sectionWidgets.add(
-              StaggeredEntrance(index: staggerIndex++, child: content),
+              StaggeredEntrance(
+                index: staggerIndex++,
+                offset: 12,
+                scaleFrom: 0.985,
+                child: content,
+              ),
             );
           }
 
           return CustomScrollView(
             slivers: <Widget>[
-              _HomeAppBar(
-                name: name,
-                now: now,
-                languageCode: languageCode,
-                privacy: privacy,
+              _HomeAppBar(name: name, now: now, languageCode: languageCode),
+              SliverToBoxAdapter(
+                child: StaggeredEntrance(
+                  index: 0,
+                  offset: 8,
+                  child: greetingBlock,
+                ),
               ),
-              SliverToBoxAdapter(child: greetingBlock),
+              if (sections.isEmpty)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(inset, 8, inset, 12),
+                    child: OrreryCard(
+                      key: const Key('home-all-hidden'),
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: <Widget>[
+                          Text(
+                            l10n.homeWidgetsAllHidden,
+                            style: OrreryTypography.body(colors.muted),
+                          ),
+                          const SizedBox(height: 12),
+                          OrreryPrimaryButton(
+                            key: const Key('home-widgets-from-empty'),
+                            label: l10n.homeWidgetsManage,
+                            icon: OrrerySymbols.dashboard_customize_rounded,
+                            onPressed: () => unawaited(
+                              showOrrerySheet<void>(
+                                context: context,
+                                builder: (BuildContext sheetContext) =>
+                                    const HomeReorderSheet(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               SliverList(delegate: SliverChildListDelegate(sectionWidgets)),
               SliverToBoxAdapter(
                 child: SizedBox(
@@ -553,22 +651,16 @@ class _HomeAppBar extends ConsumerWidget {
     required this.name,
     required this.now,
     required this.languageCode,
-    required this.privacy,
   });
 
   final String name;
   final DateTime now;
   final String languageCode;
-  final bool privacy;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
-    final String trimmed = name.trim();
-    final String initial = trimmed.isEmpty
-        ? ''
-        : String.fromCharCode(trimmed.runes.first).toUpperCase();
     final double factor = (MediaQuery.textScalerOf(context).scale(14) / 14)
         .clamp(1.0, 1.4);
     return SliverAppBar(
@@ -578,7 +670,7 @@ class _HomeAppBar extends ConsumerWidget {
       surfaceTintColor: colors.bg,
       scrolledUnderElevation: 0,
       elevation: 0,
-      toolbarHeight: 64 * factor,
+      toolbarHeight: 68 * factor,
       titleSpacing: 0,
       title: Padding(
         padding: EdgeInsets.symmetric(
@@ -586,28 +678,11 @@ class _HomeAppBar extends ConsumerWidget {
         ),
         child: Row(
           children: <Widget>[
-            Container(
-              width: 44,
-              height: 44,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: colors.tint,
-                shape: BoxShape.circle,
-              ),
-              child: initial.isEmpty
-                  ? Padding(
-                      padding: const EdgeInsets.all(6),
-                      child: Image.asset(
-                        'assets/images/orrery/ori.webp',
-                        fit: BoxFit.contain,
-                        excludeFromSemantics: true,
-                      ),
-                    )
-                  : Text(
-                      initial,
-                      style: OrreryTypography.greeting(colors.brand)
-                          .copyWith(fontSize: 21),
-                    ),
+            OrreryPressable(
+              key: const Key('home-appearance'),
+              onTap: () => context.push('/appearance'),
+              semanticLabel: l10n.actionOpenSettings,
+              child: OrreryProfileAvatar(name: name, size: 44),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -619,47 +694,41 @@ class _HomeAppBar extends ConsumerWidget {
                     .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
               ),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 4),
             OrreryIconButton(
-              key: const Key('home-privacy'),
-              icon: privacy
-                  ? Icons.visibility_off_outlined
-                  : Icons.visibility_outlined,
-              label: privacy ? l10n.privacyShow : l10n.privacyHide,
+              key: const Key('home-widgets'),
+              icon: OrrerySymbols.dashboard_customize_rounded,
+              label: l10n.homeWidgetsManage,
               background: colors.surface,
               size: 44,
               iconSize: 21,
-              onTap: () => ref
-                  .read(appearanceControllerProvider.notifier)
-                  .togglePrivacy(),
+              onTap: () => unawaited(
+                showOrrerySheet<void>(
+                  context: context,
+                  builder: (BuildContext sheetContext) =>
+                      const HomeReorderSheet(),
+                ),
+              ),
             ),
             const SizedBox(width: 6),
             OrreryIconButton(
-              key: const Key('home-reorder'),
-              icon: Icons.tune_rounded,
-              label: l10n.homeReorder,
+              key: const Key('home-search'),
+              icon: OrrerySymbols.search_rounded,
+              label: l10n.actionSearch,
               background: colors.surface,
               size: 44,
-              iconSize: 21,
-              onTap: () {
-                unawaited(
-                  showOrrerySheet<void>(
-                    context: context,
-                    builder: (BuildContext sheetContext) =>
-                        const HomeReorderSheet(),
-                  ),
-                );
-              },
+              iconSize: 22,
+              onTap: () => context.go('/finance'),
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
             OrreryIconButton(
-              key: const Key('home-appearance'),
-              icon: Icons.settings_outlined,
-              label: l10n.actionOpenSettings,
+              key: const Key('home-notifications'),
+              icon: OrrerySymbols.notifications_rounded,
+              label: l10n.homeNotifications,
               background: colors.surface,
               size: 44,
-              iconSize: 21,
-              onTap: () => context.push('/appearance'),
+              iconSize: 22,
+              onTap: () => showOrrerySnackBar(context, l10n.homeAllCaughtUp),
             ),
           ],
         ),

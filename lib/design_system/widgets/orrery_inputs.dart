@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/orrery_symbols.dart';
+
 import '../tokens/orrery_colors.dart';
 import '../tokens/orrery_tokens.dart';
 import '../tokens/orrery_typography.dart';
@@ -28,6 +30,7 @@ class OrreryTextField extends StatelessWidget {
     this.prefix,
     this.suffix,
     this.fieldKey,
+    this.obscureText = false,
   });
 
   final TextEditingController? controller;
@@ -48,6 +51,7 @@ class OrreryTextField extends StatelessWidget {
   final Widget? prefix;
   final Widget? suffix;
   final Key? fieldKey;
+  final bool obscureText;
 
   @override
   Widget build(BuildContext context) {
@@ -58,10 +62,13 @@ class OrreryTextField extends StatelessWidget {
       focusNode: focusNode,
       enabled: enabled,
       autofocus: autofocus,
+      obscureText: obscureText,
+      enableSuggestions: !obscureText,
+      autocorrect: !obscureText,
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,
-      maxLines: maxLines,
-      minLines: minLines,
+      maxLines: obscureText ? 1 : maxLines,
+      minLines: obscureText ? 1 : minLines,
       onChanged: onChanged,
       onSubmitted: onSubmitted,
       textInputAction: textInputAction,
@@ -213,7 +220,11 @@ class _OptionRow<T> extends StatelessWidget {
                   ),
                 ),
                 child: selected
-                    ? Icon(Icons.check_rounded, size: 15, color: colors.onBrand)
+                    ? Icon(
+                        OrrerySymbols.check_rounded,
+                        size: 15,
+                        color: colors.onBrand,
+                      )
                     : null,
               ),
             ],
@@ -389,7 +400,7 @@ class _SegmentTab extends StatelessWidget {
         child: AnimatedContainer(
           duration: OrreryMotion.of(context, OrreryMotion.normal),
           curve: OrreryMotion.enterCurve,
-          constraints: const BoxConstraints(minHeight: 40),
+          constraints: const BoxConstraints(minHeight: 44),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           decoration: BoxDecoration(
             color: selected ? colors.brand : Colors.transparent,
@@ -402,7 +413,7 @@ class _SegmentTab extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: OrreryTypography.label(
                 selected ? colors.onBrand : colors.muted,
-              ),
+              ).copyWith(fontSize: 14),
             ),
           ),
         ),

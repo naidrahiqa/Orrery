@@ -2,6 +2,8 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/orrery_symbols.dart';
+
 import '../../core/formatting/money.dart';
 import '../tokens/orrery_colors.dart';
 import '../tokens/orrery_elevation.dart';
@@ -275,7 +277,7 @@ class OrreryEmptyState extends StatelessWidget {
             const SizedBox(height: 14),
             OrreryPill(
               label: actionLabel!,
-              icon: Icons.add_rounded,
+              icon: OrrerySymbols.add_rounded,
               background: colors.brand,
               foreground: colors.onBrand,
               onTap: onAction,
@@ -319,16 +321,31 @@ class _OrreryProgressBarState extends State<OrreryProgressBar>
 
   double get _target => widget.hidden ? 0 : widget.value.clamp(0.0, 1.0);
 
+  bool _started = false;
+
   @override
   void initState() {
     super.initState();
-    _from = _target;
+    _from = 0;
     _to = _target;
     _controller = AnimationController(
       vsync: this,
       duration: OrreryMotion.progress,
-      value: 1,
+      value: 0,
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (OrreryMotion.reduced(context) || widget.hidden || _to <= 0) {
+      _controller.value = 1;
+      _from = _to;
+      return;
+    }
+    _controller.forward(from: 0);
   }
 
   @override
@@ -441,16 +458,34 @@ class _OrreryAnimatedMoneyState extends State<OrreryAnimatedMoney>
   double _from = 0;
   double _to = 0;
 
+  bool _started = false;
+
   @override
   void initState() {
     super.initState();
-    _from = widget.valueMinor.toDouble();
-    _to = _from;
+    _from = 0;
+    _to = widget.valueMinor.toDouble();
     _controller = AnimationController(
       vsync: this,
       duration: OrreryMotion.balance,
-      value: 1,
+      value: 0,
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (!widget.animate ||
+        widget.hidden ||
+        widget.valueMinor == 0 ||
+        OrreryMotion.reduced(context)) {
+      _controller.value = 1;
+      _from = _to;
+      return;
+    }
+    _controller.forward(from: 0);
   }
 
   double get _current =>

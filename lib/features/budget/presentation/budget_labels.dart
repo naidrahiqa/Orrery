@@ -1,46 +1,48 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../design_system/tokens/orrery_colors.dart';
 
 IconData billIcon(String key) {
   switch (key) {
     case 'home':
-      return Icons.home_rounded;
+      return OrrerySymbols.home_rounded;
     case 'wifi':
-      return Icons.wifi_rounded;
+      return OrrerySymbols.wifi_rounded;
     case 'zap':
-      return Icons.bolt_rounded;
+      return OrrerySymbols.bolt_rounded;
     case 'phone':
-      return Icons.phone_android_rounded;
+      return OrrerySymbols.phone_android_rounded;
     case 'water':
-      return Icons.water_drop_rounded;
+      return OrrerySymbols.water_drop_rounded;
     case 'receipt':
     default:
-      return Icons.receipt_long_rounded;
+      return OrrerySymbols.receipt_long_rounded;
   }
 }
 
 IconData wishlistIcon(String key) {
   switch (key) {
     case 'footprints':
-      return Icons.directions_run_rounded;
+      return OrrerySymbols.directions_run_rounded;
     case 'headphones':
-      return Icons.headphones_rounded;
+      return OrrerySymbols.headphones_rounded;
     case 'shopping':
     default:
-      return Icons.shopping_bag_rounded;
+      return OrrerySymbols.shopping_bag_rounded;
   }
 }
 
 IconData focusIcon(String key) {
   switch (key) {
     case 'book':
-      return Icons.menu_book_rounded;
+      return OrrerySymbols.menu_book_rounded;
     case 'edit':
-      return Icons.edit_rounded;
+      return OrrerySymbols.edit_rounded;
     case 'timer':
     default:
-      return Icons.timer_rounded;
+      return OrrerySymbols.timer_rounded;
   }
 }
 

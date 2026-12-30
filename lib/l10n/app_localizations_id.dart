@@ -13,6 +13,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get appName => 'Orrery';
 
   @override
+  String get homeAllCaughtUp => 'Semua sudah beres.';
+
+  @override
+  String get homeNotifications => 'Notifikasi';
+
+  @override
   String get navHome => 'Beranda';
 
   @override
@@ -359,12 +365,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get agendaSummaryTitle => 'Ringkasan hari ini';
 
   @override
+  String get agendaAllDone => 'Semua beres hari ini';
+
+  @override
+  String agendaRemainingMany(int count) {
+    return 'Tersisa $count kegiatan';
+  }
+
+  @override
+  String get agendaRemainingOne => 'Tersisa satu kegiatan';
+
+  @override
   String agendaProgressCount(int done, int total) {
     return '$done dari $total selesai';
   }
 
   @override
-  String get agendaStart => 'Mulai';
+  String get agendaStart => 'Mulai fokus';
 
   @override
   String get agendaPause => 'Tunda dulu';
@@ -421,6 +438,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get agendaStageCancelled => 'Dibatalkan';
+
+  @override
+  String get agendaCategoryPersonal => 'Pribadi';
+
+  @override
+  String get agendaCategoryWork => 'Kerja';
 
   @override
   String get agendaModeNew => 'Catat pengeluaran aktual';
@@ -769,6 +792,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get oriTodayTitle => 'Hari ini';
 
   @override
+  String get oriScheduleDinner => 'Atur makan malam';
+
+  @override
   String get oriGreeting => 'Halo, aku Ori.';
 
   @override
@@ -780,16 +806,25 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get oriPhaseNote =>
-      'Percakapan AI cloud tersambung pada tahap berikutnya. Wawasan di bawah dihitung langsung dari data di perangkatmu.';
+      'AI cloud bersifat opsional — tambahkan API key provider gratis di pengaturan Ori. Tanpa key, wawasan tetap dihitung di perangkat ini.';
 
   @override
-  String get oriSuggestionBudget => 'Berapa sisa anggaran hari ini?';
+  String get oriSuggestionBudget => 'Sisa anggaran';
 
   @override
-  String get oriSuggestionSpending => 'Ke mana uangku pergi bulan ini?';
+  String get oriSuggestionSpending => 'Pengeluaran';
 
   @override
-  String get oriSuggestionAgenda => 'Apa agenda berikutnya?';
+  String get oriSuggestionAgenda => 'Agenda berikutnya';
+
+  @override
+  String get oriPromptAgenda => 'Apa agenda berikutnya?';
+
+  @override
+  String get oriPromptSpending => 'Ke mana uang saya bulan ini?';
+
+  @override
+  String get oriPromptBudget => 'Berapa sisa anggaran hari ini?';
 
   @override
   String get oriAskHint => 'Tanya Ori…';
@@ -2093,4 +2128,172 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get focusInterruptedTitle => 'Sesi terhenti';
+
+  @override
+  String get profileEdit => 'Edit profil';
+
+  @override
+  String get profilePhoto => 'Foto profil';
+
+  @override
+  String get profilePhotoHint =>
+      'Pilih avatar preset atau ambil foto dari galeri. Foto tetap di perangkat ini.';
+
+  @override
+  String get profilePhotoGallery => 'Pilih dari galeri';
+
+  @override
+  String get profilePhotoPresets => 'Avatar preset';
+
+  @override
+  String get profilePhotoRemove => 'Hapus foto';
+
+  @override
+  String get profilePhotoPickFailed => 'Gagal membuka galeri. Coba lagi.';
+
+  @override
+  String profilePresetLabel(int number) {
+    return 'Avatar preset $number';
+  }
+
+  @override
+  String get profileName => 'Nama tampilan';
+
+  @override
+  String get profileNameHint => 'Nama sapaan Ori';
+
+  @override
+  String get profileNameSave => 'Simpan nama';
+
+  @override
+  String get profileNameSaved => 'Nama diperbarui.';
+
+  @override
+  String get profileDemo => 'Profil contoh';
+
+  @override
+  String get profileLocal => 'Profil lokal';
+
+  @override
+  String get profileNone => 'Belum ada profil';
+
+  @override
+  String get profileLocalNote => 'Akun lokal. Data tetap di perangkat ini.';
+
+  @override
+  String get sectionInfo => 'Kurs & libur';
+
+  @override
+  String get homeWidgetsManage => 'Atur widget';
+
+  @override
+  String get homeWidgetsVisibility =>
+      'Tampilkan atau sembunyikan widget beranda';
+
+  @override
+  String get homeWidgetHide => 'Sembunyikan widget';
+
+  @override
+  String get homeWidgetShow => 'Tampilkan widget';
+
+  @override
+  String get homeWidgetsAllHidden => 'Semua widget beranda disembunyikan.';
+
+  @override
+  String get infoTitle => 'Kurs & libur';
+
+  @override
+  String get infoRatesTitle => 'Kurs valas';
+
+  @override
+  String get infoNextHoliday => 'Libur berikutnya';
+
+  @override
+  String get infoEmpty => 'Muat kurs gratis dan hari libur nasional Indonesia.';
+
+  @override
+  String get infoLoad => 'Muat data';
+
+  @override
+  String get infoRefresh => 'Muat ulang';
+
+  @override
+  String get infoLoading => 'Memuat…';
+
+  @override
+  String get infoError => 'Gagal memuat data. Periksa koneksi.';
+
+  @override
+  String infoUpdated(String time) {
+    return 'Diperbarui $time';
+  }
+
+  @override
+  String infoRate(String code, String amount) {
+    return '1 $code = $amount';
+  }
+
+  @override
+  String infoHolidayOn(String date, String name) {
+    return '$date · $name';
+  }
+
+  @override
+  String get infoNoHoliday => 'Belum ada libur berikutnya.';
+
+  @override
+  String get infoNoRates => 'Kurs belum tersedia.';
+
+  @override
+  String get oriSettings => 'Pengaturan AI Ori';
+
+  @override
+  String get oriAiMode => 'Mode AI';
+
+  @override
+  String get oriAiLocal => 'Lokal saja · tanpa jaringan';
+
+  @override
+  String get oriAiGroq => 'Groq (API key gratis)';
+
+  @override
+  String get oriAiGemini => 'Google Gemini (API key gratis)';
+
+  @override
+  String get oriAiOpenRouter => 'OpenRouter (model gratis)';
+
+  @override
+  String get oriAiApiKey => 'API key';
+
+  @override
+  String get oriAiApiKeyHint => 'Hanya disimpan di perangkat ini';
+
+  @override
+  String get oriAiModel => 'Model';
+
+  @override
+  String get oriAiModelHint => 'Kosongkan untuk bawaan';
+
+  @override
+  String get oriAiSave => 'Simpan pengaturan AI';
+
+  @override
+  String get oriAiNote =>
+      'AI cloud mengirim pertanyaan dan ringkasan ledger minimal ke provider pilihanmu. Mode privasi menyamarkan nominal. Key tetap di perangkat ini kecuali saat memanggil provider tersebut.';
+
+  @override
+  String oriCloudMode(String provider) {
+    return 'AI cloud · $provider';
+  }
+
+  @override
+  String get oriThinking => 'Ori sedang berpikir…';
+
+  @override
+  String get oriCloudError =>
+      'AI cloud tidak bisa dihubungi — menampilkan jawaban lokal.';
+
+  @override
+  String get oriCloudMissingKey =>
+      'Tambah API key gratis di pengaturan Ori untuk memakai AI cloud.';
 }

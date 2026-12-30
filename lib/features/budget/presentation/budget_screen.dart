@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
@@ -141,7 +143,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
             if (budget == null)
               OrreryEmptyState(
                 key: const Key('budget-empty'),
-                icon: Icons.account_balance_wallet_rounded,
+                icon: OrrerySymbols.account_balance_wallet_rounded,
                 title: l10n.budgetEmptyTitle,
                 body: l10n.budgetEmptyBody,
                 actionLabel: l10n.budgetCreateAction,
@@ -162,7 +164,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                   OrreryPill(
                     key: const Key('budget-edit-categories'),
                     label: l10n.budgetEditAction,
-                    icon: Icons.edit_rounded,
+                    icon: OrrerySymbols.edit_rounded,
                     background: colors.tint,
                     foreground: colors.brand,
                     onTap: () => unawaited(_openEditor(snapshot, month)),
@@ -228,7 +230,7 @@ class _BudgetMonthSwitcher extends StatelessWidget {
       children: <Widget>[
         OrreryIconButton(
           key: const Key('budget-prev-month'),
-          icon: Icons.chevron_left_rounded,
+          icon: OrrerySymbols.chevron_left_rounded,
           label: l10n.budgetMonthPrev,
           background: colors.surface,
           onTap: onPrev,
@@ -244,7 +246,7 @@ class _BudgetMonthSwitcher extends StatelessWidget {
         ),
         OrreryIconButton(
           key: const Key('budget-next-month'),
-          icon: Icons.chevron_right_rounded,
+          icon: OrrerySymbols.chevron_right_rounded,
           label: l10n.budgetMonthNext,
           background: colors.surface,
           onTap: onNext,
@@ -276,7 +278,7 @@ class _EmptyBudgetSummary extends StatelessWidget {
       child: Row(
         children: <Widget>[
           PlanIconBadge(
-            icon: Icons.savings_rounded,
+            icon: OrrerySymbols.savings_rounded,
             background: colors.tint,
             foreground: colors.brand,
           ),
@@ -488,13 +490,13 @@ class _BudgetLinks extends StatelessWidget {
     final bool stacked = planStackedLayout(context);
     final Widget bills = _BudgetLinkCard(
       key: const Key('budget-open-bills'),
-      icon: Icons.receipt_long_rounded,
+      icon: OrrerySymbols.receipt_long_rounded,
       label: l10n.budgetViewBills,
       onTap: onBills,
     );
     final Widget wishlist = _BudgetLinkCard(
       key: const Key('budget-open-wishlist'),
-      icon: Icons.favorite_rounded,
+      icon: OrrerySymbols.favorite_rounded,
       label: l10n.budgetViewWishlist,
       onTap: onWishlist,
     );
@@ -551,7 +553,11 @@ class _BudgetLinkCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 4),
-          Icon(Icons.chevron_right_rounded, color: colors.muted, size: 20),
+          Icon(
+            OrrerySymbols.chevron_right_rounded,
+            color: colors.muted,
+            size: 20,
+          ),
         ],
       ),
     );
@@ -904,7 +910,7 @@ class _BudgetEditorDialogState extends State<_BudgetEditorDialog> {
     final bool editing = widget.existing != null;
     return OrreryDialog(
       title: editing ? l10n.budgetEditorTitleEdit : l10n.budgetEditorTitleNew,
-      icon: Icons.savings_rounded,
+      icon: OrrerySymbols.savings_rounded,
       actions: <Widget>[
         if (editing)
           OrreryGhostButton(

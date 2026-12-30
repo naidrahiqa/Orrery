@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">Orrery</string>
+    <string name="widget_description">Wallet balance, today’s budget, and agenda progress</string>
+    <string name="widget_total_label">Wallet balance</string>
+    <string name="widget_available_label">Available today</string>
+    <string name="widget_agenda_label">Agenda progress</string>
+    <string name="widget_empty">Open Orrery to sync</string>
+</resources>

@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
@@ -233,7 +235,7 @@ class BillsScreen extends ConsumerWidget {
             if (active.isEmpty)
               OrreryEmptyState(
                 key: const Key('bills-empty'),
-                icon: Icons.receipt_long_rounded,
+                icon: OrrerySymbols.receipt_long_rounded,
                 title: l10n.billsEmptyTitle,
                 body: l10n.billsEmptyBody,
                 actionLabel: l10n.billsAddAction,
@@ -364,7 +366,7 @@ class _BillCard extends StatelessWidget {
             label: l10n.billsPaidBadge,
             background: colors.mint,
             foreground: colors.good,
-            icon: Icons.check_circle_rounded,
+            icon: OrrerySymbols.check_circle_rounded,
           )
         : overdue
         ? OrreryBadge(
@@ -416,7 +418,7 @@ class _BillCard extends StatelessWidget {
                       Row(
                         children: <Widget>[
                           Icon(
-                            Icons.notifications_active_rounded,
+                            OrrerySymbols.notifications_active_rounded,
                             size: 14,
                             color: colors.brand,
                           ),
@@ -460,7 +462,7 @@ class _BillCard extends StatelessWidget {
               child: OrreryPill(
                 key: ValueKey<String>('bill-pay-${bill.id}'),
                 label: l10n.billsPayAction,
-                icon: Icons.check_circle_rounded,
+                icon: OrrerySymbols.check_circle_rounded,
                 background: colors.tint,
                 foreground: colors.brand,
                 onTap: onPay,
@@ -471,7 +473,7 @@ class _BillCard extends StatelessWidget {
               const Spacer(),
               OrreryIconButton(
                 key: ValueKey<String>('bill-edit-${bill.id}'),
-                icon: Icons.edit_rounded,
+                icon: OrrerySymbols.edit_rounded,
                 label: l10n.billsEditAction,
                 size: 42,
                 iconSize: 20,
@@ -482,7 +484,7 @@ class _BillCard extends StatelessWidget {
               const SizedBox(width: 8),
               OrreryIconButton(
                 key: ValueKey<String>('bill-delete-${bill.id}'),
-                icon: Icons.delete_outline_rounded,
+                icon: OrrerySymbols.delete_outline_rounded,
                 label: l10n.actionDelete,
                 size: 42,
                 iconSize: 20,
@@ -655,7 +657,7 @@ class _BillDialogState extends State<_BillDialog> {
     final List<int> reminders = <int>[0, 1, 2, 3, 7];
     return OrreryDialog(
       title: editing ? l10n.billsEditTitle : l10n.billsAddTitle,
-      icon: Icons.receipt_long_rounded,
+      icon: OrrerySymbols.receipt_long_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -873,7 +875,7 @@ class _BillPaymentDialogState extends State<_BillPaymentDialog> {
     final int overAmount = nextPaid - widget.budgetLimitMinor;
     return OrreryDialog(
       title: l10n.billsPayConfirmTitle,
-      icon: Icons.check_circle_rounded,
+      icon: OrrerySymbols.check_circle_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -940,7 +942,7 @@ class _BillPaymentDialogState extends State<_BillPaymentDialog> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Icon(
-                    Icons.warning_amber_rounded,
+                    OrrerySymbols.warning_amber_rounded,
                     size: 18,
                     color: colors.bad,
                   ),

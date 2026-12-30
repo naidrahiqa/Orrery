@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../../ledger/domain/ledger_math.dart';
 import '../domain/planning_math.dart';
@@ -25,18 +27,18 @@ String investmentTypeLabel(AppLocalizations l10n, String type) {
 IconData investmentTypeIcon(String type) {
   switch (type) {
     case investmentTypeStock:
-      return Icons.show_chart_rounded;
+      return OrrerySymbols.show_chart_rounded;
     case investmentTypeFund:
-      return Icons.pie_chart_rounded;
+      return OrrerySymbols.pie_chart_rounded;
     case investmentTypeBond:
-      return Icons.account_balance_rounded;
+      return OrrerySymbols.account_balance_rounded;
     case investmentTypeGold:
-      return Icons.workspace_premium_rounded;
+      return OrrerySymbols.workspace_premium_rounded;
     case investmentTypeCrypto:
-      return Icons.currency_bitcoin_rounded;
+      return OrrerySymbols.currency_bitcoin_rounded;
     case investmentTypeOther:
     default:
-      return Icons.savings_rounded;
+      return OrrerySymbols.savings_rounded;
   }
 }
 

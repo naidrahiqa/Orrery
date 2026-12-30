@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_elevation.dart';
@@ -179,7 +181,7 @@ class DebtsScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             if (debts.isEmpty)
               OrreryEmptyState(
-                icon: Icons.handshake_rounded,
+                icon: OrrerySymbols.handshake_rounded,
                 title: l10n.debtsEmptyTitle,
                 body: l10n.debtsEmptyBody,
                 actionLabel: l10n.debtsAddTitle,
@@ -280,8 +282,8 @@ class _DebtCard extends StatelessWidget {
             children: <Widget>[
               PlanIconBadge(
                 icon: payable
-                    ? Icons.credit_card_rounded
-                    : Icons.handshake_rounded,
+                    ? OrrerySymbols.credit_card_rounded
+                    : OrrerySymbols.handshake_rounded,
                 background: soft,
                 foreground: accent,
               ),
@@ -386,7 +388,7 @@ class _DebtCard extends StatelessWidget {
                     child: OrreryPill(
                       key: ValueKey<String>('debt-pay-${debt.id}'),
                       label: l10n.debtsRecordPayment,
-                      icon: Icons.payments_rounded,
+                      icon: OrrerySymbols.payments_rounded,
                       background: colors.tint,
                       foreground: colors.brand,
                       onTap: onPay,
@@ -397,7 +399,7 @@ class _DebtCard extends StatelessWidget {
                 const Spacer(),
               OrreryIconButton(
                 key: ValueKey<String>('debt-delete-${debt.id}'),
-                icon: Icons.delete_outline_rounded,
+                icon: OrrerySymbols.delete_outline_rounded,
                 label: l10n.actionDelete,
                 size: 42,
                 iconSize: 20,
@@ -494,7 +496,7 @@ class _DebtDialogState extends State<_DebtDialog> {
     final OrreryColors colors = context.colors;
     return OrreryDialog(
       title: l10n.debtsAddTitle,
-      icon: Icons.handshake_rounded,
+      icon: OrrerySymbols.handshake_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -693,7 +695,7 @@ class _DebtPaymentDialogState extends State<_DebtPaymentDialog> {
     };
     return OrreryDialog(
       title: l10n.debtsPaymentTitle(localizedSeedText(l10n, widget.debt.name)),
-      icon: Icons.payments_rounded,
+      icon: OrrerySymbols.payments_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,

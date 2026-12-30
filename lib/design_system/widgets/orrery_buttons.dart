@@ -105,10 +105,9 @@ class _ButtonShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final OrreryColors colors = context.colors;
     return AnimatedContainer(
       duration: OrreryMotion.of(context, OrreryMotion.fast),
-      constraints: const BoxConstraints(minHeight: 54),
+      constraints: const BoxConstraints(minHeight: 56),
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,
         vertical: 14,
@@ -116,15 +115,7 @@ class _ButtonShell extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: OrreryRadius.pillShape,
-        boxShadow: elevated && enabled
-            ? <BoxShadow>[
-                BoxShadow(
-                  color: colors.shadow,
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ]
-            : null,
+        boxShadow: null,
       ),
       child: Row(
         mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,

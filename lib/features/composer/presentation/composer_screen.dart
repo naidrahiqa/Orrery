@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
@@ -260,7 +262,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
       barrierColor: context.colors.scrim,
       builder: (BuildContext dialogContext) => OrreryDialog(
         title: l10n.composerDuplicateTitle,
-        icon: Icons.content_copy_rounded,
+        icon: OrrerySymbols.content_copy_rounded,
         actions: <Widget>[
           OrreryGhostButton(
             label: l10n.actionCancel,
@@ -458,7 +460,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           OrreryIconButton(
-            icon: Icons.close_rounded,
+            icon: OrrerySymbols.close_rounded,
             label: l10n.actionBack,
             onTap: _saving ? null : () => context.pop(),
             enabled: !_saving,
@@ -564,7 +566,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 440),
                           child: OrreryEmptyState(
-                            icon: Icons.account_balance_wallet_rounded,
+                            icon: OrrerySymbols.account_balance_wallet_rounded,
                             title: l10n.composerNoWalletTitle,
                             body: l10n.composerNoWalletBody,
                             actionLabel: l10n.composerGoToFinance,
@@ -615,7 +617,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                         label: _isIncome
                             ? l10n.composerSaveIncome
                             : l10n.composerSaveExpense,
-                        icon: Icons.check_rounded,
+                        icon: OrrerySymbols.check_rounded,
                         busy: _saving,
                         onPressed: _saving
                             ? null
@@ -679,7 +681,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                                           CrossAxisAlignment.start,
                                       children: <Widget>[
                                         Icon(
-                                          Icons.error_outline_rounded,
+                                          OrrerySymbols.error_outline_rounded,
                                           size: 18,
                                           color: colors.bad,
                                         ),
@@ -733,8 +735,8 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                                               l10n,
                                               selectedWallet.name,
                                             ),
-                                      icon:
-                                          Icons.account_balance_wallet_rounded,
+                                      icon: OrrerySymbols
+                                          .account_balance_wallet_rounded,
                                       background: _walletError != null
                                           ? colors.badSoft
                                           : colors.soft,
@@ -754,7 +756,8 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                                         selectedDate,
                                         languageCode,
                                       ),
-                                      icon: Icons.calendar_today_rounded,
+                                      icon:
+                                          OrrerySymbols.calendar_today_rounded,
                                       onTap: () =>
                                           _pickDate(context, selectedDate, now),
                                       semanticLabel:
@@ -813,7 +816,7 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                                           child: Row(
                                             children: <Widget>[
                                               Icon(
-                                                Icons.notes_rounded,
+                                                OrrerySymbols.notes_rounded,
                                                 size: 20,
                                                 color: colors.brand,
                                               ),
@@ -829,8 +832,10 @@ class _ComposerScreenState extends ConsumerState<ComposerScreen> {
                                               ),
                                               Icon(
                                                 _detailsOpen
-                                                    ? Icons.expand_less_rounded
-                                                    : Icons.expand_more_rounded,
+                                                    ? OrrerySymbols
+                                                          .expand_less_rounded
+                                                    : OrrerySymbols
+                                                          .expand_more_rounded,
                                                 color: colors.muted,
                                               ),
                                             ],

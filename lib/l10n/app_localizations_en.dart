@@ -13,6 +13,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Orrery';
 
   @override
+  String get homeAllCaughtUp => 'You’re all caught up.';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
   String get navHome => 'Home';
 
   @override
@@ -359,12 +365,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agendaSummaryTitle => 'Today’s summary';
 
   @override
+  String get agendaAllDone => 'All done for today';
+
+  @override
+  String agendaRemainingMany(int count) {
+    return '$count activities left';
+  }
+
+  @override
+  String get agendaRemainingOne => 'One activity left';
+
+  @override
   String agendaProgressCount(int done, int total) {
     return '$done of $total done';
   }
 
   @override
-  String get agendaStart => 'Start';
+  String get agendaStart => 'Start focus';
 
   @override
   String get agendaPause => 'Pause';
@@ -421,6 +438,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agendaStageCancelled => 'Cancelled';
+
+  @override
+  String get agendaCategoryPersonal => 'Personal';
+
+  @override
+  String get agendaCategoryWork => 'Work';
 
   @override
   String get agendaModeNew => 'Record actual spending';
@@ -644,7 +667,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeShortcutStatistics => 'Statistics';
 
   @override
-  String get financeShortcutInvestments => 'Investments';
+  String get financeShortcutInvestments => 'Investment';
 
   @override
   String get financeWallets => 'Wallets';
@@ -767,6 +790,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get oriTodayTitle => 'Today';
 
   @override
+  String get oriScheduleDinner => 'Schedule dinner';
+
+  @override
   String get oriGreeting => 'Hi, I’m Ori.';
 
   @override
@@ -778,16 +804,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oriPhaseNote =>
-      'Cloud conversations connect in a later phase. The insights below are calculated directly from the data on this device.';
+      'Cloud AI is optional — add a free provider key in Ori settings. Without a key, insights stay calculated on this device.';
 
   @override
-  String get oriSuggestionBudget => 'How much budget is left today?';
+  String get oriSuggestionBudget => 'Budget left';
 
   @override
-  String get oriSuggestionSpending => 'Where did my money go this month?';
+  String get oriSuggestionSpending => 'Monthly spending';
 
   @override
-  String get oriSuggestionAgenda => 'What’s my next agenda?';
+  String get oriSuggestionAgenda => 'Next agenda';
+
+  @override
+  String get oriPromptAgenda => 'What’s my next agenda?';
+
+  @override
+  String get oriPromptSpending => 'Where did my money go this month?';
+
+  @override
+  String get oriPromptBudget => 'What’s left in my budget?';
 
   @override
   String get oriAskHint => 'Ask Ori…';
@@ -2090,4 +2125,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get focusInterruptedTitle => 'Session interrupted';
+
+  @override
+  String get profileEdit => 'Edit profile';
+
+  @override
+  String get profilePhoto => 'Profile photo';
+
+  @override
+  String get profilePhotoHint =>
+      'Choose a preset avatar or pick a photo from your gallery. Photos stay on this device.';
+
+  @override
+  String get profilePhotoGallery => 'Choose from gallery';
+
+  @override
+  String get profilePhotoPresets => 'Preset avatars';
+
+  @override
+  String get profilePhotoRemove => 'Remove photo';
+
+  @override
+  String get profilePhotoPickFailed => 'Couldn’t open the gallery. Try again.';
+
+  @override
+  String profilePresetLabel(int number) {
+    return 'Avatar preset $number';
+  }
+
+  @override
+  String get profileName => 'Display name';
+
+  @override
+  String get profileNameHint => 'How Ori greets you';
+
+  @override
+  String get profileNameSave => 'Save name';
+
+  @override
+  String get profileNameSaved => 'Name updated.';
+
+  @override
+  String get profileDemo => 'Sample profile';
+
+  @override
+  String get profileLocal => 'Local profile';
+
+  @override
+  String get profileNone => 'No profile selected';
+
+  @override
+  String get profileLocalNote =>
+      'Local-first account. Data stays on this device.';
+
+  @override
+  String get sectionInfo => 'Rates & holidays';
+
+  @override
+  String get homeWidgetsManage => 'Manage widgets';
+
+  @override
+  String get homeWidgetsVisibility => 'Show or hide home widgets';
+
+  @override
+  String get homeWidgetHide => 'Hide widget';
+
+  @override
+  String get homeWidgetShow => 'Show widget';
+
+  @override
+  String get homeWidgetsAllHidden => 'All home widgets are hidden.';
+
+  @override
+  String get infoTitle => 'Rates & holidays';
+
+  @override
+  String get infoRatesTitle => 'Exchange rates';
+
+  @override
+  String get infoNextHoliday => 'Next holiday';
+
+  @override
+  String get infoEmpty =>
+      'Load free exchange rates and Indonesian public holidays.';
+
+  @override
+  String get infoLoad => 'Load data';
+
+  @override
+  String get infoRefresh => 'Refresh';
+
+  @override
+  String get infoLoading => 'Loading…';
+
+  @override
+  String get infoError => 'Couldn’t load data. Check your connection.';
+
+  @override
+  String infoUpdated(String time) {
+    return 'Updated $time';
+  }
+
+  @override
+  String infoRate(String code, String amount) {
+    return '1 $code = $amount';
+  }
+
+  @override
+  String infoHolidayOn(String date, String name) {
+    return '$date · $name';
+  }
+
+  @override
+  String get infoNoHoliday => 'No upcoming holiday found.';
+
+  @override
+  String get infoNoRates => 'No rates available.';
+
+  @override
+  String get oriSettings => 'Ori AI settings';
+
+  @override
+  String get oriAiMode => 'AI mode';
+
+  @override
+  String get oriAiLocal => 'Local only · no network';
+
+  @override
+  String get oriAiGroq => 'Groq (free API key)';
+
+  @override
+  String get oriAiGemini => 'Google Gemini (free API key)';
+
+  @override
+  String get oriAiOpenRouter => 'OpenRouter (free models)';
+
+  @override
+  String get oriAiApiKey => 'API key';
+
+  @override
+  String get oriAiApiKeyHint => 'Stored on this device only';
+
+  @override
+  String get oriAiModel => 'Model';
+
+  @override
+  String get oriAiModelHint => 'Leave blank for default';
+
+  @override
+  String get oriAiSave => 'Save AI settings';
+
+  @override
+  String get oriAiNote =>
+      'Cloud AI sends your question and a minimal ledger summary to the provider you choose. Privacy mode masks amounts. Your key stays on this device except when calling that provider.';
+
+  @override
+  String oriCloudMode(String provider) {
+    return 'Cloud AI · $provider';
+  }
+
+  @override
+  String get oriThinking => 'Ori is thinking…';
+
+  @override
+  String get oriCloudError =>
+      'Cloud AI couldn’t be reached — showing the local answer.';
+
+  @override
+  String get oriCloudMissingKey =>
+      'Add a free API key in Ori settings to use cloud AI.';
 }

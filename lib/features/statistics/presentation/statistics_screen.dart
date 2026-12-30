@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
@@ -11,6 +13,7 @@ import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
+import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../appearance/application/appearance_controller.dart';
@@ -67,7 +70,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                     children: <Widget>[
                       OrreryIconButton(
                         key: const Key('statistics-back'),
-                        icon: Icons.arrow_back_rounded,
+                        icon: OrrerySymbols.arrow_back_rounded,
                         label: l10n.actionBack,
                         background: colors.surface,
                         onTap: () {
@@ -168,158 +171,192 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                           safeBottom + 28,
                         ),
                         children: <Widget>[
-                          _MonthSwitcher(
-                            month: _month,
-                            languageCode: languageCode,
-                            l10n: l10n,
-                            onPrev: () => _shiftMonth(-1),
-                            onNext: () => _shiftMonth(1),
-                          ),
-                          const SizedBox(height: 20),
-                          _SummaryCard(
-                            l10n: l10n,
-                            languageCode: languageCode,
-                            privacy: privacy,
-                            netMinor: netMinor,
-                            incomeMinor: totals.incomeMinor,
-                            expenseMinor: totals.expenseMinor,
-                            transactionCount: transactionCount,
-                          ),
-                          const SizedBox(height: 22),
-                          OrreryCard(
-                            borderRadius: BorderRadius.circular(28),
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: <Widget>[
-                                Semantics(
-                                  header: true,
-                                  child: Text(
-                                    l10n.statisticsByCategory,
-                                    style: OrreryTypography.sectionTitle(
-                                      colors.ink,
-                                    ).copyWith(fontSize: 24),
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                if (categories.isEmpty)
-                                  Text(
-                                    l10n.statisticsByCategoryEmpty,
-                                    style: OrreryTypography.bodySmall(
-                                      colors.muted,
-                                    ),
-                                  )
-                                else
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: <Widget>[
-                                      for (final MapEntry<String, int> item
-                                          in categories.entries)
-                                        Padding(
-                                          key: ValueKey<String>(
-                                            'statistics-category-${item.key}',
-                                          ),
-                                          padding: const EdgeInsets.only(
-                                            bottom: 12,
-                                          ),
-                                          child: _CategoryRow(
-                                            categoryKey: item.key,
-                                            amountMinor: item.value,
-                                            maxMinor: maxCategory,
-                                            languageCode: languageCode,
-                                            privacy: privacy,
-                                            l10n: l10n,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                              ],
+                          StaggeredEntrance(
+                            index: 0,
+                            offset: 8,
+                            child: _MonthSwitcher(
+                              month: _month,
+                              languageCode: languageCode,
+                              l10n: l10n,
+                              onPrev: () => _shiftMonth(-1),
+                              onNext: () => _shiftMonth(1),
                             ),
                           ),
-                          const SizedBox(height: 14),
-                          OrreryCard(
-                            borderRadius: BorderRadius.circular(28),
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: <Widget>[
-                                Semantics(
-                                  header: true,
-                                  child: Text(
-                                    l10n.statisticsDaily,
-                                    style: OrreryTypography.sectionTitle(
-                                      colors.ink,
-                                    ).copyWith(fontSize: 24),
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                if (totals.expenseMinor == 0)
-                                  Text(
-                                    l10n.statisticsDailyEmpty,
-                                    style: OrreryTypography.bodySmall(
-                                      colors.muted,
-                                    ),
-                                  )
-                                else ...<Widget>[
-                                  _DailyBars(
-                                    daily: daily,
-                                    maxDaily: maxDaily,
-                                    privacy: privacy,
-                                    highlightDay: privacy ? 0 : peakDay,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  if (privacy)
-                                    Row(
-                                      children: <Widget>[
-                                        Icon(
-                                          Icons.lock_rounded,
-                                          size: 15,
-                                          color: colors.muted,
-                                        ),
-                                        const SizedBox(width: 6),
-                                        Flexible(
-                                          child: Text(
-                                            l10n.amountHidden,
-                                            style: OrreryTypography.labelSmall(
-                                              colors.muted,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    )
-                                  else ...<Widget>[
-                                    Text(
-                                      l10n.statisticsPeakDay(
-                                        formatShortDate(
-                                          DateTime(
-                                            _month.year,
-                                            _month.month,
-                                            peakDay,
-                                          ),
-                                          languageCode,
-                                        ),
-                                        Money.format(peakAmount, languageCode),
-                                      ),
-                                      style: OrreryTypography.bodySmall(
+                          const SizedBox(height: 20),
+                          StaggeredEntrance(
+                            index: 1,
+                            offset: 10,
+                            scaleFrom: 0.98,
+                            child: _SummaryCard(
+                              l10n: l10n,
+                              languageCode: languageCode,
+                              privacy: privacy,
+                              netMinor: netMinor,
+                              incomeMinor: totals.incomeMinor,
+                              expenseMinor: totals.expenseMinor,
+                              transactionCount: transactionCount,
+                            ),
+                          ),
+                          const SizedBox(height: 22),
+                          StaggeredEntrance(
+                            index: 2,
+                            offset: 12,
+                            scaleFrom: 0.98,
+                            child: OrreryCard(
+                              borderRadius: BorderRadius.circular(28),
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: <Widget>[
+                                  Semantics(
+                                    header: true,
+                                    child: Text(
+                                      l10n.statisticsByCategory,
+                                      style: OrreryTypography.sectionTitle(
                                         colors.ink,
-                                      ),
+                                      ).copyWith(fontSize: 24),
                                     ),
-                                    const SizedBox(height: 4),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  if (categories.isEmpty)
                                     Text(
-                                      l10n.statisticsAveragePerDay(
-                                        Money.format(
-                                          averageMinor,
-                                          languageCode,
-                                        ),
-                                      ),
+                                      l10n.statisticsByCategoryEmpty,
                                       style: OrreryTypography.bodySmall(
                                         colors.muted,
                                       ),
+                                    )
+                                  else
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: <Widget>[
+                                        for (
+                                          int ci = 0;
+                                          ci < categories.entries.length;
+                                          ci++
+                                        )
+                                          StaggeredEntrance(
+                                            key: ValueKey<String>(
+                                              'statistics-category-${categories.entries.elementAt(ci).key}',
+                                            ),
+                                            index: ci + 1,
+                                            offset: 8,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                bottom: 12,
+                                              ),
+                                              child: _CategoryRow(
+                                                categoryKey: categories.entries
+                                                    .elementAt(ci)
+                                                    .key,
+                                                amountMinor: categories.entries
+                                                    .elementAt(ci)
+                                                    .value,
+                                                maxMinor: maxCategory,
+                                                languageCode: languageCode,
+                                                privacy: privacy,
+                                                l10n: l10n,
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          StaggeredEntrance(
+                            index: 3,
+                            offset: 12,
+                            scaleFrom: 0.98,
+                            child: OrreryCard(
+                              borderRadius: BorderRadius.circular(28),
+                              padding: const EdgeInsets.all(20),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: <Widget>[
+                                  Semantics(
+                                    header: true,
+                                    child: Text(
+                                      l10n.statisticsDaily,
+                                      style: OrreryTypography.sectionTitle(
+                                        colors.ink,
+                                      ).copyWith(fontSize: 24),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  if (totals.expenseMinor == 0)
+                                    Text(
+                                      l10n.statisticsDailyEmpty,
+                                      style: OrreryTypography.bodySmall(
+                                        colors.muted,
+                                      ),
+                                    )
+                                  else ...<Widget>[
+                                    _DailyBars(
+                                      daily: daily,
+                                      maxDaily: maxDaily,
+                                      privacy: privacy,
+                                      highlightDay: privacy ? 0 : peakDay,
+                                    ),
+                                    const SizedBox(height: 10),
+                                    if (privacy)
+                                      Row(
+                                        children: <Widget>[
+                                          Icon(
+                                            OrrerySymbols.lock_rounded,
+                                            size: 15,
+                                            color: colors.muted,
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Flexible(
+                                            child: Text(
+                                              l10n.amountHidden,
+                                              style:
+                                                  OrreryTypography.labelSmall(
+                                                    colors.muted,
+                                                  ),
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                    else ...<Widget>[
+                                      Text(
+                                        l10n.statisticsPeakDay(
+                                          formatShortDate(
+                                            DateTime(
+                                              _month.year,
+                                              _month.month,
+                                              peakDay,
+                                            ),
+                                            languageCode,
+                                          ),
+                                          Money.format(
+                                            peakAmount,
+                                            languageCode,
+                                          ),
+                                        ),
+                                        style: OrreryTypography.bodySmall(
+                                          colors.ink,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        l10n.statisticsAveragePerDay(
+                                          Money.format(
+                                            averageMinor,
+                                            languageCode,
+                                          ),
+                                        ),
+                                        style: OrreryTypography.bodySmall(
+                                          colors.muted,
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                 ],
-                              ],
+                              ),
                             ),
                           ),
                           if (factor > 1.6) const SizedBox(height: 8),
@@ -371,7 +408,7 @@ class _MonthSwitcher extends StatelessWidget {
               width: 52,
               height: 54,
               child: Icon(
-                Icons.chevron_left_rounded,
+                OrrerySymbols.chevron_left_rounded,
                 size: 24,
                 color: colors.muted,
               ),
@@ -395,7 +432,7 @@ class _MonthSwitcher extends StatelessWidget {
               width: 52,
               height: 54,
               child: Icon(
-                Icons.chevron_right_rounded,
+                OrrerySymbols.chevron_right_rounded,
                 size: 24,
                 color: colors.muted,
               ),
@@ -579,12 +616,27 @@ class _DailyBars extends StatelessWidget {
                     Expanded(
                       child: Align(
                         alignment: Alignment.bottomCenter,
-                        child: FractionallySizedBox(
-                          heightFactor: privacy
-                              ? (i.isEven ? 0.42 : 0.28)
-                              : (maxDaily <= 0 || daily[i] <= 0
-                                    ? 0.03
-                                    : (daily[i] / maxDaily).clamp(0.06, 1.0)),
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween<double>(
+                            begin: 0,
+                            end: privacy
+                                ? (i.isEven ? 0.42 : 0.28)
+                                : (maxDaily <= 0 || daily[i] <= 0
+                                      ? 0.03
+                                      : (daily[i] / maxDaily).clamp(0.06, 1.0)),
+                          ),
+                          duration: OrreryMotion.of(
+                            context,
+                            OrreryMotion.chart,
+                          ),
+                          curve: Curves.easeOutCubic,
+                          builder:
+                              (BuildContext context, double t, Widget? child) {
+                                return FractionallySizedBox(
+                                  heightFactor: t,
+                                  child: child,
+                                );
+                              },
                           child: Container(
                             key: ValueKey<String>('statistics-day-${i + 1}'),
                             decoration: BoxDecoration(

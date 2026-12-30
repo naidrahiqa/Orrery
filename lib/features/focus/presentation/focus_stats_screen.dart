@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -147,25 +149,25 @@ class FocusStatsScreen extends ConsumerWidget {
                 final List<Widget> tiles = <Widget>[
                   _StatTile(
                     key: const Key('focus-stat-total'),
-                    icon: Icons.check_circle_rounded,
+                    icon: OrrerySymbols.check_circle_rounded,
                     label: l10n.focusStatTotal,
                     value: '${sessions.length}',
                   ),
                   _StatTile(
                     key: const Key('focus-stat-minutes'),
-                    icon: Icons.timer_rounded,
+                    icon: OrrerySymbols.timer_rounded,
                     label: l10n.focusStatMinutes,
                     value: l10n.focusMinutesCount(focusTotalMinutes(sessions)),
                   ),
                   _StatTile(
                     key: const Key('focus-stat-days'),
-                    icon: Icons.calendar_month_rounded,
+                    icon: OrrerySymbols.calendar_month_rounded,
                     label: l10n.focusStatDays,
                     value: '$activeDays',
                   ),
                   _StatTile(
                     key: const Key('focus-stat-average'),
-                    icon: Icons.show_chart_rounded,
+                    icon: OrrerySymbols.show_chart_rounded,
                     label: l10n.focusAverageLabel,
                     value: l10n.focusAverageValue(average),
                   ),
@@ -210,7 +212,7 @@ class FocusStatsScreen extends ConsumerWidget {
             OrreryPrimaryButton(
               key: const Key('focus-stats-start'),
               label: l10n.focusStartAction,
-              icon: Icons.play_arrow_rounded,
+              icon: OrrerySymbols.play_arrow_rounded,
               onPressed: () => context.push('/focus'),
             ),
           ],

@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
@@ -109,7 +111,7 @@ class _DailyBudgetDialogState extends State<_DailyBudgetDialog> {
     final int? previewMinor = _parsedMinor;
     return OrreryDialog(
       title: l10n.homeBudgetSetTitle,
-      icon: Icons.savings_rounded,
+      icon: OrrerySymbols.savings_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -237,7 +239,7 @@ class BudgetBreakdownSheet extends StatelessWidget {
           const SizedBox(height: 14),
           OrreryPrimaryButton(
             label: l10n.budgetEdit,
-            icon: Icons.edit_rounded,
+            icon: OrrerySymbols.edit_rounded,
             onPressed: () {
               Navigator.of(context).pop();
               onEdit();

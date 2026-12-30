@@ -908,6 +908,25 @@ class LedgerRepository {
     return id;
   }
 
+  /// Updates the local profile display name. Empty names are allowed so the
+  /// local profile can stay anonymous.
+  Future<void> updateProfileName(String name) async {
+    final String cleanName = name.trim();
+    if (cleanName.length > 40) {
+      throw const InvalidLedgerInputException('name too long');
+    }
+    final Profile? profile = await (_db.select(
+      _db.profiles,
+    )..limit(1)).getSingleOrNull();
+    if (profile == null) {
+      throw const NotFoundLedgerException('profile missing');
+    }
+    await (_db.update(_db.profiles)
+          ..where((Profiles t) => t.id.equals(profile.id)))
+        .write(ProfilesCompanion(name: Value<String>(cleanName)));
+    await _publish();
+  }
+
   Future<void> setDailyLimit(int limitMinor) async {
     if (limitMinor <= 0 || !Money.isValidMinor(limitMinor)) {
       throw const InvalidLedgerInputException('invalid daily limit');

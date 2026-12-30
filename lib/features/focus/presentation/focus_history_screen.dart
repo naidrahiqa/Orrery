@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -75,7 +77,7 @@ class FocusHistoryScreen extends ConsumerWidget {
             if (empty)
               OrreryEmptyState(
                 key: const Key('focus-history-empty'),
-                icon: Icons.history_rounded,
+                icon: OrrerySymbols.history_rounded,
                 title: l10n.focusHistoryEmptyTitle,
                 body: l10n.focusHistoryEmptyBody,
               )
@@ -117,7 +119,7 @@ class FocusHistoryScreen extends ConsumerWidget {
               child: OrreryPill(
                 key: const Key('focus-history-open-stats'),
                 label: l10n.focusSeeStats,
-                icon: Icons.insights_rounded,
+                icon: OrrerySymbols.insights_rounded,
                 background: context.colors.tint,
                 foreground: context.colors.brand,
                 onTap: () => context.push('/focus/stats'),
@@ -228,7 +230,7 @@ class _HistoryCard extends StatelessWidget {
           const SizedBox(width: 4),
           OrreryIconButton(
             key: ValueKey<String>('focus-history-delete-${session.id}'),
-            icon: Icons.delete_outline_rounded,
+            icon: OrrerySymbols.delete_outline_rounded,
             label: l10n.actionDelete,
             size: 40,
             iconSize: 19,

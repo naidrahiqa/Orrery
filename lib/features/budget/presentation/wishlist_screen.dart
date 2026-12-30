@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
@@ -142,7 +144,7 @@ class WishlistScreen extends ConsumerWidget {
               child: Row(
                 children: <Widget>[
                   PlanIconBadge(
-                    icon: Icons.savings_rounded,
+                    icon: OrrerySymbols.savings_rounded,
                     background: colors.surface,
                     foreground: colors.brand,
                   ),
@@ -172,7 +174,7 @@ class WishlistScreen extends ConsumerWidget {
             if (items.isEmpty)
               OrreryEmptyState(
                 key: const Key('wishlist-empty'),
-                icon: Icons.favorite_rounded,
+                icon: OrrerySymbols.favorite_rounded,
                 title: l10n.wishlistEmptyTitle,
                 body: l10n.wishlistEmptyBody,
                 actionLabel: l10n.wishlistAddTitle,
@@ -289,7 +291,7 @@ class _WishlistCard extends StatelessWidget {
                   child: OrreryPill(
                     key: ValueKey<String>('wishlist-simulate-${item.id}'),
                     label: l10n.wishlistSimulationTitle,
-                    icon: Icons.calculate_rounded,
+                    icon: OrrerySymbols.calculate_rounded,
                     background: colors.tint,
                     foreground: colors.brand,
                     onTap: onSimulate,
@@ -298,7 +300,7 @@ class _WishlistCard extends StatelessWidget {
               ),
               OrreryIconButton(
                 key: ValueKey<String>('wishlist-edit-${item.id}'),
-                icon: Icons.edit_rounded,
+                icon: OrrerySymbols.edit_rounded,
                 label: l10n.wishlistEditTitle,
                 size: 42,
                 iconSize: 20,
@@ -309,7 +311,7 @@ class _WishlistCard extends StatelessWidget {
               const SizedBox(width: 8),
               OrreryIconButton(
                 key: ValueKey<String>('wishlist-delete-${item.id}'),
-                icon: Icons.delete_outline_rounded,
+                icon: OrrerySymbols.delete_outline_rounded,
                 label: l10n.actionDelete,
                 size: 42,
                 iconSize: 20,
@@ -433,7 +435,7 @@ class _WishlistItemDialogState extends State<_WishlistItemDialog> {
     final bool editing = widget.item != null;
     return OrreryDialog(
       title: editing ? l10n.wishlistEditTitle : l10n.wishlistAddTitle,
-      icon: Icons.shopping_bag_rounded,
+      icon: OrrerySymbols.shopping_bag_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -576,7 +578,7 @@ class _WishlistSimulationDialogState extends State<_WishlistSimulationDialog> {
     final String name = localizedSeedText(l10n, widget.item.name);
     return OrreryDialog(
       title: l10n.wishlistSimulationTitle,
-      icon: Icons.calculate_rounded,
+      icon: OrrerySymbols.calculate_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           key: const Key('wishlist-later'),

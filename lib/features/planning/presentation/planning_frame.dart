@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
@@ -43,7 +45,7 @@ class PlanningScreenFrame extends ConsumerWidget {
       children: <Widget>[
         OrreryIconButton(
           key: backKey,
-          icon: Icons.arrow_back_rounded,
+          icon: OrrerySymbols.arrow_back_rounded,
           label: l10n.actionBack,
           background: colors.surface,
           onTap: () {
@@ -74,7 +76,7 @@ class PlanningScreenFrame extends ConsumerWidget {
         ? null
         : OrreryIconButton(
             key: addKey,
-            icon: Icons.add_rounded,
+            icon: OrrerySymbols.add_rounded,
             label: label,
             background: colors.surface,
             onTap: action,
@@ -163,7 +165,7 @@ Future<bool> showPlanDeleteConfirm(
       final AppLocalizations l10n = AppLocalizations.of(dialogContext);
       return OrreryDialog(
         title: l10n.planDeleteConfirmTitle(name),
-        icon: Icons.delete_outline_rounded,
+        icon: OrrerySymbols.delete_outline_rounded,
         actions: <Widget>[
           OrreryGhostButton(
             label: l10n.actionCancel,

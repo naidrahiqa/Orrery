@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/orrery_symbols.dart';
+
 import '../tokens/orrery_colors.dart';
 import '../tokens/orrery_typography.dart';
 import 'orrery_pressable.dart';
@@ -57,7 +59,7 @@ class OrreryKeypad extends StatelessWidget {
                             : () => onKey(rows[r][i]),
                         child: rows[r][i] == 'delete'
                             ? Icon(
-                                Icons.backspace_rounded,
+                                OrrerySymbols.backspace_rounded,
                                 size: 22,
                                 color: colors.ink,
                               )

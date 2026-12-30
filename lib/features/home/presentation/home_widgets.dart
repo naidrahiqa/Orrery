@@ -1,7 +1,10 @@
 import 'dart:math' as math;
+import 'dart:ui' show PathMetric, PathMetrics;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../design_system/icons/orrery_symbols.dart';
 
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
@@ -92,7 +95,11 @@ class BudgetHeroCard extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Icon(Icons.add_rounded, size: 18, color: colors.heroEnd),
+                    Icon(
+                      OrrerySymbols.add_rounded,
+                      size: 18,
+                      color: colors.heroEnd,
+                    ),
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
@@ -178,17 +185,18 @@ class BudgetHeroCard extends StatelessWidget {
                     ),
                     const SizedBox(width: 4),
                     OrreryPressable(
+                      key: const Key('home-privacy'),
                       onTap: onTogglePrivacy,
                       semanticLabel: privacy
                           ? l10n.privacyShow
                           : l10n.privacyHide,
                       child: Padding(
-                        padding: const EdgeInsets.all(4),
+                        padding: const EdgeInsets.all(6),
                         child: Icon(
                           privacy
-                              ? Icons.visibility_off_rounded
-                              : Icons.visibility_rounded,
-                          size: 19,
+                              ? OrrerySymbols.visibility_off_rounded
+                              : OrrerySymbols.visibility_rounded,
+                          size: 20,
                           color: colors.onHero.withValues(alpha: 0.88),
                         ),
                       ),
@@ -245,7 +253,7 @@ class BudgetHeroCard extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Icon(
-                        Icons.keyboard_arrow_down_rounded,
+                        OrrerySymbols.keyboard_arrow_down_rounded,
                         color: colors.heroMuted,
                         size: 20,
                       ),
@@ -373,12 +381,14 @@ class AgendaProgressCard extends StatelessWidget {
     required this.total,
     this.bento = false,
     this.onTap,
+    this.onReorder,
   });
 
   final int done;
   final int total;
   final bool bento;
   final VoidCallback? onTap;
+  final VoidCallback? onReorder;
 
   @override
   Widget build(BuildContext context) {
@@ -407,7 +417,26 @@ class AgendaProgressCard extends StatelessWidget {
                           .copyWith(fontSize: 18),
                     ),
                   ),
-                  Icon(Icons.north_east_rounded, size: 18, color: colors.good),
+                  if (onReorder != null)
+                    OrreryPressable(
+                      key: const Key('home-reorder'),
+                      onTap: onReorder,
+                      semanticLabel: l10n.homeReorder,
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Icon(
+                          OrrerySymbols.north_east_rounded,
+                          size: 19,
+                          color: colors.good,
+                        ),
+                      ),
+                    )
+                  else
+                    Icon(
+                      OrrerySymbols.north_east_rounded,
+                      size: 18,
+                      color: colors.good,
+                    ),
                 ],
               ),
               const Spacer(),
@@ -463,9 +492,10 @@ class AgendaProgressCard extends StatelessWidget {
 }
 
 class _SparklinePainter extends CustomPainter {
-  const _SparklinePainter({required this.color});
+  const _SparklinePainter({required this.color, this.progress = 1});
 
   final Color color;
+  final double progress;
 
   static const List<Offset> _points = <Offset>[
     Offset(0, 0.86),
@@ -499,12 +529,21 @@ class _SparklinePainter extends CustomPainter {
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(path, paint);
+    final double t = progress.clamp(0.0, 1.0);
+    if (t <= 0) return;
+    if (t >= 1) {
+      canvas.drawPath(path, paint);
+      return;
+    }
+    final PathMetrics metrics = path.computeMetrics();
+    for (final PathMetric metric in metrics) {
+      canvas.drawPath(metric.extractPath(0, metric.length * t), paint);
+    }
   }
 
   @override
   bool shouldRepaint(covariant _SparklinePainter oldDelegate) =>
-      oldDelegate.color != color;
+      oldDelegate.color != color || oldDelegate.progress != progress;
 }
 
 class WalletBalanceCard extends StatelessWidget {
@@ -567,7 +606,7 @@ class WalletBalanceCard extends StatelessWidget {
                     ),
                   ),
                   Icon(
-                    Icons.account_balance_wallet_outlined,
+                    OrrerySymbols.account_balance_wallet_rounded,
                     size: 18,
                     color: colors.brand,
                   ),
@@ -593,10 +632,18 @@ class WalletBalanceCard extends StatelessWidget {
               SizedBox(
                 height: 23,
                 width: double.infinity,
-                child: CustomPaint(
-                  painter: _SparklinePainter(
-                    color: privacy ? colors.muted : colors.brand,
-                  ),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0, end: 1),
+                  duration: OrreryMotion.of(context, OrreryMotion.chart),
+                  curve: Curves.easeOutCubic,
+                  builder: (BuildContext context, double t, Widget? child) {
+                    return CustomPaint(
+                      painter: _SparklinePainter(
+                        color: privacy ? colors.muted : colors.brand,
+                        progress: t,
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
@@ -620,7 +667,7 @@ class WalletBalanceCard extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(
-              Icons.account_balance_wallet_rounded,
+              OrrerySymbols.account_balance_wallet_rounded,
               color: colors.brand,
               size: 21,
             ),
@@ -652,13 +699,13 @@ class WalletBalanceCard extends StatelessWidget {
           if (walletCount == 0)
             OrreryPill(
               label: l10n.homeWalletAddPrompt,
-              icon: Icons.add_rounded,
+              icon: OrrerySymbols.add_rounded,
               background: colors.tint,
               foreground: colors.brand,
               onTap: onAddWallet,
             )
           else
-            Icon(Icons.chevron_right_rounded, color: colors.muted),
+            Icon(OrrerySymbols.chevron_right_rounded, color: colors.muted),
         ],
       ),
     );
@@ -686,7 +733,11 @@ class OriInsightCard extends StatelessWidget {
         ),
         child: Row(
           children: <Widget>[
-            Icon(Icons.auto_fix_high_rounded, size: 22, color: colors.brand),
+            Icon(
+              OrrerySymbols.wand_stars_rounded,
+              size: 22,
+              color: colors.brand,
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -699,7 +750,7 @@ class OriInsightCard extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Icon(
-              Icons.keyboard_arrow_down_rounded,
+              OrrerySymbols.keyboard_arrow_down_rounded,
               color: colors.brand,
               size: 20,
             ),
@@ -716,17 +767,19 @@ class HomeReorderSheet extends ConsumerWidget {
   static IconData _iconFor(HomeSection section) {
     switch (section) {
       case HomeSection.budget:
-        return Icons.savings_rounded;
+        return OrrerySymbols.savings_rounded;
       case HomeSection.agendaProgress:
-        return Icons.donut_large_rounded;
+        return OrrerySymbols.donut_large_rounded;
       case HomeSection.walletBalance:
-        return Icons.account_balance_wallet_rounded;
+        return OrrerySymbols.account_balance_wallet_rounded;
       case HomeSection.oriInsight:
-        return Icons.auto_awesome_rounded;
+        return OrrerySymbols.auto_awesome_rounded;
+      case HomeSection.info:
+        return OrrerySymbols.info_rounded;
       case HomeSection.todayAgenda:
-        return Icons.event_available_rounded;
+        return OrrerySymbols.event_available_rounded;
       case HomeSection.recentTransactions:
-        return Icons.receipt_long_rounded;
+        return OrrerySymbols.receipt_long_rounded;
     }
   }
 
@@ -740,6 +793,8 @@ class HomeReorderSheet extends ConsumerWidget {
         return l10n.sectionWallet;
       case HomeSection.oriInsight:
         return l10n.sectionOri;
+      case HomeSection.info:
+        return l10n.sectionInfo;
       case HomeSection.todayAgenda:
         return l10n.sectionTodayAgenda;
       case HomeSection.recentTransactions:
@@ -751,7 +806,8 @@ class HomeReorderSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
-    final List<HomeSection> sections = ref.watch(homeLayoutProvider);
+    final HomeLayoutState layout = ref.watch(homeLayoutProvider);
+    final List<HomeSection> sections = layout.order;
     final HomeLayoutController controller = ref.read(
       homeLayoutProvider.notifier,
     );
@@ -764,6 +820,11 @@ class HomeReorderSheet extends ConsumerWidget {
         children: <Widget>[
           Text(
             l10n.homeReorderHint,
+            style: OrreryTypography.bodySmall(colors.muted),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l10n.homeWidgetsVisibility,
             style: OrreryTypography.bodySmall(colors.muted),
           ),
           const SizedBox(height: 12),
@@ -779,6 +840,7 @@ class HomeReorderSheet extends ConsumerWidget {
                 },
             itemBuilder: (BuildContext context, int index) {
               final HomeSection section = sections[index];
+              final bool hidden = layout.isHidden(section);
               return Padding(
                 key: ValueKey<String>('reorder-${section.name}'),
                 padding: const EdgeInsets.only(bottom: 8),
@@ -800,7 +862,7 @@ class HomeReorderSheet extends ConsumerWidget {
                           width: 44,
                           height: 44,
                           child: Icon(
-                            Icons.drag_handle_rounded,
+                            OrrerySymbols.drag_handle_rounded,
                             color: colors.muted,
                           ),
                         ),
@@ -811,7 +873,31 @@ class HomeReorderSheet extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           labelFor(l10n, section),
-                          style: OrreryTypography.bodyStrong(colors.ink),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: OrreryTypography.bodyStrong(
+                            hidden ? colors.muted : colors.ink,
+                          ),
+                        ),
+                      ),
+                      OrreryPressable(
+                        key: ValueKey<String>(
+                          'reorder-visibility-${section.name}',
+                        ),
+                        onTap: () => controller.toggleHidden(section),
+                        semanticLabel: hidden
+                            ? l10n.homeWidgetShow
+                            : l10n.homeWidgetHide,
+                        child: SizedBox(
+                          width: 44,
+                          height: 44,
+                          child: Icon(
+                            hidden
+                                ? OrrerySymbols.visibility_off_rounded
+                                : OrrerySymbols.visibility_rounded,
+                            size: 20,
+                            color: hidden ? colors.muted : colors.brand,
+                          ),
                         ),
                       ),
                     ],
@@ -823,7 +909,7 @@ class HomeReorderSheet extends ConsumerWidget {
           const SizedBox(height: 6),
           OrreryPressableButton(
             label: l10n.homeReorderReset,
-            icon: Icons.restart_alt_rounded,
+            icon: OrrerySymbols.restart_alt_rounded,
             onTap: controller.reset,
           ),
         ],

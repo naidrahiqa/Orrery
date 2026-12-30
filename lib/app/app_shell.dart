@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../design_system/icons/orrery_symbols.dart';
+
 import '../design_system/tokens/orrery_colors.dart';
 import '../design_system/tokens/orrery_elevation.dart';
 import '../design_system/tokens/orrery_haptics.dart';
@@ -55,29 +57,29 @@ class AppShell extends ConsumerWidget {
     _Destination(
       branchIndex: 0,
       keyName: 'nav-home',
-      icon: Icons.home_rounded,
-      selectedIcon: Icons.home_rounded,
+      icon: OrrerySymbols.home_rounded,
+      selectedIcon: OrrerySymbols.home_rounded,
       label: l10n.navHome,
     ),
     _Destination(
       branchIndex: 1,
       keyName: 'nav-finance',
-      icon: Icons.account_balance_wallet_rounded,
-      selectedIcon: Icons.account_balance_wallet_rounded,
+      icon: OrrerySymbols.account_balance_wallet_rounded,
+      selectedIcon: OrrerySymbols.account_balance_wallet_rounded,
       label: l10n.navFinance,
     ),
     _Destination(
       branchIndex: 2,
       keyName: 'nav-agenda',
-      icon: Icons.event_note_rounded,
-      selectedIcon: Icons.event_available_rounded,
+      icon: OrrerySymbols.calendar_month_rounded,
+      selectedIcon: OrrerySymbols.calendar_month_rounded,
       label: l10n.navAgenda,
     ),
     _Destination(
       branchIndex: 3,
       keyName: 'nav-ori',
-      icon: Icons.auto_awesome_rounded,
-      selectedIcon: Icons.auto_awesome_rounded,
+      icon: OrrerySymbols.planet_rounded,
+      selectedIcon: OrrerySymbols.planet_rounded,
       label: l10n.navOri,
     ),
   ];
@@ -88,7 +90,10 @@ class AppShell extends ConsumerWidget {
     final bool rail = OrreryLayout.useRail(context);
     final bool keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final List<_Destination> destinations = _destinations(l10n);
-    final Widget branch = navigationShell;
+    final Widget branch = _BranchEntrance(
+      index: navigationShell.currentIndex,
+      child: navigationShell,
+    );
 
     if (rail) {
       final double width = MediaQuery.sizeOf(context).width;
@@ -229,7 +234,7 @@ class _FloatingPill extends StatelessWidget {
                       borderRadius: BorderRadius.circular(22),
                     ),
                     child: Icon(
-                      Icons.add_rounded,
+                      OrrerySymbols.add_rounded,
                       color: colors.onBrand,
                       size: 30,
                     ),
@@ -295,9 +300,11 @@ class _PillItem extends StatelessWidget {
                   color: selected ? colors.tint : Colors.transparent,
                   borderRadius: BorderRadius.circular(99),
                 ),
-                child: Icon(
-                  selected ? destination.selectedIcon : destination.icon,
+                child: _AnimatedNavIcon(
+                  key: ValueKey<bool>(selected),
+                  icon: selected ? destination.selectedIcon : destination.icon,
                   size: 21,
+                  selected: selected,
                   color: selected ? colors.brand : colors.muted,
                 ),
               ),
@@ -379,7 +386,7 @@ class _NavRail extends StatelessWidget {
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
-                              Icons.add_rounded,
+                              OrrerySymbols.add_rounded,
                               color: colors.onBrand,
                               size: 28,
                             ),
@@ -445,9 +452,11 @@ class _RailItem extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                Icon(
-                  selected ? destination.selectedIcon : destination.icon,
+                _AnimatedNavIcon(
+                  key: ValueKey<bool>(selected),
+                  icon: selected ? destination.selectedIcon : destination.icon,
                   size: 22,
+                  selected: selected,
                   color: selected ? colors.brand : colors.muted,
                 ),
                 const SizedBox(height: 3),
@@ -467,6 +476,106 @@ class _RailItem extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Fades and lifts the active branch when its destination changes. The
+/// underlying [navigationShell] keeps all branch states alive in its
+/// IndexedStack, so only presentation animates.
+class _BranchEntrance extends StatefulWidget {
+  const _BranchEntrance({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  State<_BranchEntrance> createState() => _BranchEntranceState();
+}
+
+class _BranchEntranceState extends State<_BranchEntrance>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: OrreryMotion.card,
+      value: 1,
+    );
+  }
+
+  @override
+  void didUpdateWidget(covariant _BranchEntrance oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.index == oldWidget.index) return;
+    if (OrreryMotion.reduced(context)) {
+      _controller.value = 1;
+      return;
+    }
+    _controller.duration = OrreryMotion.of(context, OrreryMotion.card);
+    _controller.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (BuildContext context, Widget? child) {
+        final double t = Curves.easeOutCubic.transform(_controller.value);
+        return Opacity(
+          opacity: 0.15 + 0.85 * t,
+          child: Transform.translate(
+            offset: Offset(0, 10 * (1 - t)),
+            child: Transform.scale(
+              scale: 0.992 + 0.008 * t,
+              alignment: Alignment.center,
+              child: child,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Small scale/fade morph for the selected dock icon.
+class _AnimatedNavIcon extends StatelessWidget {
+  const _AnimatedNavIcon({
+    super.key,
+    required this.icon,
+    required this.size,
+    required this.selected,
+    required this.color,
+  });
+
+  final IconData icon;
+  final double size;
+  final bool selected;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    if (OrreryMotion.reduced(context)) {
+      return Icon(icon, size: size, weight: selected ? 550 : 400, color: color);
+    }
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0.72, end: 1),
+      duration: OrreryMotion.of(context, OrreryMotion.nav),
+      curve: Curves.easeOutBack,
+      builder: (BuildContext context, double t, Widget? child) {
+        return Transform.scale(scale: t, child: child);
+      },
+      child: Icon(icon, size: size, weight: selected ? 550 : 400, color: color),
     );
   }
 }

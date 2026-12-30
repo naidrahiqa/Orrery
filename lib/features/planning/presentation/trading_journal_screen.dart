@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_elevation.dart';
@@ -188,7 +190,7 @@ class TradingJournalScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             if (trades.isEmpty)
               OrreryEmptyState(
-                icon: Icons.menu_book_rounded,
+                icon: OrrerySymbols.menu_book_rounded,
                 title: l10n.tradingEmptyTitle,
                 body: l10n.tradingEmptyBody,
                 actionLabel: l10n.tradingAddTitle,
@@ -306,8 +308,8 @@ class _TradeCard extends StatelessWidget {
             children: <Widget>[
               PlanIconBadge(
                 icon: isLong
-                    ? Icons.trending_up_rounded
-                    : Icons.trending_down_rounded,
+                    ? OrrerySymbols.trending_up_rounded
+                    : OrrerySymbols.trending_down_rounded,
                 background: isLong ? colors.mint : colors.peach,
                 foreground: isLong ? colors.good : colors.bad,
               ),
@@ -388,7 +390,7 @@ class _TradeCard extends StatelessWidget {
                     child: OrreryPill(
                       key: ValueKey<String>('trade-close-${trade.id}'),
                       label: l10n.tradingCloseAction,
-                      icon: Icons.flag_rounded,
+                      icon: OrrerySymbols.flag_rounded,
                       background: colors.tint,
                       foreground: colors.brand,
                       onTap: onClose,
@@ -399,7 +401,7 @@ class _TradeCard extends StatelessWidget {
                 const Spacer(),
               OrreryIconButton(
                 key: ValueKey<String>('trade-delete-${trade.id}'),
-                icon: Icons.delete_outline_rounded,
+                icon: OrrerySymbols.delete_outline_rounded,
                 label: l10n.actionDelete,
                 size: 42,
                 iconSize: 20,
@@ -521,7 +523,7 @@ class _TradeDialogState extends State<_TradeDialog> {
     final OrreryColors colors = context.colors;
     return OrreryDialog(
       title: l10n.tradingAddTitle,
-      icon: Icons.menu_book_rounded,
+      icon: OrrerySymbols.menu_book_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -760,7 +762,7 @@ class _CloseTradeDialogState extends State<_CloseTradeDialog> {
     final int? pnl = _previewPnl;
     return OrreryDialog(
       title: l10n.tradingCloseTitle(widget.trade.symbol),
-      icon: Icons.flag_rounded,
+      icon: OrrerySymbols.flag_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,

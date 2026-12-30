@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../domain/ledger_exceptions.dart';
 import '../domain/ledger_math.dart';
@@ -127,31 +129,31 @@ String localizedSeedText(AppLocalizations l10n, String raw) {
 IconData categoryIcon(String key) {
   switch (key) {
     case 'cat_food':
-      return Icons.restaurant_rounded;
+      return OrrerySymbols.restaurant_rounded;
     case 'cat_transport':
-      return Icons.directions_bus_filled_rounded;
+      return OrrerySymbols.directions_bus_filled_rounded;
     case 'cat_shopping':
-      return Icons.shopping_bag_rounded;
+      return OrrerySymbols.shopping_bag_rounded;
     case 'cat_bills':
-      return Icons.receipt_long_rounded;
+      return OrrerySymbols.receipt_long_rounded;
     case 'cat_home':
-      return Icons.home_rounded;
+      return OrrerySymbols.home_rounded;
     case 'cat_health':
-      return Icons.favorite_rounded;
+      return OrrerySymbols.favorite_rounded;
     case 'cat_fun':
-      return Icons.movie_rounded;
+      return OrrerySymbols.movie_rounded;
     case 'cat_salary':
-      return Icons.work_rounded;
+      return OrrerySymbols.work_rounded;
     case 'cat_bonus':
-      return Icons.workspace_premium_rounded;
+      return OrrerySymbols.workspace_premium_rounded;
     case 'cat_gift':
-      return Icons.card_giftcard_rounded;
+      return OrrerySymbols.card_giftcard_rounded;
     case 'cat_investment':
-      return Icons.trending_up_rounded;
+      return OrrerySymbols.trending_up_rounded;
     case transferCategory:
-      return Icons.swap_horiz_rounded;
+      return OrrerySymbols.swap_horiz_rounded;
     default:
-      return Icons.category_rounded;
+      return OrrerySymbols.category_rounded;
   }
 }
 

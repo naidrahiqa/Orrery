@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_tokens.dart';
@@ -155,7 +157,7 @@ class _AddWalletDialogState extends State<_AddWalletDialog> {
         : null;
     return OrreryDialog(
       title: l10n.financeAddWallet,
-      icon: Icons.account_balance_wallet_rounded,
+      icon: OrrerySymbols.account_balance_wallet_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -305,7 +307,11 @@ class _ColorSwatch extends StatelessWidget {
               ),
             ),
             child: selected
-                ? Icon(Icons.check_rounded, color: colors.onWallet, size: 20)
+                ? Icon(
+                    OrrerySymbols.check_rounded,
+                    color: colors.onWallet,
+                    size: 20,
+                  )
                 : null,
           ),
         ),

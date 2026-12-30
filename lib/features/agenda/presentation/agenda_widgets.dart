@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
+import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../ledger/data/orrery_database.dart';
 import '../../ledger/domain/ledger_math.dart';
@@ -46,20 +49,42 @@ Color agendaStageBackground(
   }
 }
 
+String agendaCategoryLabel(AppLocalizations l10n, Agenda agenda) {
+  switch (agenda.title) {
+    case '@seed:agenda_dinner':
+      return l10n.agendaCategoryPersonal;
+    case '@seed:agenda_standup':
+    case '@seed:agenda_review':
+    case '@seed:agenda_report':
+    case '@seed:agenda_kickoff':
+      return l10n.agendaCategoryWork;
+    default:
+      return '';
+  }
+}
+
 String agendaSubtitle({
   required AppLocalizations l10n,
   required Agenda agenda,
   required String languageCode,
   required bool privacy,
 }) {
-  if (agenda.estimateMinor <= 0) return '';
-  final String amount = privacy
-      ? l10n.amountMasked
-      : Money.format(agenda.estimateMinor, languageCode);
-  if (agenda.stage == stageRunning) {
-    return l10n.agendaReserved(amount);
+  final String category = agendaCategoryLabel(l10n, agenda);
+  final String stageLabel = agendaStageLabel(l10n, agenda.stage);
+  String detail = '';
+  if (agenda.estimateMinor > 0) {
+    final String amount = privacy
+        ? l10n.amountMasked
+        : Money.format(agenda.estimateMinor, languageCode);
+    detail = agenda.stage == stageRunning
+        ? l10n.agendaReserved(amount)
+        : l10n.agendaEstimateShort(amount);
   }
-  return l10n.agendaEstimateShort(amount);
+  if (category.isEmpty) {
+    return detail.isEmpty ? stageLabel : detail;
+  }
+  if (detail.isEmpty) return category;
+  return '$category · $detail';
 }
 
 /// Compact agenda row shown on Home with a single trailing action button.
@@ -109,7 +134,7 @@ class AgendaCompactRow extends StatelessWidget {
           width: 48,
           height: 48,
           child: Icon(
-            Icons.radio_button_unchecked_rounded,
+            OrrerySymbols.radio_button_unchecked_rounded,
             size: 25,
             color: colors.muted,
           ),
@@ -125,7 +150,7 @@ class AgendaCompactRow extends StatelessWidget {
           width: 48,
           height: 48,
           child: Icon(
-            Icons.radio_button_checked_rounded,
+            OrrerySymbols.radio_button_checked_rounded,
             size: 25,
             color: colors.warn,
           ),
@@ -136,14 +161,22 @@ class AgendaCompactRow extends StatelessWidget {
         key: ValueKey<String>('agenda-action-${agenda.id}'),
         width: 48,
         height: 48,
-        child: Icon(Icons.check_circle_rounded, size: 25, color: colors.good),
+        child: Icon(
+          OrrerySymbols.check_circle_rounded,
+          size: 25,
+          color: colors.good,
+        ),
       );
     } else {
       trailing = SizedBox(
         key: ValueKey<String>('agenda-action-${agenda.id}'),
         width: 48,
         height: 48,
-        child: Icon(Icons.cancel_outlined, size: 25, color: colors.muted),
+        child: Icon(
+          OrrerySymbols.cancel_rounded,
+          size: 25,
+          color: colors.muted,
+        ),
       );
     }
 
@@ -172,7 +205,9 @@ class AgendaCompactRow extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Container(
+                    AnimatedContainer(
+                      duration: OrreryMotion.of(context, OrreryMotion.fast),
+                      curve: OrreryMotion.enterCurve,
                       width: 4,
                       height: 42,
                       decoration: BoxDecoration(
@@ -211,7 +246,21 @@ class AgendaCompactRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 4),
-          trailing,
+          AnimatedSwitcher(
+            duration: OrreryMotion.of(context, OrreryMotion.fast),
+            switchInCurve: Curves.easeOutBack,
+            switchOutCurve: Curves.easeIn,
+            transitionBuilder: (Widget child, Animation<double> animation) {
+              return ScaleTransition(
+                scale: animation,
+                child: FadeTransition(opacity: animation, child: child),
+              );
+            },
+            child: KeyedSubtree(
+              key: ValueKey<String>(agenda.stage),
+              child: trailing,
+            ),
+          ),
         ],
       ),
     );
@@ -229,6 +278,7 @@ class AgendaCard extends StatelessWidget {
     required this.onPause,
     required this.onComplete,
     this.busy = false,
+    this.highlighted = false,
   });
 
   final Agenda agenda;
@@ -238,13 +288,14 @@ class AgendaCard extends StatelessWidget {
   final VoidCallback onPause;
   final VoidCallback onComplete;
   final bool busy;
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
     final String title = localizedSeedText(l10n, agenda.title);
-    final String estimate = agendaSubtitle(
+    final String subtitle = agendaSubtitle(
       l10n: l10n,
       agenda: agenda,
       languageCode: languageCode,
@@ -252,7 +303,6 @@ class AgendaCard extends StatelessWidget {
     );
     final Color stageColor = agendaStageColor(l10n, colors, agenda.stage);
     final String stageLabel = agendaStageLabel(l10n, agenda.stage);
-    final String subtitle = estimate.isEmpty ? stageLabel : estimate;
     final String time = formatTime(agenda.startsAt, languageCode);
 
     final Widget marker = Row(
@@ -267,7 +317,9 @@ class AgendaCard extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        Container(
+        AnimatedContainer(
+          duration: OrreryMotion.of(context, OrreryMotion.fast),
+          curve: OrreryMotion.enterCurve,
           width: 4,
           height: 42,
           decoration: BoxDecoration(
@@ -301,6 +353,38 @@ class AgendaCard extends StatelessWidget {
       ],
     );
 
+    if (agenda.stage == stagePlanned && !highlighted) {
+      return Padding(
+        key: ValueKey<String>('agenda-compact-${agenda.id}'),
+        padding: const EdgeInsets.only(bottom: 18),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 58),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              Expanded(child: marker),
+              const SizedBox(width: 4),
+              OrreryPressable(
+                key: ValueKey<String>('agenda-start-${agenda.id}'),
+                onTap: busy ? null : onStart,
+                enabled: !busy,
+                semanticLabel: l10n.agendaStart,
+                child: SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Icon(
+                    OrrerySymbols.radio_button_unchecked_rounded,
+                    size: 27,
+                    color: colors.muted,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     if (agenda.stage == stagePlanned) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 12),
@@ -322,7 +406,7 @@ class AgendaCard extends StatelessWidget {
                     width: 40,
                     height: 40,
                     child: Icon(
-                      Icons.radio_button_unchecked_rounded,
+                      OrrerySymbols.radio_button_unchecked_rounded,
                       size: 25,
                       color: colors.muted,
                     ),
@@ -346,7 +430,7 @@ class AgendaCard extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
                       Icon(
-                        Icons.play_arrow_rounded,
+                        OrrerySymbols.play_arrow_rounded,
                         size: 20,
                         color: colors.onBrand,
                       ),
@@ -422,7 +506,7 @@ class AgendaCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             Icon(
-                              Icons.pause_rounded,
+                              OrrerySymbols.pause_rounded,
                               size: 19,
                               color: colors.ink,
                             ),
@@ -458,7 +542,7 @@ class AgendaCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
                             Icon(
-                              Icons.check_rounded,
+                              OrrerySymbols.check_rounded,
                               size: 19,
                               color: colors.onBrand,
                             ),
@@ -487,7 +571,7 @@ class AgendaCard extends StatelessWidget {
     final bool done = agenda.stage == stageDone;
     return Padding(
       key: ValueKey<String>('agenda-compact-${agenda.id}'),
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 18),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 58),
         child: Row(
@@ -496,13 +580,13 @@ class AgendaCard extends StatelessWidget {
             Expanded(child: marker),
             const SizedBox(width: 4),
             SizedBox(
-              width: 40,
-              height: 40,
+              width: 44,
+              height: 44,
               child: Icon(
                 done
-                    ? Icons.check_circle_outline_rounded
-                    : Icons.cancel_outlined,
-                size: 25,
+                    ? OrrerySymbols.check_circle_rounded
+                    : OrrerySymbols.cancel_rounded,
+                size: 27,
                 color: done ? colors.good : colors.muted,
               ),
             ),

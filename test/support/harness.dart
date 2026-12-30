@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:orrery_v4/app/app.dart';
@@ -28,6 +29,7 @@ Future<Harness> pumpOrrery(
   Size size = const Size(390, 844),
   double devicePixelRatio = 1.0,
   Map<String, Object> initialPrefs = const <String, Object>{},
+  List<Override> overrides = const <Override>[],
 }) async {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   SharedPreferences.setMockInitialValues(initialPrefs);
@@ -50,6 +52,7 @@ Future<Harness> pumpOrrery(
         clockProvider.overrideWithValue(() => clockNow),
         demoLedgerRepositoryProvider.overrideWithValue(demo),
         localLedgerRepositoryProvider.overrideWithValue(local),
+        ...overrides,
       ],
       child: const RepaintBoundary(
         key: Key('golden-boundary'),

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../icons/orrery_symbols.dart';
+
 import '../tokens/orrery_colors.dart';
 import '../tokens/orrery_tokens.dart';
 import '../tokens/orrery_typography.dart';
@@ -195,7 +197,11 @@ class OrrerySheetCloseButton extends StatelessWidget {
               color: colors.soft,
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.close_rounded, color: colors.ink, size: 22),
+            child: Icon(
+              OrrerySymbols.close_rounded,
+              color: colors.ink,
+              size: 22,
+            ),
           ),
         ),
       ),

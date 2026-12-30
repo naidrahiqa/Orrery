@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
@@ -348,7 +350,7 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 440),
                           child: OrreryEmptyState(
-                            icon: Icons.account_balance_wallet_rounded,
+                            icon: OrrerySymbols.account_balance_wallet_rounded,
                             title: l10n.composerNoWalletTitle,
                             body: l10n.composerNoWalletBody,
                             actionLabel: l10n.composerGoToFinance,
@@ -469,7 +471,8 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                                               CrossAxisAlignment.start,
                                           children: <Widget>[
                                             Icon(
-                                              Icons.error_outline_rounded,
+                                              OrrerySymbols
+                                                  .error_outline_rounded,
                                               size: 18,
                                               color: colors.bad,
                                             ),
@@ -497,7 +500,7 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                                         fromWallet.name,
                                       ),
                                       balanceText: formattedFromBalance,
-                                      icon: Icons.north_east_rounded,
+                                      icon: OrrerySymbols.north_east_rounded,
                                       accent: colors.bad,
                                       accentBackground: colors.peach,
                                       onTap: () => _pickWallet(
@@ -522,7 +525,8 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                                             ),
                                             child: OrreryIconButton(
                                               key: const Key('transfer-swap'),
-                                              icon: Icons.swap_vert_rounded,
+                                              icon: OrrerySymbols
+                                                  .swap_vert_rounded,
                                               label: l10n.transferSwap,
                                               size: 42,
                                               iconSize: 20,
@@ -544,7 +548,7 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                                         toWallet.name,
                                       ),
                                       balanceText: formattedToBalance,
-                                      icon: Icons.south_west_rounded,
+                                      icon: OrrerySymbols.south_west_rounded,
                                       accent: colors.good,
                                       accentBackground: colors.mint,
                                       onTap: () => _pickWallet(
@@ -584,7 +588,7 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
                                 child: OrreryPrimaryButton(
                                   key: const Key('transfer-save'),
                                   label: l10n.transferSave,
-                                  icon: Icons.check_rounded,
+                                  icon: OrrerySymbols.check_rounded,
                                   busy: _saving,
                                   onPressed: _saving
                                       ? null
@@ -659,7 +663,7 @@ class _TransferScreenState extends ConsumerState<TransferScreen> {
         children: <Widget>[
           OrreryIconButton(
             key: const Key('transfer-back'),
-            icon: Icons.close_rounded,
+            icon: OrrerySymbols.close_rounded,
             label: l10n.actionBack,
             onTap: _saving ? null : () => context.pop(),
             enabled: !_saving,
@@ -747,7 +751,7 @@ class _WalletSelector extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.expand_more_rounded, color: colors.muted),
+                Icon(OrrerySymbols.expand_more_rounded, color: colors.muted),
               ],
             ),
           ),

@@ -1,31 +1,70 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../core/formatting/money.dart';
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
+import '../../../design_system/widgets/orrery_feedback.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
+import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../agenda/presentation/agenda_dialogs.dart';
 import '../../appearance/application/appearance_controller.dart';
 import '../../ledger/application/ledger_providers.dart';
 import '../../ledger/domain/ledger_math.dart';
 import '../../ledger/domain/ledger_snapshot.dart';
 import '../domain/local_ori.dart';
+import '../application/ori_ai_controller.dart';
+import '../data/ori_ai_client.dart';
+import '../domain/ori_ai_settings.dart';
+import '../domain/ori_context.dart';
+import 'ori_ai_settings_sheet.dart';
 
-/// An in-memory turn. Assistant turns store only the classified intent and
-/// are rendered from the live snapshot, language, and privacy settings, so a
-/// reply can never keep showing an amount after privacy mode is turned on.
+/// An in-memory turn. Local assistant turns store only the classified intent
+/// and render from the live snapshot and privacy settings. Cloud turns keep
+/// their server reply and show errors/notices without leaking amounts.
 class _Turn {
-  const _Turn.user(this.text) : isUser = true, intent = null;
-  const _Turn.assistant(this.intent) : isUser = false, text = '';
+  const _Turn.user(this.text)
+    : isUser = true,
+      intent = null,
+      reply = null,
+      pending = false,
+      notice = null;
+
+  const _Turn.assistantLocal(this.intent, {this.notice})
+    : isUser = false,
+      text = '',
+      reply = null,
+      pending = false;
+
+  const _Turn.assistantPending()
+    : isUser = false,
+      text = '',
+      intent = null,
+      reply = null,
+      pending = true,
+      notice = null;
+
+  const _Turn.assistantCloud(this.reply)
+    : isUser = false,
+      text = '',
+      intent = null,
+      pending = false,
+      notice = null;
 
   final bool isUser;
   final String text;
   final OriIntent? intent;
+  final String? reply;
+  final bool pending;
+  final String? notice;
 }
 
 class OriScreen extends ConsumerStatefulWidget {
@@ -50,25 +89,147 @@ class _OriScreenState extends ConsumerState<OriScreen> {
     super.dispose();
   }
 
-  void _ask(String raw) {
-    final String text = raw.trim();
-    if (text.isEmpty) return;
-    final OriIntent intent = LocalOriResponder.classify(text);
-    setState(() {
-      _turns
-        ..add(_Turn.user(text))
-        ..add(_Turn.assistant(intent));
-      _input.clear();
-      _hasDraft = false;
-    });
+  bool get _pending => _turns.isNotEmpty && _turns.last.pending;
+
+  void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!_scroll.hasClients) return;
+      if (!mounted || !_scroll.hasClients) return;
       _scroll.animateTo(
         _scroll.position.maxScrollExtent,
         duration: OrreryMotion.of(context, OrreryMotion.normal),
         curve: OrreryMotion.enterCurve,
       );
     });
+  }
+
+  List<Map<String, String>> _historyFor({
+    required LedgerSnapshot snapshot,
+    required DateTime now,
+    required String languageCode,
+    required AppLocalizations l10n,
+    required bool privacy,
+  }) {
+    if (privacy) return const <Map<String, String>>[];
+    final List<Map<String, String>> history = <Map<String, String>>[];
+    for (final _Turn turn in _turns) {
+      if (turn.pending) continue;
+      if (turn.isUser) {
+        history.add(<String, String>{'role': 'user', 'content': turn.text});
+        continue;
+      }
+      final String content =
+          turn.reply ??
+          LocalOriResponder.reply(
+            intent: turn.intent ?? OriIntent.general,
+            snapshot: snapshot,
+            now: now,
+            languageCode: languageCode,
+            l10n: l10n,
+            privacy: privacy,
+          );
+      if (content.trim().isNotEmpty) {
+        history.add(<String, String>{'role': 'assistant', 'content': content});
+      }
+    }
+    if (history.length > 8) {
+      return history.sublist(history.length - 8);
+    }
+    return history;
+  }
+
+  void _ask(String raw) {
+    final String text = raw.trim();
+    if (text.isEmpty || _pending) return;
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final OriAiSettings settings = ref.read(oriAiProvider);
+    if (!settings.enabled) {
+      final OriIntent intent = LocalOriResponder.classify(text);
+      final String? notice = settings.provider.isCloud
+          ? l10n.oriCloudMissingKey
+          : null;
+      setState(() {
+        _turns
+          ..add(_Turn.user(text))
+          ..add(_Turn.assistantLocal(intent, notice: notice));
+        _input.clear();
+        _hasDraft = false;
+      });
+      _scrollToBottom();
+      return;
+    }
+    final LedgerSnapshot? snapshot = ref.read(ledgerProvider).value;
+    final String languageCode = Localizations.localeOf(context).languageCode;
+    final bool privacy = ref.read(
+      appearanceControllerProvider.select((s) => s.privacyMode),
+    );
+    final DateTime now = ref.read(clockProvider)();
+    final List<Map<String, String>> history = snapshot == null
+        ? const <Map<String, String>>[]
+        : _historyFor(
+            snapshot: snapshot,
+            now: now,
+            languageCode: languageCode,
+            l10n: l10n,
+            privacy: privacy,
+          );
+    final String systemPrompt = snapshot == null
+        ? 'You are Ori, a concise finance and agenda assistant. Reply briefly.'
+        : buildOriSystemPrompt(
+            snapshot: snapshot,
+            now: now,
+            languageCode: languageCode,
+            l10n: l10n,
+            privacy: privacy,
+          );
+    setState(() {
+      _turns
+        ..add(_Turn.user(text))
+        ..add(const _Turn.assistantPending());
+      _input.clear();
+      _hasDraft = false;
+    });
+    _scrollToBottom();
+    unawaited(
+      _completeCloud(
+        text: text,
+        settings: settings,
+        systemPrompt: systemPrompt,
+        history: history,
+      ),
+    );
+  }
+
+  Future<void> _completeCloud({
+    required String text,
+    required OriAiSettings settings,
+    required String systemPrompt,
+    required List<Map<String, String>> history,
+  }) async {
+    final String fallbackNotice = AppLocalizations.of(context).oriCloudError;
+    try {
+      final String reply = await ref
+          .read(oriAiClientProvider)
+          .complete(
+            settings: settings,
+            systemPrompt: systemPrompt,
+            history: history,
+            userPrompt: text,
+          );
+      if (!mounted) return;
+      setState(() {
+        _turns[_turns.length - 1] = _Turn.assistantCloud(reply);
+      });
+    } on Object {
+      if (!mounted) return;
+      final OriIntent intent = LocalOriResponder.classify(text);
+      setState(() {
+        _turns[_turns.length - 1] = _Turn.assistantLocal(
+          intent,
+          notice: fallbackNotice,
+        );
+      });
+    }
+    _scrollToBottom();
   }
 
   @override
@@ -83,6 +244,7 @@ class _OriScreenState extends ConsumerState<OriScreen> {
     final double inset = OrreryLayout.horizontalInset(context);
     final bool keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final DateTime now = ref.watch(clockProvider)();
+    final OriAiSettings aiSettings = ref.watch(oriAiProvider);
 
     final Widget content = ledger.when(
       loading: () => const Center(child: CircularProgressIndicator()),
@@ -108,11 +270,27 @@ class _OriScreenState extends ConsumerState<OriScreen> {
         ),
       ),
       data: (LedgerSnapshot snapshot) {
-        final List<String> suggestions = <String>[
-          l10n.oriSuggestionBudget,
-          l10n.oriSuggestionSpending,
-          l10n.oriSuggestionAgenda,
+        final List<(String, String)> suggestions = <(String, String)>[
+          (l10n.oriSuggestionBudget, l10n.oriPromptBudget),
+          (l10n.oriSuggestionSpending, l10n.oriPromptSpending),
+          (l10n.oriSuggestionAgenda, l10n.oriPromptAgenda),
         ];
+        final _Turn? lastTurn = _turns.isNotEmpty ? _turns.last : null;
+        String todayBody = l10n.oriBody;
+        if (lastTurn != null && !lastTurn.isUser && !lastTurn.pending) {
+          if (lastTurn.reply != null && lastTurn.reply!.isNotEmpty) {
+            todayBody = lastTurn.reply!;
+          } else if (lastTurn.intent != null) {
+            todayBody = LocalOriResponder.reply(
+              intent: lastTurn.intent ?? OriIntent.general,
+              snapshot: snapshot,
+              now: now,
+              languageCode: languageCode,
+              l10n: l10n,
+              privacy: privacy,
+            );
+          }
+        }
         return Column(
           children: <Widget>[
             Expanded(
@@ -122,54 +300,84 @@ class _OriScreenState extends ConsumerState<OriScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
-                    Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Semantics(
-                            header: true,
-                            child: Text(
-                              l10n.oriTitle,
-                              style: OrreryTypography.screenTitle(colors.ink),
+                    StaggeredEntrance(
+                      index: 0,
+                      offset: 8,
+                      child: Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: Semantics(
+                              header: true,
+                              child: Text(
+                                l10n.oriTitle,
+                                style: OrreryTypography.screenTitle(colors.ink),
+                              ),
                             ),
                           ),
-                        ),
-                        OrreryIconButton(
-                          key: const Key('ori-clear'),
-                          icon: Icons.history_rounded,
-                          label: l10n.actionReset,
-                          background: colors.surface,
-                          onTap: _turns.isEmpty
-                              ? null
-                              : () => setState(_turns.clear),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Center(
-                      child: Image.asset(
-                        'assets/images/orrery/ori.webp',
-                        width: 150,
-                        height: 132,
-                        fit: BoxFit.contain,
-                        excludeFromSemantics: true,
+                          OrreryIconButton(
+                            key: const Key('ori-settings'),
+                            icon: OrrerySymbols.settings_rounded,
+                            label: l10n.oriSettings,
+                            background: colors.surface,
+                            onTap: () => unawaited(
+                              showOrrerySheet<void>(
+                                context: context,
+                                builder: (BuildContext sheetContext) =>
+                                    const OriAiSettingsSheet(),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          OrreryIconButton(
+                            key: const Key('ori-clear'),
+                            icon: OrrerySymbols.history_rounded,
+                            label: l10n.actionReset,
+                            background: colors.surface,
+                            onTap: _turns.isEmpty
+                                ? null
+                                : () => setState(_turns.clear),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      l10n.oriHowCanIHelp,
-                      textAlign: TextAlign.center,
-                      style: OrreryTypography.greeting(colors.ink),
+                    Center(
+                      child: StaggeredEntrance(
+                        index: 1,
+                        offset: 0,
+                        scaleFrom: 0.84,
+                        rotationFrom: 0.04,
+                        child: Image.asset(
+                          'assets/images/orrery/ori.webp',
+                          width: 150,
+                          height: 132,
+                          fit: BoxFit.contain,
+                          excludeFromSemantics: true,
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: 16),
-                    if (_turns.isEmpty)
-                      _TodayCard(
-                        snapshot: snapshot,
-                        now: now,
-                        languageCode: languageCode,
-                        privacy: privacy,
+                    const SizedBox(height: 4),
+                    StaggeredEntrance(
+                      index: 2,
+                      offset: 8,
+                      child: Text(
+                        l10n.oriHowCanIHelp,
+                        textAlign: TextAlign.center,
+                        style: OrreryTypography.sectionTitle(
+                          colors.ink,
+                        ).copyWith(fontSize: 23, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    if (_turns.isNotEmpty)
+                      for (
+                        int i = 0;
+                        i <
+                            (_turns.last.isUser || _turns.last.pending
+                                ? _turns.length
+                                : _turns.length - 1);
+                        i++
                       )
-                    else
-                      for (int i = 0; i < _turns.length; i++)
                         _MessageBubble(
                           key: ValueKey<String>('ori-message-$i'),
                           turn: _turns[i],
@@ -180,21 +388,44 @@ class _OriScreenState extends ConsumerState<OriScreen> {
                           l10n: l10n,
                           privacy: privacy,
                         ),
-                    const SizedBox(height: 10),
+                    _TodayCard(
+                      snapshot: snapshot,
+                      now: now,
+                      languageCode: languageCode,
+                      privacy: privacy,
+                      onSchedule: () => unawaited(
+                        showAddAgendaDialog(
+                          context,
+                          repository: ref.read(activeLedgerRepositoryProvider),
+                          snapshot: snapshot,
+                          now: now,
+                        ),
+                      ),
+                      body: todayBody,
+                      notice: lastTurn != null && !lastTurn.isUser
+                          ? lastTurn.notice
+                          : null,
+                    ),
+                    const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: <Widget>[
                         for (int i = 0; i < suggestions.length; i++)
-                          OrreryPill(
-                            key: ValueKey<String>('ori-suggestion-$i'),
-                            label: suggestions[i],
-                            background: colors.tint,
-                            foreground: colors.brand,
-                            onTap: () => _ask(suggestions[i]),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 14,
-                              vertical: 9,
+                          StaggeredEntrance(
+                            index: 3 + i,
+                            offset: 8,
+                            scaleFrom: 0.94,
+                            child: OrreryPill(
+                              key: ValueKey<String>('ori-suggestion-$i'),
+                              label: suggestions[i].$1,
+                              background: colors.tint,
+                              foreground: colors.brand,
+                              onTap: () => _ask(suggestions[i].$2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 14,
+                                vertical: 9,
+                              ),
                             ),
                           ),
                       ],
@@ -209,17 +440,27 @@ class _OriScreenState extends ConsumerState<OriScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   Icon(
-                    Icons.lock_outline_rounded,
+                    OrrerySymbols.lock_outline_rounded,
                     size: 13,
                     color: colors.muted,
                   ),
                   const SizedBox(width: 4),
                   Flexible(
-                    child: Text(
-                      l10n.oriLocalMode,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: OrreryTypography.caption(colors.muted),
+                    child: AnimatedSwitcher(
+                      duration: OrreryMotion.of(context, OrreryMotion.fast),
+                      child: Text(
+                        aiSettings.enabled
+                            ? l10n.oriCloudMode(aiSettings.provider.displayName)
+                            : l10n.oriLocalMode,
+                        key: ValueKey<String>(
+                          aiSettings.enabled
+                              ? aiSettings.provider.name
+                              : 'local',
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: OrreryTypography.caption(colors.muted),
+                      ),
                     ),
                   ),
                 ],
@@ -252,7 +493,7 @@ class _OriScreenState extends ConsumerState<OriScreen> {
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
-                          Icons.add_rounded,
+                          OrrerySymbols.add_rounded,
                           size: 23,
                           color: colors.ink,
                         ),
@@ -291,8 +532,10 @@ class _OriScreenState extends ConsumerState<OriScreen> {
                     const SizedBox(width: 6),
                     OrreryPressable(
                       key: const Key('ori-send'),
-                      onTap: _hasDraft ? () => _ask(_input.text) : null,
-                      enabled: _hasDraft,
+                      onTap: _hasDraft && !_pending
+                          ? () => _ask(_input.text)
+                          : null,
+                      enabled: _hasDraft && !_pending,
                       semanticLabel: l10n.oriSend,
                       child: Container(
                         width: 44,
@@ -301,12 +544,28 @@ class _OriScreenState extends ConsumerState<OriScreen> {
                           color: colors.brand,
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(
-                          _hasDraft
-                              ? Icons.arrow_upward_rounded
-                              : Icons.mic_none_rounded,
-                          size: 21,
-                          color: colors.onBrand,
+                        child: AnimatedSwitcher(
+                          duration: OrreryMotion.of(context, OrreryMotion.fast),
+                          switchInCurve: Curves.easeOutBack,
+                          switchOutCurve: Curves.easeIn,
+                          transitionBuilder:
+                              (Widget child, Animation<double> animation) {
+                                return ScaleTransition(
+                                  scale: animation,
+                                  child: FadeTransition(
+                                    opacity: animation,
+                                    child: child,
+                                  ),
+                                );
+                              },
+                          child: Icon(
+                            _hasDraft
+                                ? OrrerySymbols.arrow_upward_rounded
+                                : OrrerySymbols.mic_none_rounded,
+                            key: ValueKey<bool>(_hasDraft),
+                            size: 21,
+                            color: colors.onBrand,
+                          ),
                         ),
                       ),
                     ),
@@ -333,12 +592,18 @@ class _TodayCard extends StatelessWidget {
     required this.now,
     required this.languageCode,
     required this.privacy,
+    required this.onSchedule,
+    required this.body,
+    this.notice,
   });
 
   final LedgerSnapshot snapshot;
   final DateTime now;
   final String languageCode;
   final bool privacy;
+  final VoidCallback onSchedule;
+  final String body;
+  final String? notice;
 
   @override
   Widget build(BuildContext context) {
@@ -359,15 +624,20 @@ class _TodayCard extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Icon(Icons.public_rounded, size: 22, color: colors.brand),
+              Icon(OrrerySymbols.planet_rounded, size: 22, color: colors.brand),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
                   l10n.oriTodayTitle,
-                  style: OrreryTypography.sectionTitle(colors.onMint),
+                  style: OrreryTypography.sectionTitle(colors.onMint)
+                      .copyWith(fontSize: 19),
                 ),
               ),
-              Icon(Icons.open_in_full_rounded, size: 19, color: colors.brand),
+              Icon(
+                OrrerySymbols.open_in_full_rounded,
+                size: 19,
+                color: colors.brand,
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -381,11 +651,14 @@ class _TodayCard extends StatelessWidget {
               hiddenText: l10n.amountMasked,
               hiddenLabel: l10n.amountHidden,
               animate: !privacy,
-              style: OrreryTypography.amountLarge(colors.onMint)
-                  .copyWith(fontSize: 32, fontWeight: FontWeight.w700),
+              style: OrreryTypography.amountLarge(colors.onMint).copyWith(
+                fontSize: 34,
+                fontWeight: FontWeight.w600,
+                letterSpacing: -0.85,
+              ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           OrreryProgressBar(
             value: ratio,
             color: colors.good,
@@ -394,19 +667,68 @@ class _TodayCard extends StatelessWidget {
             hidden: privacy,
             semanticLabel: privacy ? l10n.amountHidden : null,
           ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.homeOfBudget(
-              privacy ? l10n.amountMasked : Money.format(limit, languageCode),
+          const SizedBox(height: 14),
+          AnimatedSwitcher(
+            duration: OrreryMotion.of(context, OrreryMotion.normal),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (Widget child, Animation<double> animation) {
+              return FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.06),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              );
+            },
+            child: Text(
+              body,
+              key: ValueKey<String>(body),
+              style: OrreryTypography.body(colors.onMint).copyWith(
+                fontSize: 15,
+                fontWeight: FontWeight.w500,
+                height: 1.38,
+              ),
             ),
-            style: OrreryTypography.label(colors.onMint)
-                .copyWith(fontSize: 15, fontWeight: FontWeight.w600),
           ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.oriBody,
-            style: OrreryTypography.bodySmall(colors.onMint)
-                .copyWith(fontWeight: FontWeight.w500, height: 1.4),
+          if (notice != null) ...<Widget>[
+            const SizedBox(height: 8),
+            Text(notice!, style: OrreryTypography.caption(colors.bad)),
+          ],
+          const SizedBox(height: 16),
+          OrreryPressable(
+            onTap: onSchedule,
+            semanticLabel: l10n.oriScheduleDinner,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 52),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(99),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Icon(
+                    OrrerySymbols.edit_calendar_rounded,
+                    size: 20,
+                    color: colors.brand,
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      l10n.oriScheduleDinner,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: OrreryTypography.button(colors.brand),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -437,40 +759,52 @@ class _MessageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    final String text = isUser
-        ? turn.text
-        : LocalOriResponder.reply(
-            intent: turn.intent ?? OriIntent.general,
-            snapshot: snapshot,
-            now: now,
-            languageCode: languageCode,
-            l10n: l10n,
-            privacy: privacy,
-          );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Align(
-        alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width * 0.84,
-          ),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: isUser ? colors.brand : colors.mint,
-              borderRadius: BorderRadius.only(
-                topLeft: const Radius.circular(24),
-                topRight: const Radius.circular(24),
-                bottomLeft: Radius.circular(isUser ? 24 : 8),
-                bottomRight: Radius.circular(isUser ? 8 : 24),
-              ),
+    final String text;
+    if (isUser) {
+      text = turn.text;
+    } else if (turn.pending) {
+      text = l10n.oriThinking;
+    } else if (turn.reply != null && turn.reply!.isNotEmpty) {
+      text = turn.reply!;
+    } else {
+      text = LocalOriResponder.reply(
+        intent: turn.intent ?? OriIntent.general,
+        snapshot: snapshot,
+        now: now,
+        languageCode: languageCode,
+        l10n: l10n,
+        privacy: privacy,
+      );
+    }
+    return StaggeredEntrance(
+      index: 0,
+      offset: 10,
+      scaleFrom: 0.96,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Align(
+          alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.sizeOf(context).width * 0.84,
             ),
-            child: Text(
-              text,
-              style: OrreryTypography.body(
-                isUser ? colors.onBrand : colors.onMint,
-              ).copyWith(fontWeight: FontWeight.w500),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: isUser ? colors.brand : colors.mint,
+                borderRadius: BorderRadius.only(
+                  topLeft: const Radius.circular(24),
+                  topRight: const Radius.circular(24),
+                  bottomLeft: Radius.circular(isUser ? 24 : 8),
+                  bottomRight: Radius.circular(isUser ? 8 : 24),
+                ),
+              ),
+              child: Text(
+                text,
+                style: OrreryTypography.body(
+                  isUser ? colors.onBrand : colors.onMint,
+                ).copyWith(fontWeight: FontWeight.w500),
+              ),
             ),
           ),
         ),

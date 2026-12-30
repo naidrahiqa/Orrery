@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
 import '../../../design_system/widgets/orrery_inputs.dart';
+import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../composer/domain/quick_entry_parser.dart';
@@ -82,61 +85,111 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          if (_tab == _QuickTab.type) ...<Widget>[
-            OrreryTextField(
-              controller: _aiController,
-              fieldKey: const Key('quick-add-ai-field'),
-              hint: l10n.quickAddAiHint,
-              textInputAction: TextInputAction.send,
-              onSubmitted: (_) => _submitTyped(),
-              prefix: Icon(
-                Icons.auto_awesome_rounded,
-                color: colors.brand,
-                size: 21,
-              ),
-            ),
-            if (_aiNotice) ...<Widget>[
-              const SizedBox(height: 10),
-              _NoticeCard(
-                icon: Icons.auto_awesome_rounded,
-                message: l10n.quickAddAiUnavailable,
-              ),
-            ],
-          ] else if (_tab == _QuickTab.voice)
-            _NoticeCard(
-              icon: Icons.mic_off_rounded,
-              message: l10n.quickAddVoiceUnavailable,
-            )
-          else if (_tab == _QuickTab.scan)
-            _NoticeCard(
-              icon: Icons.document_scanner_rounded,
-              message: l10n.quickAddScanUnavailable,
-            )
-          else
-            Text(
-              l10n.quickAddManualHint,
-              style: OrreryTypography.bodySmall(colors.muted),
-            ),
-          const SizedBox(height: 14),
-          OrreryTabs<_QuickTab>(
-            values: _QuickTab.values,
-            selected: _tab,
-            labelOf: (_QuickTab tab) {
-              switch (tab) {
-                case _QuickTab.type:
-                  return l10n.quickAddTabType;
-                case _QuickTab.voice:
-                  return l10n.quickAddTabVoice;
-                case _QuickTab.scan:
-                  return l10n.quickAddTabScan;
-                case _QuickTab.manual:
-                  return l10n.quickAddTabManual;
-              }
+          AnimatedSwitcher(
+            duration: OrreryMotion.of(context, OrreryMotion.normal),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (Widget child, Animation<double> animation) {
+              return FadeTransition(
+                opacity: animation,
+                child: SlideTransition(
+                  position: Tween<Offset>(
+                    begin: const Offset(0, 0.04),
+                    end: Offset.zero,
+                  ).animate(animation),
+                  child: child,
+                ),
+              );
             },
-            onChanged: (_QuickTab tab) => setState(() {
-              _tab = tab;
-              _aiNotice = false;
-            }),
+            layoutBuilder:
+                (Widget? currentChild, List<Widget> previousChildren) {
+                  return Stack(
+                    alignment: Alignment.topCenter,
+                    children: <Widget>[...previousChildren, ?currentChild],
+                  );
+                },
+            child: KeyedSubtree(
+              key: ValueKey<_QuickTab>(_tab),
+              child: _tab == _QuickTab.type
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        StaggeredEntrance(
+                          index: 0,
+                          offset: 8,
+                          child: OrreryTextField(
+                            controller: _aiController,
+                            fieldKey: const Key('quick-add-ai-field'),
+                            hint: l10n.quickAddAiHint,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: (_) => _submitTyped(),
+                            prefix: Icon(
+                              OrrerySymbols.wand_stars_rounded,
+                              color: colors.brand,
+                              size: 21,
+                            ),
+                          ),
+                        ),
+                        AnimatedSwitcher(
+                          duration: OrreryMotion.of(context, OrreryMotion.fast),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          child: _aiNotice
+                              ? Padding(
+                                  key: const ValueKey<bool>(true),
+                                  padding: const EdgeInsets.only(top: 10),
+                                  child: _NoticeCard(
+                                    icon: OrrerySymbols.wand_stars_rounded,
+                                    message: l10n.quickAddAiUnavailable,
+                                  ),
+                                )
+                              : const SizedBox.shrink(
+                                  key: ValueKey<bool>(false),
+                                ),
+                        ),
+                      ],
+                    )
+                  : _tab == _QuickTab.voice
+                  ? _NoticeCard(
+                      icon: OrrerySymbols.mic_off_rounded,
+                      message: l10n.quickAddVoiceUnavailable,
+                    )
+                  : _tab == _QuickTab.scan
+                  ? _NoticeCard(
+                      icon: OrrerySymbols.document_scanner_rounded,
+                      message: l10n.quickAddScanUnavailable,
+                    )
+                  : Text(
+                      l10n.quickAddManualHint,
+                      style: OrreryTypography.bodySmall(colors.muted),
+                    ),
+            ),
+          ),
+          const SizedBox(height: 14),
+          StaggeredEntrance(
+            index: 1,
+            offset: 8,
+            child: OrreryTabs<_QuickTab>(
+              values: _QuickTab.values,
+              selected: _tab,
+              labelOf: (_QuickTab tab) {
+                switch (tab) {
+                  case _QuickTab.type:
+                    return l10n.quickAddTabType;
+                  case _QuickTab.voice:
+                    return l10n.quickAddTabVoice;
+                  case _QuickTab.scan:
+                    return l10n.quickAddTabScan;
+                  case _QuickTab.manual:
+                    return l10n.quickAddTabManual;
+                }
+              },
+              onChanged: (_QuickTab tab) => setState(() {
+                _tab = tab;
+                _aiNotice = false;
+              }),
+            ),
           ),
           const SizedBox(height: 16),
           LayoutBuilder(
@@ -148,7 +201,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
               final List<Widget> tiles = <Widget>[
                 _ActionTile(
                   label: l10n.quickAddExpense,
-                  icon: Icons.north_east_rounded,
+                  icon: OrrerySymbols.north_east_rounded,
                   background: colors.peach,
                   iconColor: colors.bad,
                   semanticLabel: l10n.quickAddExpense,
@@ -156,7 +209,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 ),
                 _ActionTile(
                   label: l10n.quickAddIncome,
-                  icon: Icons.south_west_rounded,
+                  icon: OrrerySymbols.south_west_rounded,
                   background: colors.mint,
                   iconColor: colors.good,
                   semanticLabel: l10n.quickAddIncome,
@@ -164,7 +217,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 ),
                 _ActionTile(
                   label: l10n.quickAddTransfer,
-                  icon: Icons.swap_horiz_rounded,
+                  icon: OrrerySymbols.swap_horiz_rounded,
                   background: colors.tint,
                   iconColor: colors.brand,
                   semanticLabel: l10n.quickAddTransfer,
@@ -172,7 +225,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 ),
                 _ActionTile(
                   label: l10n.quickAddAgenda,
-                  icon: Icons.edit_calendar_outlined,
+                  icon: OrrerySymbols.edit_calendar_rounded,
                   background: colors.sky,
                   iconColor: colors.ink,
                   semanticLabel: l10n.quickAddAgenda,
@@ -180,7 +233,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 ),
                 _ActionTile(
                   label: l10n.quickAddInvestment,
-                  icon: Icons.pie_chart_outline_rounded,
+                  icon: OrrerySymbols.pie_chart_outline_rounded,
                   background: colors.mint,
                   iconColor: colors.good,
                   semanticLabel: l10n.quickAddInvestment,
@@ -188,27 +241,11 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 ),
                 _ActionTile(
                   label: l10n.quickAddTradingJournal,
-                  icon: Icons.menu_book_outlined,
+                  icon: OrrerySymbols.edit_note_rounded,
                   background: colors.tint,
                   iconColor: colors.brand,
                   semanticLabel: l10n.quickAddTradingJournal,
                   onTap: () => _openFeature('/trading'),
-                ),
-                _ActionTile(
-                  label: l10n.budgetTitle,
-                  icon: Icons.savings_rounded,
-                  background: colors.mint,
-                  iconColor: colors.good,
-                  semanticLabel: l10n.budgetTitle,
-                  onTap: () => _openFeature('/budget'),
-                ),
-                _ActionTile(
-                  label: l10n.focusTitle,
-                  icon: Icons.timer_rounded,
-                  background: colors.peach,
-                  iconColor: colors.bad,
-                  semanticLabel: l10n.focusTitle,
-                  onTap: () => _openFeature('/focus'),
                 ),
               ];
               if (singleColumn) {
@@ -220,7 +257,12 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                         padding: EdgeInsets.only(
                           bottom: i == tiles.length - 1 ? 0 : 10,
                         ),
-                        child: tiles[i],
+                        child: StaggeredEntrance(
+                          index: i + 2,
+                          offset: 10,
+                          scaleFrom: 0.96,
+                          child: tiles[i],
+                        ),
                       ),
                   ],
                 );
@@ -236,9 +278,23 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: <Widget>[
-                            Expanded(child: tiles[row]),
+                            Expanded(
+                              child: StaggeredEntrance(
+                                index: row + 2,
+                                offset: 10,
+                                scaleFrom: 0.96,
+                                child: tiles[row],
+                              ),
+                            ),
                             const SizedBox(width: 10),
-                            Expanded(child: tiles[row + 1]),
+                            Expanded(
+                              child: StaggeredEntrance(
+                                index: row + 3,
+                                offset: 10,
+                                scaleFrom: 0.96,
+                                child: tiles[row + 1],
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -252,45 +308,68 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
             builder: (BuildContext context, BoxConstraints constraints) {
               final double factor =
                   MediaQuery.textScalerOf(context).scale(14) / 14;
-              final bool twoRows = factor >= 1.5 || constraints.maxWidth < 300;
-              final int columns = twoRows ? 2 : 4;
+              final bool compact = factor >= 1.5 || constraints.maxWidth < 300;
+              final int columns = compact ? 3 : 6;
+              const double gap = 4;
               final double width =
-                  (constraints.maxWidth - (columns - 1) * 8) / columns;
+                  (constraints.maxWidth - (columns - 1) * gap) / columns;
               return Wrap(
-                spacing: 8,
+                spacing: gap,
                 runSpacing: 12,
                 children: <Widget>[
                   _CircleShortcut(
+                    index: 0,
                     width: width,
                     label: l10n.quickAddHabit,
-                    icon: Icons.repeat_rounded,
+                    icon: OrrerySymbols.repeat_rounded,
                     background: colors.soft,
                     iconColor: colors.ink,
                     onTap: () => _openFeature('/habits'),
                   ),
                   _CircleShortcut(
+                    index: 1,
                     width: width,
                     label: l10n.quickAddDebt,
-                    icon: Icons.payments_outlined,
+                    icon: OrrerySymbols.payments_rounded,
                     background: colors.soft,
                     iconColor: colors.ink,
                     onTap: () => _openFeature('/debts'),
                   ),
                   _CircleShortcut(
+                    index: 2,
                     width: width,
                     label: l10n.quickAddSavings,
-                    icon: Icons.savings_outlined,
+                    icon: OrrerySymbols.savings_rounded,
                     background: colors.soft,
                     iconColor: colors.ink,
                     onTap: () => _openFeature('/savings'),
                   ),
                   _CircleShortcut(
+                    index: 3,
                     width: width,
                     label: l10n.quickAddAskOri,
-                    icon: Icons.public_rounded,
+                    icon: OrrerySymbols.planet_rounded,
                     background: colors.soft,
                     iconColor: colors.ink,
                     onTap: () => _goBranch('/ori'),
+                  ),
+                  _CircleShortcut(
+                    index: 4,
+                    width: width,
+                    label: l10n.budgetTitle,
+                    icon: OrrerySymbols.pie_chart_rounded,
+                    background: colors.soft,
+                    iconColor: colors.ink,
+                    onTap: () => _openFeature('/budget'),
+                  ),
+                  _CircleShortcut(
+                    index: 5,
+                    width: width,
+                    label: l10n.focusTitle,
+                    icon: OrrerySymbols.timer_rounded,
+                    background: colors.soft,
+                    iconColor: colors.ink,
+                    onTap: () => _openFeature('/focus'),
                   ),
                 ],
               );
@@ -370,7 +449,7 @@ class _ActionTile extends StatelessWidget {
                 Icon(icon, size: 22, color: iconColor),
                 const Spacer(),
                 Icon(
-                  Icons.add_rounded,
+                  OrrerySymbols.add_rounded,
                   size: 20,
                   color: colors.ink.withValues(alpha: 0.55),
                 ),
@@ -381,8 +460,8 @@ class _ActionTile extends StatelessWidget {
               label,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: OrreryTypography.cardTitle(colors.ink)
-                  .copyWith(fontSize: 17, fontWeight: FontWeight.w700),
+              style: OrreryTypography.sectionTitle(colors.ink)
+                  .copyWith(fontSize: 18, height: 1.23),
             ),
           ],
         ),
@@ -393,6 +472,7 @@ class _ActionTile extends StatelessWidget {
 
 class _CircleShortcut extends StatelessWidget {
   const _CircleShortcut({
+    required this.index,
     required this.width,
     required this.label,
     required this.icon,
@@ -401,6 +481,7 @@ class _CircleShortcut extends StatelessWidget {
     required this.onTap,
   });
 
+  final int index;
   final double width;
   final String label;
   final IconData icon;
@@ -411,32 +492,41 @@ class _CircleShortcut extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return SizedBox(
-      width: width,
-      child: OrreryPressable(
-        onTap: onTap,
-        semanticLabel: label,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  color: background,
-                  shape: BoxShape.circle,
+    return StaggeredEntrance(
+      index: index + 2,
+      offset: 8,
+      scaleFrom: 0.9,
+      child: SizedBox(
+        width: width,
+        child: OrreryPressable(
+          onTap: onTap,
+          semanticLabel: label,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: background,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon, size: 22, color: iconColor),
                 ),
-                child: Icon(icon, size: 22, color: iconColor),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: OrreryTypography.labelSmall(colors.ink),
-              ),
-            ],
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: OrreryTypography.labelSmall(colors.ink)
+                        .copyWith(fontSize: 12, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

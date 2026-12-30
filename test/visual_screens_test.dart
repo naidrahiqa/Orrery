@@ -8,13 +8,23 @@ import 'support/harness.dart';
 
 Future<void> _loadFonts() async {
   final FontLoader roboto = FontLoader('Roboto');
-  for (final String weight in <String>['Regular', 'Medium', 'Bold']) {
+  for (final String weight in <String>[
+    'Regular',
+    'Medium',
+    'SemiBold',
+    'Bold',
+  ]) {
     roboto.addFont(rootBundle.load('assets/fonts/Roboto-$weight.ttf'));
   }
   await roboto.load();
-  final FontLoader icons = FontLoader('MaterialIcons');
-  icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
-  await icons.load();
+  final FontLoader flex = FontLoader('Roboto Flex');
+  for (final String weight in <String>['600', '700']) {
+    flex.addFont(rootBundle.load('assets/fonts/RobotoFlex-$weight.ttf'));
+  }
+  await flex.load();
+  final FontLoader symbols = FontLoader('MaterialSymbolsRounded');
+  symbols.addFont(rootBundle.load('assets/fonts/MaterialSymbolsRounded.ttf'));
+  await symbols.load();
 }
 
 Map<String, Object> _appearance({

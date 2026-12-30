@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
@@ -13,6 +15,7 @@ import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_inputs.dart';
+import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
@@ -193,7 +196,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
               FinanceShortcutTile(
                 key: const Key('finance-shortcut-transfer'),
                 label: l10n.financeShortcutTransfer,
-                icon: Icons.swap_horiz_rounded,
+                icon: OrrerySymbols.swap_horiz_rounded,
                 background: colors.tint,
                 iconColor: colors.ink,
                 onTap: () => _openRoute('/transfer'),
@@ -201,7 +204,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
               FinanceShortcutTile(
                 key: const Key('finance-shortcut-budget'),
                 label: l10n.financeShortcutBudget,
-                icon: Icons.savings_outlined,
+                icon: OrrerySymbols.speed_rounded,
                 background: colors.mint,
                 iconColor: colors.ink,
                 onTap: () => _openRoute('/budget'),
@@ -209,7 +212,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
               FinanceShortcutTile(
                 key: const Key('finance-shortcut-statistics'),
                 label: l10n.financeShortcutStatistics,
-                icon: Icons.donut_large_outlined,
+                icon: OrrerySymbols.pie_chart_rounded,
                 background: colors.peach,
                 iconColor: colors.ink,
                 onTap: () => _openRoute('/statistics'),
@@ -217,7 +220,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
               FinanceShortcutTile(
                 key: const Key('finance-shortcut-investments'),
                 label: l10n.financeShortcutInvestments,
-                icon: Icons.show_chart_rounded,
+                icon: OrrerySymbols.show_chart_rounded,
                 background: colors.sky,
                 iconColor: colors.ink,
                 onTap: () => _openRoute('/investments'),
@@ -233,258 +236,310 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Semantics(
-                                header: true,
-                                child: Text(
-                                  l10n.financeTitle,
-                                  style: OrreryTypography.screenTitle(
-                                    colors.ink,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            OrreryIconButton(
-                              key: const Key('finance-search-toggle'),
-                              icon: _searchOpen
-                                  ? Icons.close_rounded
-                                  : Icons.search_rounded,
-                              label: _searchOpen
-                                  ? l10n.financeSearchClear
-                                  : l10n.actionSearch,
-                              background: colors.surface,
-                              onTap: _toggleSearch,
-                            ),
-                          ],
-                        ),
-                        if (_searchOpen) ...<Widget>[
-                          const SizedBox(height: 10),
-                          OrreryTextField(
-                            controller: _search,
-                            fieldKey: const Key('finance-search-field'),
-                            hint: l10n.financeSearchHint,
-                            onChanged: (String value) =>
-                                setState(() => _query = value),
-                          ),
-                        ],
-                        const SizedBox(height: 10),
-                        Row(
-                          children: <Widget>[
-                            Flexible(
-                              child: Text(
-                                l10n.financeTotalBalance,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: OrreryTypography.body(colors.muted)
-                                    .copyWith(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                            OrreryPressable(
-                              key: const Key('finance-privacy'),
-                              onTap: () => ref
-                                  .read(appearanceControllerProvider.notifier)
-                                  .togglePrivacy(),
-                              semanticLabel: privacy
-                                  ? l10n.privacyShow
-                                  : l10n.privacyHide,
-                              child: Padding(
-                                padding: const EdgeInsets.all(6),
-                                child: Icon(
-                                  privacy
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  size: 21,
-                                  color: colors.ink,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: OrreryAnimatedMoney(
-                            valueMinor: snapshot.totalBalanceMinor,
-                            languageCode: languageCode,
-                            hidden: privacy,
-                            hiddenText: l10n.amountMasked,
-                            hiddenLabel: l10n.amountHidden,
-                            animate: !privacy,
-                            style: OrreryTypography.balanceLarge(colors.ink),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-                        Container(
-                          height: 54,
-                          decoration: BoxDecoration(
-                            color: colors.soft,
-                            borderRadius: BorderRadius.circular(99),
-                          ),
+                        StaggeredEntrance(
+                          index: 0,
+                          offset: 8,
                           child: Row(
                             children: <Widget>[
-                              OrreryPressable(
-                                key: const Key('finance-period-prev'),
-                                onTap: () => setState(
-                                  () => _month = addMonths(_month, -1),
-                                ),
-                                semanticLabel: l10n.financePeriodPrev,
-                                child: SizedBox(
-                                  width: 52,
-                                  height: 54,
-                                  child: Icon(
-                                    Icons.chevron_left_rounded,
-                                    size: 24,
-                                    color: colors.ink,
+                              Expanded(
+                                child: Semantics(
+                                  header: true,
+                                  child: Text(
+                                    l10n.financeTitle,
+                                    style: OrreryTypography.screenTitle(
+                                      colors.ink,
+                                    ),
                                   ),
                                 ),
                               ),
-                              Expanded(
+                              OrreryIconButton(
+                                key: const Key('finance-search-toggle'),
+                                icon: _searchOpen
+                                    ? OrrerySymbols.close_rounded
+                                    : OrrerySymbols.search_rounded,
+                                label: _searchOpen
+                                    ? l10n.financeSearchClear
+                                    : l10n.actionSearch,
+                                background: colors.surface,
+                                onTap: _toggleSearch,
+                              ),
+                            ],
+                          ),
+                        ),
+                        AnimatedSwitcher(
+                          duration: OrreryMotion.of(context, OrreryMotion.fast),
+                          switchInCurve: Curves.easeOutCubic,
+                          switchOutCurve: Curves.easeInCubic,
+                          transitionBuilder:
+                              (Widget child, Animation<double> animation) {
+                                return FadeTransition(
+                                  opacity: animation,
+                                  child: SizeTransition(
+                                    sizeFactor: animation,
+                                    alignment: Alignment.topCenter,
+                                    child: child,
+                                  ),
+                                );
+                              },
+                          child: _searchOpen
+                              ? Padding(
+                                  key: const ValueKey<bool>(true),
+                                  padding: const EdgeInsets.only(top: 10),
+                                  child: OrreryTextField(
+                                    controller: _search,
+                                    fieldKey: const Key('finance-search-field'),
+                                    hint: l10n.financeSearchHint,
+                                    onChanged: (String value) =>
+                                        setState(() => _query = value),
+                                  ),
+                                )
+                              : const SizedBox.shrink(
+                                  key: ValueKey<bool>(false),
+                                ),
+                        ),
+                        const SizedBox(height: 10),
+                        StaggeredEntrance(
+                          index: 1,
+                          offset: 8,
+                          child: Row(
+                            children: <Widget>[
+                              Flexible(
                                 child: Text(
-                                  formatMonthYear(_month, languageCode),
-                                  textAlign: TextAlign.center,
+                                  l10n.financeTotalBalance,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: OrreryTypography.label(colors.ink)
+                                  style: OrreryTypography.body(colors.muted)
                                       .copyWith(
                                         fontSize: 16,
-                                        fontWeight: FontWeight.w700,
+                                        fontWeight: FontWeight.w500,
                                       ),
                                 ),
                               ),
+                              const SizedBox(width: 4),
                               OrreryPressable(
-                                key: const Key('finance-period-next'),
-                                onTap: () => setState(
-                                  () => _month = addMonths(_month, 1),
-                                ),
-                                semanticLabel: l10n.financePeriodNext,
-                                child: SizedBox(
-                                  width: 52,
-                                  height: 54,
+                                key: const Key('finance-privacy'),
+                                onTap: () => ref
+                                    .read(appearanceControllerProvider.notifier)
+                                    .togglePrivacy(),
+                                semanticLabel: privacy
+                                    ? l10n.privacyShow
+                                    : l10n.privacyHide,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(6),
                                   child: Icon(
-                                    Icons.chevron_right_rounded,
-                                    size: 24,
+                                    privacy
+                                        ? OrrerySymbols.visibility_off_rounded
+                                        : OrrerySymbols.visibility_rounded,
+                                    size: 21,
                                     color: colors.ink,
                                   ),
                                 ),
                               ),
                             ],
+                          ),
+                        ),
+                        StaggeredEntrance(
+                          index: 2,
+                          offset: 10,
+                          scaleFrom: 0.97,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: OrreryAnimatedMoney(
+                              valueMinor: snapshot.totalBalanceMinor,
+                              languageCode: languageCode,
+                              hidden: privacy,
+                              hiddenText: l10n.amountMasked,
+                              hiddenLabel: l10n.amountHidden,
+                              animate: !privacy,
+                              style: OrreryTypography.balanceLarge(colors.ink),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        StaggeredEntrance(
+                          index: 3,
+                          offset: 8,
+                          child: Container(
+                            height: 54,
+                            decoration: BoxDecoration(
+                              color: colors.soft,
+                              borderRadius: BorderRadius.circular(99),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                OrreryPressable(
+                                  key: const Key('finance-period-prev'),
+                                  onTap: () => setState(
+                                    () => _month = addMonths(_month, -1),
+                                  ),
+                                  semanticLabel: l10n.financePeriodPrev,
+                                  child: SizedBox(
+                                    width: 52,
+                                    height: 54,
+                                    child: Icon(
+                                      OrrerySymbols.chevron_left_rounded,
+                                      size: 24,
+                                      color: colors.ink,
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    formatMonthYear(_month, languageCode),
+                                    textAlign: TextAlign.center,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: OrreryTypography.label(colors.ink)
+                                        .copyWith(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                ),
+                                OrreryPressable(
+                                  key: const Key('finance-period-next'),
+                                  onTap: () => setState(
+                                    () => _month = addMonths(_month, 1),
+                                  ),
+                                  semanticLabel: l10n.financePeriodNext,
+                                  child: SizedBox(
+                                    width: 52,
+                                    height: 54,
+                                    child: Icon(
+                                      OrrerySymbols.chevron_right_rounded,
+                                      size: 24,
+                                      color: colors.ink,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 14),
-                        OrreryCard(
-                          borderRadius: BorderRadius.circular(28),
-                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              if (stackTotals)
-                                Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: <Widget>[
-                                    incomeStat,
-                                    const SizedBox(height: 12),
-                                    expenseStat,
-                                  ],
-                                )
-                              else
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Expanded(child: incomeStat),
-                                    const SizedBox(width: 16),
-                                    Expanded(child: expenseStat),
-                                  ],
+                        StaggeredEntrance(
+                          index: 4,
+                          offset: 12,
+                          scaleFrom: 0.98,
+                          child: OrreryCard(
+                            borderRadius: BorderRadius.circular(28),
+                            padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                if (stackTotals)
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: <Widget>[
+                                      incomeStat,
+                                      const SizedBox(height: 12),
+                                      expenseStat,
+                                    ],
+                                  )
+                                else
+                                  Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Expanded(child: incomeStat),
+                                      const SizedBox(width: 16),
+                                      Expanded(child: expenseStat),
+                                    ],
+                                  ),
+                                const SizedBox(height: 8),
+                                CashFlowChart(
+                                  buckets: buckets,
+                                  month: _month,
+                                  languageCode: languageCode,
+                                  privacy: privacy,
                                 ),
-                              const SizedBox(height: 8),
-                              CashFlowChart(
-                                buckets: buckets,
-                                month: _month,
-                                languageCode: languageCode,
-                                privacy: privacy,
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                         const SizedBox(height: 16),
-                        if (compactShortcuts)
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 12,
-                            children: <Widget>[
-                              for (final Widget tile in shortcuts)
-                                SizedBox(
-                                  width: (screenWidth - inset * 2 - 8) / 2,
-                                  child: tile,
+                        StaggeredEntrance(
+                          index: 5,
+                          offset: 10,
+                          child: compactShortcuts
+                              ? Wrap(
+                                  spacing: 8,
+                                  runSpacing: 12,
+                                  children: <Widget>[
+                                    for (final Widget tile in shortcuts)
+                                      SizedBox(
+                                        width:
+                                            (screenWidth - inset * 2 - 8) / 2,
+                                        child: tile,
+                                      ),
+                                  ],
+                                )
+                              : Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    for (
+                                      int i = 0;
+                                      i < shortcuts.length;
+                                      i++
+                                    ) ...<Widget>[
+                                      if (i > 0) const SizedBox(width: 8),
+                                      Expanded(child: shortcuts[i]),
+                                    ],
+                                  ],
                                 ),
-                            ],
-                          )
-                        else
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              for (
-                                int i = 0;
-                                i < shortcuts.length;
-                                i++
-                              ) ...<Widget>[
-                                if (i > 0) const SizedBox(width: 8),
-                                Expanded(child: shortcuts[i]),
-                              ],
-                            ],
-                          ),
+                        ),
                         const SizedBox(height: 18),
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Semantics(
-                                header: true,
-                                child: Text(
-                                  l10n.financeWallets,
-                                  style: OrreryTypography.sectionTitle(
-                                    colors.ink,
-                                  ).copyWith(fontSize: 24),
+                        StaggeredEntrance(
+                          index: 6,
+                          offset: 8,
+                          child: Row(
+                            children: <Widget>[
+                              Expanded(
+                                child: Semantics(
+                                  header: true,
+                                  child: Text(
+                                    l10n.financeWallets,
+                                    style: OrreryTypography.sectionTitle(
+                                      colors.ink,
+                                    ).copyWith(fontSize: 24),
+                                  ),
                                 ),
                               ),
-                            ),
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Text(
-                                  '${safeWalletIndex + 1} / ${wallets.length}',
-                                  style: OrreryTypography.label(colors.brand)
-                                      .copyWith(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                ),
-                                const SizedBox(width: 4),
-                                Icon(
-                                  Icons.arrow_forward_rounded,
-                                  size: 16,
-                                  color: colors.brand,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(width: 10),
-                            OrreryIconButton(
-                              key: const Key('finance-add-wallet'),
-                              icon: Icons.add_rounded,
-                              label: l10n.financeAddWallet,
-                              background: colors.tint,
-                              foreground: colors.brand,
-                              size: 38,
-                              iconSize: 20,
-                              onTap: () =>
-                                  unawaited(_addWallet(wallets.length)),
-                            ),
-                          ],
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Text(
+                                    '${safeWalletIndex + 1} / ${wallets.length}',
+                                    style: OrreryTypography.label(colors.brand)
+                                        .copyWith(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Icon(
+                                    OrrerySymbols.arrow_forward_rounded,
+                                    size: 16,
+                                    color: colors.brand,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(width: 10),
+                              OrreryIconButton(
+                                key: const Key('finance-add-wallet'),
+                                icon: OrrerySymbols.add_rounded,
+                                label: l10n.financeAddWallet,
+                                background: colors.tint,
+                                foreground: colors.brand,
+                                size: 38,
+                                iconSize: 20,
+                                onTap: () =>
+                                    unawaited(_addWallet(wallets.length)),
+                              ),
+                            ],
+                          ),
                         ),
                         const SizedBox(height: 12),
                       ],
@@ -496,7 +551,7 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                       ? Padding(
                           padding: EdgeInsets.symmetric(horizontal: inset),
                           child: OrreryEmptyState(
-                            icon: Icons.account_balance_wallet_rounded,
+                            icon: OrrerySymbols.account_balance_wallet_rounded,
                             title: l10n.financeEmptyTitle,
                             body: l10n.financeEmptyBody,
                             actionLabel: l10n.financeAddWallet,
@@ -545,8 +600,8 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                           Row(
                                             children: <Widget>[
                                               Icon(
-                                                Icons
-                                                    .account_balance_wallet_outlined,
+                                                OrrerySymbols
+                                                    .account_balance_wallet_rounded,
                                                 size: 22,
                                                 color: colors.onWallet,
                                               ),
@@ -571,7 +626,8 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                                 ),
                                               ),
                                               Icon(
-                                                Icons.more_horiz_rounded,
+                                                OrrerySymbols
+                                                    .more_horiz_rounded,
                                                 size: 24,
                                                 color: colors.onWallet
                                                     .withValues(alpha: 0.9),
@@ -674,13 +730,18 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                       itemCount: visibleEntries.length,
                       itemBuilder: (BuildContext context, int index) {
                         final Entry entry = visibleEntries[index];
-                        return EntryCard(
-                          key: ValueKey<String>('finance-entry-${entry.id}'),
-                          entry: entry,
-                          walletName: walletNameOf(entry.walletId),
-                          languageCode: languageCode,
-                          privacy: privacy,
-                          onTap: () => context.push('/entry/${entry.id}'),
+                        return StaggeredEntrance(
+                          key: ValueKey<String>('finance-entrance-${entry.id}'),
+                          index: index.clamp(0, 4),
+                          offset: 10,
+                          child: EntryCard(
+                            key: ValueKey<String>('finance-entry-${entry.id}'),
+                            entry: entry,
+                            walletName: walletNameOf(entry.walletId),
+                            languageCode: languageCode,
+                            privacy: privacy,
+                            onTap: () => context.push('/entry/${entry.id}'),
+                          ),
                         );
                       },
                     ),

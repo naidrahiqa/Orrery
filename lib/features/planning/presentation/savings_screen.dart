@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_elevation.dart';
@@ -185,7 +187,7 @@ class SavingsScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             if (goals.isEmpty)
               OrreryEmptyState(
-                icon: Icons.savings_rounded,
+                icon: OrrerySymbols.savings_rounded,
                 title: l10n.savingsEmptyTitle,
                 body: l10n.savingsEmptyBody,
                 actionLabel: l10n.savingsAddTitle,
@@ -249,7 +251,7 @@ class _SavingsGoalCard extends StatelessWidget {
           Row(
             children: <Widget>[
               PlanIconBadge(
-                icon: Icons.savings_rounded,
+                icon: OrrerySymbols.savings_rounded,
                 background: accent.withValues(alpha: 0.16),
                 foreground: accent,
               ),
@@ -301,7 +303,7 @@ class _SavingsGoalCard extends StatelessWidget {
                   child: OrreryPill(
                     key: ValueKey<String>('savings-deposit-${goal.id}'),
                     label: l10n.savingsAddFunds,
-                    icon: Icons.add_rounded,
+                    icon: OrrerySymbols.add_rounded,
                     background: colors.tint,
                     foreground: colors.brand,
                     onTap: onDeposit,
@@ -310,7 +312,7 @@ class _SavingsGoalCard extends StatelessWidget {
               ),
               OrreryIconButton(
                 key: ValueKey<String>('savings-delete-${goal.id}'),
-                icon: Icons.delete_outline_rounded,
+                icon: OrrerySymbols.delete_outline_rounded,
                 label: l10n.actionDelete,
                 size: 42,
                 iconSize: 20,
@@ -424,7 +426,7 @@ class _SavingsGoalDialogState extends State<_SavingsGoalDialog> {
     final OrreryColors colors = context.colors;
     return OrreryDialog(
       title: l10n.savingsAddTitle,
-      icon: Icons.savings_rounded,
+      icon: OrrerySymbols.savings_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,
@@ -589,7 +591,7 @@ class _SavingsDepositDialogState extends State<_SavingsDepositDialog> {
       title: l10n.savingsDepositTitle(
         localizedSeedText(l10n, widget.goal.name),
       ),
-      icon: Icons.add_card_rounded,
+      icon: OrrerySymbols.add_card_rounded,
       actions: <Widget>[
         OrreryGhostButton(
           label: l10n.actionCancel,

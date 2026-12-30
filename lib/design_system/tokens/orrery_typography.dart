@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Type tokens for Orrery V4. Display, headings, amounts and body copy use
-/// Roboto; monetary values enable tabular figures so digits stay aligned in
-/// lists, charts and totals.
+/// Type tokens for Orrery V4. Headings, display copy and amounts use Roboto
+/// Flex with optical styling; body and controls use Roboto. Monetary values
+/// enable tabular figures so digits stay aligned in lists, charts and totals.
 abstract final class OrreryTypography {
   static const String bodyFamily = 'Roboto';
-  static const String headingFamily = 'Roboto';
+  static const String headingFamily = 'Roboto Flex';
 
   static const List<FontFeature> _tabular = <FontFeature>[
     FontFeature.tabularFigures(),
@@ -15,134 +15,141 @@ abstract final class OrreryTypography {
     fontFamily: headingFamily,
     fontSize: 27,
     fontWeight: FontWeight.w700,
-    height: 1.15,
-    letterSpacing: -0.3,
+    height: 1.23,
   );
   static const TextStyle _screenTitle = TextStyle(
     fontFamily: headingFamily,
     fontSize: 32,
     fontWeight: FontWeight.w700,
-    height: 1.15,
-    letterSpacing: -0.4,
+    height: 1.23,
+    letterSpacing: -0.8,
   );
   static const TextStyle _sheetTitle = TextStyle(
     fontFamily: headingFamily,
-    fontSize: 32,
+    fontSize: 28,
     fontWeight: FontWeight.w700,
-    height: 1.15,
-    letterSpacing: -0.3,
+    height: 1.23,
+    letterSpacing: -0.4,
   );
   static const TextStyle _sectionTitle = TextStyle(
     fontFamily: headingFamily,
     fontSize: 20,
     fontWeight: FontWeight.w700,
-    height: 1.2,
+    height: 1.23,
   );
   static const TextStyle _cardTitle = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 16,
     fontWeight: FontWeight.w600,
     height: 1.3,
+    letterSpacing: 0.05,
   );
   static const TextStyle _body = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 15,
     fontWeight: FontWeight.w400,
     height: 1.45,
+    letterSpacing: 0.05,
   );
   static const TextStyle _bodyStrong = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 15,
     fontWeight: FontWeight.w600,
     height: 1.35,
+    letterSpacing: 0.05,
   );
   static const TextStyle _bodySmall = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 13,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     height: 1.4,
+    letterSpacing: 0.12,
   );
   static const TextStyle _label = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 13,
     fontWeight: FontWeight.w600,
-    height: 1.3,
+    height: 1.25,
+    letterSpacing: 0.14,
   );
   static const TextStyle _labelSmall = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 12,
     fontWeight: FontWeight.w500,
     height: 1.3,
+    letterSpacing: 0.12,
   );
   static const TextStyle _caption = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 11,
     fontWeight: FontWeight.w500,
     height: 1.25,
+    letterSpacing: 0.18,
   );
   static const TextStyle _button = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 16,
     fontWeight: FontWeight.w600,
-    height: 1.2,
+    height: 1.23,
+    letterSpacing: 0.05,
   );
   static const TextStyle _navLabel = TextStyle(
     fontFamily: bodyFamily,
     fontSize: 12,
     fontWeight: FontWeight.w600,
     height: 1.2,
+    letterSpacing: 0.05,
   );
   static const TextStyle _heroAmount = TextStyle(
     fontFamily: headingFamily,
     fontSize: 41,
     fontWeight: FontWeight.w600,
-    height: 1.12,
-    letterSpacing: -0.8,
+    height: 1.23,
+    letterSpacing: -1.025,
     fontFeatures: _tabular,
   );
   static const TextStyle _balanceLarge = TextStyle(
     fontFamily: headingFamily,
     fontSize: 40,
-    fontWeight: FontWeight.w700,
-    height: 1.12,
-    letterSpacing: -0.8,
+    fontWeight: FontWeight.w600,
+    height: 1.23,
+    letterSpacing: -1.0,
     fontFeatures: _tabular,
   );
   static const TextStyle _amountLarge = TextStyle(
     fontFamily: headingFamily,
     fontSize: 28,
-    fontWeight: FontWeight.w700,
-    height: 1.15,
-    letterSpacing: -0.3,
+    fontWeight: FontWeight.w600,
+    height: 1.23,
     fontFeatures: _tabular,
   );
   static const TextStyle _amountMedium = TextStyle(
     fontFamily: headingFamily,
     fontSize: 20,
     fontWeight: FontWeight.w700,
-    height: 1.2,
+    height: 1.23,
     fontFeatures: _tabular,
   );
   static const TextStyle _amountSmall = TextStyle(
     fontFamily: headingFamily,
     fontSize: 15,
     fontWeight: FontWeight.w600,
-    height: 1.2,
+    height: 1.23,
     fontFeatures: _tabular,
   );
   static const TextStyle _composerAmount = TextStyle(
     fontFamily: headingFamily,
-    fontSize: 44,
-    fontWeight: FontWeight.w700,
-    height: 1.1,
-    letterSpacing: -0.8,
+    fontSize: 40,
+    fontWeight: FontWeight.w600,
+    height: 1.2,
+    letterSpacing: -0.9,
     fontFeatures: _tabular,
   );
   static const TextStyle _keypad = TextStyle(
     fontFamily: headingFamily,
     fontSize: 24,
     fontWeight: FontWeight.w600,
-    height: 1.1,
+    height: 1.2,
     fontFeatures: _tabular,
   );
 

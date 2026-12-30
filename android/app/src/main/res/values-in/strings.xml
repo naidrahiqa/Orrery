@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_title">Orrery</string>
+    <string name="widget_description">Saldo dompet, anggaran hari ini, dan progres agenda</string>
+    <string name="widget_total_label">Saldo dompet</string>
+    <string name="widget_available_label">Tersedia hari ini</string>
+    <string name="widget_agenda_label">Progres agenda</string>
+    <string name="widget_empty">Buka Orrery untuk sinkron</string>
+</resources>

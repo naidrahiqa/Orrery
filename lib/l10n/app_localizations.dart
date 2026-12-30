@@ -101,6 +101,18 @@ abstract class AppLocalizations {
   /// **'Orrery'**
   String get appName;
 
+  /// No description provided for @homeAllCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re all caught up.'**
+  String get homeAllCaughtUp;
+
+  /// No description provided for @homeNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get homeNotifications;
+
   /// No description provided for @navHome.
   ///
   /// In en, this message translates to:
@@ -743,6 +755,24 @@ abstract class AppLocalizations {
   /// **'Today’s summary'**
   String get agendaSummaryTitle;
 
+  /// No description provided for @agendaAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get agendaAllDone;
+
+  /// No description provided for @agendaRemainingMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} activities left'**
+  String agendaRemainingMany(int count);
+
+  /// No description provided for @agendaRemainingOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One activity left'**
+  String get agendaRemainingOne;
+
   /// No description provided for @agendaProgressCount.
   ///
   /// In en, this message translates to:
@@ -752,7 +782,7 @@ abstract class AppLocalizations {
   /// No description provided for @agendaStart.
   ///
   /// In en, this message translates to:
-  /// **'Start'**
+  /// **'Start focus'**
   String get agendaStart;
 
   /// No description provided for @agendaPause.
@@ -856,6 +886,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get agendaStageCancelled;
+
+  /// No description provided for @agendaCategoryPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get agendaCategoryPersonal;
+
+  /// No description provided for @agendaCategoryWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get agendaCategoryWork;
 
   /// No description provided for @agendaModeNew.
   ///
@@ -1280,7 +1322,7 @@ abstract class AppLocalizations {
   /// No description provided for @financeShortcutInvestments.
   ///
   /// In en, this message translates to:
-  /// **'Investments'**
+  /// **'Investment'**
   String get financeShortcutInvestments;
 
   /// No description provided for @financeWallets.
@@ -1499,6 +1541,12 @@ abstract class AppLocalizations {
   /// **'Today'**
   String get oriTodayTitle;
 
+  /// No description provided for @oriScheduleDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule dinner'**
+  String get oriScheduleDinner;
+
   /// No description provided for @oriGreeting.
   ///
   /// In en, this message translates to:
@@ -1520,26 +1568,44 @@ abstract class AppLocalizations {
   /// No description provided for @oriPhaseNote.
   ///
   /// In en, this message translates to:
-  /// **'Cloud conversations connect in a later phase. The insights below are calculated directly from the data on this device.'**
+  /// **'Cloud AI is optional — add a free provider key in Ori settings. Without a key, insights stay calculated on this device.'**
   String get oriPhaseNote;
 
   /// No description provided for @oriSuggestionBudget.
   ///
   /// In en, this message translates to:
-  /// **'How much budget is left today?'**
+  /// **'Budget left'**
   String get oriSuggestionBudget;
 
   /// No description provided for @oriSuggestionSpending.
   ///
   /// In en, this message translates to:
-  /// **'Where did my money go this month?'**
+  /// **'Monthly spending'**
   String get oriSuggestionSpending;
 
   /// No description provided for @oriSuggestionAgenda.
   ///
   /// In en, this message translates to:
-  /// **'What’s my next agenda?'**
+  /// **'Next agenda'**
   String get oriSuggestionAgenda;
+
+  /// No description provided for @oriPromptAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s my next agenda?'**
+  String get oriPromptAgenda;
+
+  /// No description provided for @oriPromptSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Where did my money go this month?'**
+  String get oriPromptSpending;
+
+  /// No description provided for @oriPromptBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s left in my budget?'**
+  String get oriPromptBudget;
 
   /// No description provided for @oriAskHint.
   ///
@@ -3908,6 +3974,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Session interrupted'**
   String get focusInterruptedTitle;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEdit;
+
+  /// No description provided for @profilePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get profilePhoto;
+
+  /// No description provided for @profilePhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a preset avatar or pick a photo from your gallery. Photos stay on this device.'**
+  String get profilePhotoHint;
+
+  /// No description provided for @profilePhotoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get profilePhotoGallery;
+
+  /// No description provided for @profilePhotoPresets.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset avatars'**
+  String get profilePhotoPresets;
+
+  /// No description provided for @profilePhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profilePhotoRemove;
+
+  /// No description provided for @profilePhotoPickFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the gallery. Try again.'**
+  String get profilePhotoPickFailed;
+
+  /// No description provided for @profilePresetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar preset {number}'**
+  String profilePresetLabel(int number);
+
+  /// No description provided for @profileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get profileName;
+
+  /// No description provided for @profileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How Ori greets you'**
+  String get profileNameHint;
+
+  /// No description provided for @profileNameSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save name'**
+  String get profileNameSave;
+
+  /// No description provided for @profileNameSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Name updated.'**
+  String get profileNameSaved;
+
+  /// No description provided for @profileDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample profile'**
+  String get profileDemo;
+
+  /// No description provided for @profileLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local profile'**
+  String get profileLocal;
+
+  /// No description provided for @profileNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No profile selected'**
+  String get profileNone;
+
+  /// No description provided for @profileLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Local-first account. Data stays on this device.'**
+  String get profileLocalNote;
+
+  /// No description provided for @sectionInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates & holidays'**
+  String get sectionInfo;
+
+  /// No description provided for @homeWidgetsManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage widgets'**
+  String get homeWidgetsManage;
+
+  /// No description provided for @homeWidgetsVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide home widgets'**
+  String get homeWidgetsVisibility;
+
+  /// No description provided for @homeWidgetHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide widget'**
+  String get homeWidgetHide;
+
+  /// No description provided for @homeWidgetShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show widget'**
+  String get homeWidgetShow;
+
+  /// No description provided for @homeWidgetsAllHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'All home widgets are hidden.'**
+  String get homeWidgetsAllHidden;
+
+  /// No description provided for @infoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates & holidays'**
+  String get infoTitle;
+
+  /// No description provided for @infoRatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rates'**
+  String get infoRatesTitle;
+
+  /// No description provided for @infoNextHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'Next holiday'**
+  String get infoNextHoliday;
+
+  /// No description provided for @infoEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Load free exchange rates and Indonesian public holidays.'**
+  String get infoEmpty;
+
+  /// No description provided for @infoLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load data'**
+  String get infoLoad;
+
+  /// No description provided for @infoRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get infoRefresh;
+
+  /// No description provided for @infoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get infoLoading;
+
+  /// No description provided for @infoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load data. Check your connection.'**
+  String get infoError;
+
+  /// No description provided for @infoUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {time}'**
+  String infoUpdated(String time);
+
+  /// No description provided for @infoRate.
+  ///
+  /// In en, this message translates to:
+  /// **'1 {code} = {amount}'**
+  String infoRate(String code, String amount);
+
+  /// No description provided for @infoHolidayOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {name}'**
+  String infoHolidayOn(String date, String name);
+
+  /// No description provided for @infoNoHoliday.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming holiday found.'**
+  String get infoNoHoliday;
+
+  /// No description provided for @infoNoRates.
+  ///
+  /// In en, this message translates to:
+  /// **'No rates available.'**
+  String get infoNoRates;
+
+  /// No description provided for @oriSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori AI settings'**
+  String get oriSettings;
+
+  /// No description provided for @oriAiMode.
+  ///
+  /// In en, this message translates to:
+  /// **'AI mode'**
+  String get oriAiMode;
+
+  /// No description provided for @oriAiLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local only · no network'**
+  String get oriAiLocal;
+
+  /// No description provided for @oriAiGroq.
+  ///
+  /// In en, this message translates to:
+  /// **'Groq (free API key)'**
+  String get oriAiGroq;
+
+  /// No description provided for @oriAiGemini.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Gemini (free API key)'**
+  String get oriAiGemini;
+
+  /// No description provided for @oriAiOpenRouter.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenRouter (free models)'**
+  String get oriAiOpenRouter;
+
+  /// No description provided for @oriAiApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get oriAiApiKey;
+
+  /// No description provided for @oriAiApiKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored on this device only'**
+  String get oriAiApiKeyHint;
+
+  /// No description provided for @oriAiModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get oriAiModel;
+
+  /// No description provided for @oriAiModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave blank for default'**
+  String get oriAiModelHint;
+
+  /// No description provided for @oriAiSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save AI settings'**
+  String get oriAiSave;
+
+  /// No description provided for @oriAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud AI sends your question and a minimal ledger summary to the provider you choose. Privacy mode masks amounts. Your key stays on this device except when calling that provider.'**
+  String get oriAiNote;
+
+  /// No description provided for @oriCloudMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud AI · {provider}'**
+  String oriCloudMode(String provider);
+
+  /// No description provided for @oriThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ori is thinking…'**
+  String get oriThinking;
+
+  /// No description provided for @oriCloudError.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud AI couldn’t be reached — showing the local answer.'**
+  String get oriCloudError;
+
+  /// No description provided for @oriCloudMissingKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a free API key in Ori settings to use cloud AI.'**
+  String get oriCloudMissingKey;
 }
 
 class _AppLocalizationsDelegate

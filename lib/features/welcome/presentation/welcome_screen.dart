@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/providers/core_providers.dart';
@@ -11,6 +14,8 @@ import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
+import '../../../design_system/widgets/orrery_motion.dart';
+import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../ledger/application/ledger_providers.dart';
 import '../../ledger/data/ledger_repository.dart';
@@ -62,157 +67,149 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
 
     return Scaffold(
       backgroundColor: colors.bg,
-      body: Stack(
-        children: <Widget>[
-          Positioned.fill(
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    center: const Alignment(0, -0.62),
-                    radius: 1.1,
-                    colors: <Color>[
-                      colors.brand.withValues(alpha: 0.09),
-                      colors.bg.withValues(alpha: 0),
-                    ],
+      body: SafeArea(
+        child: Column(
+          children: <Widget>[
+            Padding(
+              padding: EdgeInsets.fromLTRB(inset, 8, inset, 0),
+              child: Row(
+                children: <Widget>[
+                  Icon(
+                    OrrerySymbols.planet_rounded,
+                    color: colors.brand,
+                    size: 31,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l10n.appName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: OrreryTypography.screenTitle(colors.ink)
+                          .copyWith(fontSize: 30, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  OrreryPressable(
+                    key: const Key('welcome-appearance'),
+                    onTap: () => context.push('/appearance'),
+                    semanticLabel: l10n.onboardingAppearance,
+                    child: Container(
+                      height: 36,
+                      constraints: const BoxConstraints(minWidth: 46),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: colors.tint,
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                      child: Text(
+                        Localizations.localeOf(context).languageCode
+                            .toUpperCase(),
+                        style: OrreryTypography.label(
+                          colors.brand,
+                        ).copyWith(fontSize: 13, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(inset, 8, inset, 20),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        SizedBox(
+                          height: 258,
+                          child: Center(
+                            child: StaggeredEntrance(
+                              index: 0,
+                              offset: 0,
+                              scaleFrom: 0.86,
+                              rotationFrom: -0.035,
+                              child: Image.asset(
+                                'assets/images/orrery/planet-cutout.webp',
+                                width: 400,
+                                height: 258,
+                                fit: BoxFit.contain,
+                                excludeFromSemantics: true,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        StaggeredEntrance(
+                          index: 1,
+                          child: MediaQuery.withClampedTextScaling(
+                            maxScaleFactor: 1.35,
+                            child: Text(
+                              l10n.onboardingHeadline,
+                              style: OrreryTypography.screenTitle(colors.ink)
+                                  .copyWith(
+                                    fontSize: 35,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: -0.875,
+                                    height: 1.18,
+                                  ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        StaggeredEntrance(
+                          index: 2,
+                          child: Text(
+                            l10n.onboardingBody,
+                            style: OrreryTypography.body(colors.muted).copyWith(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w500,
+                              height: 1.35,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 24),
+                        StaggeredEntrance(
+                          index: 3,
+                          child: OrreryPrimaryButton(
+                            key: const Key('onboarding-demo'),
+                            label: l10n.onboardingSample,
+                            busy: _busy == DataProfile.demo,
+                            onPressed: busy
+                                ? null
+                                : () => unawaited(_choose(DataProfile.demo)),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        StaggeredEntrance(
+                          index: 4,
+                          child: OrrerySecondaryButton(
+                            key: const Key('onboarding-local'),
+                            label: l10n.onboardingLocal,
+                            onPressed: busy
+                                ? null
+                                : () => unawaited(_choose(DataProfile.local)),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        StaggeredEntrance(
+                          index: 5,
+                          child: Text(
+                            l10n.onboardingLocalHint,
+                            textAlign: TextAlign.center,
+                            style: OrreryTypography.labelSmall(colors.muted),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          SafeArea(
-            child: Column(
-              children: <Widget>[
-                Padding(
-                  padding: EdgeInsets.fromLTRB(inset, 8, inset, 0),
-                  child: Row(
-                    children: <Widget>[
-                      Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: colors.tint,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          Icons.public_rounded,
-                          color: colors.brand,
-                          size: 23,
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          l10n.appName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: OrreryTypography.screenTitle(
-                            colors.ink,
-                          ).copyWith(fontSize: 30, fontWeight: FontWeight.w700),
-                        ),
-                      ),
-                      OrreryIconButton(
-                        key: const Key('welcome-appearance'),
-                        icon: Icons.settings_outlined,
-                        label: l10n.onboardingAppearance,
-                        background: colors.surface,
-                        onTap: () => context.push('/appearance'),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(inset, 4, inset, 24),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 520),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: <Widget>[
-                            SizedBox(
-                              height: 256,
-                              child: Center(
-                                child: Image.asset(
-                                  'assets/images/orrery/planet-cutout.webp',
-                                  width: 420,
-                                  height: 256,
-                                  fit: BoxFit.contain,
-                                  excludeFromSemantics: true,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            MediaQuery.withClampedTextScaling(
-                              maxScaleFactor: 1.35,
-                              child: Text(
-                                l10n.onboardingHeadline,
-                                style: OrreryTypography.screenTitle(colors.ink)
-                                    .copyWith(
-                                      fontSize: 32,
-                                      fontWeight: FontWeight.w700,
-                                      height: 1.16,
-                                    ),
-                              ),
-                            ),
-                            const SizedBox(height: 14),
-                            Text(
-                              l10n.onboardingBody,
-                              style: OrreryTypography.body(colors.muted)
-                                  .copyWith(fontSize: 16, height: 1.45),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              children: <Widget>[
-                                Icon(
-                                  Icons.lock_outline_rounded,
-                                  size: 15,
-                                  color: colors.muted,
-                                ),
-                                const SizedBox(width: 6),
-                                Flexible(
-                                  child: Text(
-                                    l10n.onboardingOffline,
-                                    style: OrreryTypography.labelSmall(
-                                      colors.muted,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 22),
-                            OrreryPrimaryButton(
-                              key: const Key('onboarding-demo'),
-                              label: l10n.onboardingSample,
-                              busy: _busy == DataProfile.demo,
-                              onPressed: busy
-                                  ? null
-                                  : () => unawaited(_choose(DataProfile.demo)),
-                            ),
-                            const SizedBox(height: 12),
-                            OrrerySecondaryButton(
-                              key: const Key('onboarding-local'),
-                              label: l10n.onboardingLocal,
-                              onPressed: busy
-                                  ? null
-                                  : () => unawaited(_choose(DataProfile.local)),
-                            ),
-                            const SizedBox(height: 14),
-                            Text(
-                              l10n.onboardingLocalHint,
-                              textAlign: TextAlign.center,
-                              style: OrreryTypography.labelSmall(colors.muted),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../design_system/icons/orrery_symbols.dart';
+
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_tokens.dart';
@@ -82,7 +84,11 @@ class _ColorSwatch extends StatelessWidget {
               ),
             ),
             child: selected
-                ? Icon(Icons.check_rounded, color: colors.onWallet, size: 20)
+                ? Icon(
+                    OrrerySymbols.check_rounded,
+                    color: colors.onWallet,
+                    size: 20,
+                  )
                 : null,
           ),
         ),

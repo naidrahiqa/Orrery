@@ -1,8 +1,11 @@
 import 'dart:math' as math;
 
+import 'package:animations/animations.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens/orrery_tokens.dart';
+
+export '../tokens/orrery_tokens.dart' show OrreryMotion;
 
 /// One-shot fade + slide used to stagger dashboard sections (24 ms per item,
 /// capped at 96 ms). It never loops, so tests and battery are not affected by
@@ -13,11 +16,15 @@ class StaggeredEntrance extends StatelessWidget {
     required this.index,
     required this.child,
     this.offset = 14,
+    this.scaleFrom = 1,
+    this.rotationFrom = 0,
   });
 
   final int index;
   final Widget child;
   final double offset;
+  final double scaleFrom;
+  final double rotationFrom;
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +40,56 @@ class StaggeredEntrance extends StatelessWidget {
       duration: Duration(milliseconds: totalMs),
       curve: Interval(begin, 1, curve: Curves.easeOutCubic),
       builder: (BuildContext context, double t, Widget? child) {
-        return Opacity(
-          opacity: t.clamp(0.0, 1.0),
-          child: Transform.translate(
-            offset: Offset(0, offset * (1 - t)),
-            child: child,
-          ),
+        final double eased = t.clamp(0.0, 1.0);
+        Widget result = Transform.translate(
+          offset: Offset(0, offset * (1 - eased)),
+          child: child,
         );
+        if (scaleFrom != 1) {
+          result = Transform.scale(
+            scale: scaleFrom + (1 - scaleFrom) * eased,
+            child: result,
+          );
+        }
+        if (rotationFrom != 0) {
+          result = Transform.rotate(
+            angle: rotationFrom * (1 - eased),
+            child: result,
+          );
+        }
+        return Opacity(opacity: eased, child: result);
       },
+      child: child,
+    );
+  }
+}
+
+/// Shared-axis page transition built with Flutter's `animations` package.
+/// All platforms use the same horizontal motion so detail screens feel like a
+/// deliberate drill-down, and reduced motion skips the transition entirely.
+class OrrerySharedAxisPageTransitionsBuilder extends PageTransitionsBuilder {
+  const OrrerySharedAxisPageTransitionsBuilder();
+
+  @override
+  Duration get transitionDuration => OrreryMotion.shared;
+
+  @override
+  Duration get reverseTransitionDuration => OrreryMotion.normal;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (OrreryMotion.reduced(context)) return child;
+    return SharedAxisTransition(
+      animation: animation,
+      secondaryAnimation: secondaryAnimation,
+      transitionType: SharedAxisTransitionType.horizontal,
+      fillColor: Theme.of(context).canvasColor,
       child: child,
     );
   }
