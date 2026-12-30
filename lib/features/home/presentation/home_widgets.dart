@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
-import '../../../design_system/tokens/orrery_elevation.dart';
 import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
@@ -50,55 +49,60 @@ class BudgetHeroCard extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
     final double textFactor = MediaQuery.textScalerOf(context).scale(14) / 14;
-    // Keep the decorative planet from sitting under large white text at 2×.
-    final double artOpacity = textFactor >= 1.5 ? 0.35 : 0.92;
+    final double artOpacity = textFactor >= 1.5 ? 0.35 : 1;
 
     if (dailyLimitMinor <= 0) {
-      return OrreryCard(
-        borderRadius: OrreryRadius.heroShape,
+      return Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(0.85, -0.75),
+            radius: 1.45,
+            colors: <Color>[colors.heroStart, colors.heroEnd],
+          ),
+          borderRadius: OrreryRadius.heroShape,
+        ),
         padding: const EdgeInsets.all(20),
-        onTap: onSetBudget,
-        semanticLabel: l10n.homeBudgetSetTitle,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Row(
-              children: <Widget>[
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: colors.tint,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.savings_rounded,
-                    color: colors.brand,
-                    size: 21,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    l10n.sectionBudget,
-                    style: OrreryTypography.sectionTitle(colors.ink),
-                  ),
-                ),
-              ],
+            Text(
+              l10n.homeBudgetSetTitle,
+              style: OrreryTypography.label(colors.onHero),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 6),
             Text(
               l10n.homeBudgetSetBody,
-              style: OrreryTypography.bodySmall(colors.muted),
+              style: OrreryTypography.bodySmall(colors.heroMuted),
             ),
             const SizedBox(height: 14),
-            OrreryPill(
-              label: l10n.homeBudgetPrompt,
-              icon: Icons.add_rounded,
-              background: colors.brand,
-              foreground: colors.onBrand,
+            OrreryPressable(
               onTap: onSetBudget,
               semanticLabel: l10n.homeBudgetPrompt,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 40),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.onHero,
+                  borderRadius: OrreryRadius.pillShape,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Icon(Icons.add_rounded, size: 18, color: colors.heroEnd),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        l10n.homeBudgetPrompt,
+                        style: OrreryTypography.label(colors.heroEnd),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
@@ -123,11 +127,10 @@ class BudgetHeroCard extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: RadialGradient(
           center: const Alignment(0.82, -0.78),
-          radius: 1.55,
+          radius: 1.45,
           colors: <Color>[colors.heroStart, colors.heroEnd],
         ),
         borderRadius: OrreryRadius.heroShape,
-        boxShadow: OrreryElevation.card(context),
       ),
       child: Stack(
         children: <Widget>[
@@ -136,21 +139,21 @@ class BudgetHeroCard extends StatelessWidget {
               child: CustomPaint(
                 painter: OrreryStarfieldPainter(
                   color: colors.onHero,
-                  count: 20,
+                  count: 14,
                 ),
               ),
             ),
           ),
           Positioned(
-            right: -18,
-            top: 2,
+            right: -12,
+            top: 20,
             child: IgnorePointer(
               child: Opacity(
                 opacity: artOpacity,
                 child: Image.asset(
                   'assets/images/orrery/saturn.webp',
                   width: 142,
-                  height: 100,
+                  height: 124,
                   fit: BoxFit.contain,
                   excludeFromSemantics: true,
                 ),
@@ -158,62 +161,64 @@ class BudgetHeroCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    Expanded(
+                    Flexible(
                       child: Text(
                         l10n.homeAvailableToday,
-                        style: OrreryTypography.label(colors.onHero),
+                        style: OrreryTypography.button(
+                          colors.onHero,
+                        ).copyWith(fontSize: 15, fontWeight: FontWeight.w600),
                       ),
                     ),
+                    const SizedBox(width: 4),
                     OrreryPressable(
                       onTap: onTogglePrivacy,
                       semanticLabel: privacy
                           ? l10n.privacyShow
                           : l10n.privacyHide,
                       child: Padding(
-                        padding: const EdgeInsets.all(6),
+                        padding: const EdgeInsets.all(4),
                         child: Icon(
                           privacy
                               ? Icons.visibility_off_rounded
                               : Icons.visibility_rounded,
-                          size: 20,
-                          color: colors.onHero,
+                          size: 19,
+                          color: colors.onHero.withValues(alpha: 0.88),
                         ),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 3),
                 Padding(
-                  padding: const EdgeInsets.only(right: 70),
-                  child: Align(
+                  padding: const EdgeInsets.only(right: 90),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: OrreryAnimatedMoney(
-                        valueMinor: availableMinor,
-                        languageCode: languageCode,
-                        hidden: privacy,
-                        hiddenText: l10n.amountMasked,
-                        hiddenLabel: l10n.amountHidden,
-                        animate: !privacy,
-                        style: OrreryTypography.heroAmount(colors.onHero),
-                      ),
+                    child: OrreryAnimatedMoney(
+                      valueMinor: availableMinor,
+                      languageCode: languageCode,
+                      hidden: privacy,
+                      hiddenText: l10n.amountMasked,
+                      hiddenLabel: l10n.amountHidden,
+                      animate: !privacy,
+                      style: OrreryTypography.heroAmount(colors.onHero),
                     ),
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 2),
                 Text(
                   budgetText,
-                  style: OrreryTypography.bodySmall(colors.heroMuted),
+                  style: OrreryTypography.body(colors.heroMuted)
+                      .copyWith(fontSize: 14, fontWeight: FontWeight.w500),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
                 OrreryProgressBar(
                   value: ratio,
                   color: colors.heroProgress,
@@ -222,7 +227,7 @@ class BudgetHeroCard extends StatelessWidget {
                   height: 8,
                   semanticLabel: privacy ? l10n.amountHidden : null,
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 10),
                 OrreryPressable(
                   onTap: onOpenBreakdown,
                   semanticLabel: l10n.budgetBreakdownTitle,
@@ -231,12 +236,16 @@ class BudgetHeroCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           usageText,
-                          style: OrreryTypography.label(colors.heroMuted),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: OrreryTypography.label(
+                            colors.heroMuted,
+                          ).copyWith(fontSize: 13, fontWeight: FontWeight.w500),
                         ),
                       ),
                       const SizedBox(width: 6),
                       Icon(
-                        Icons.chevron_right_rounded,
+                        Icons.keyboard_arrow_down_rounded,
                         color: colors.heroMuted,
                         size: 20,
                       ),
@@ -303,8 +312,8 @@ class AgendaRing extends StatelessWidget {
     super.key,
     required this.done,
     required this.total,
-    this.size = 52,
-    this.stroke = 5,
+    this.size = 58,
+    this.stroke = 6,
   });
 
   final int done;
@@ -335,14 +344,18 @@ class AgendaRing extends StatelessWidget {
                   size: Size.square(size),
                   painter: _RingPainter(
                     value: t,
-                    track: colors.good.withValues(alpha: 0.22),
+                    track: Color.alphaBlend(
+                      colors.good.withValues(alpha: 0.16),
+                      colors.mint,
+                    ),
                     color: colors.good,
                     stroke: stroke,
                   ),
                 ),
                 Text(
                   '$done/$total',
-                  style: OrreryTypography.amountSmall(colors.ink),
+                  style: OrreryTypography.label(colors.onMint)
+                      .copyWith(fontSize: 14, fontWeight: FontWeight.w700),
                 ),
               ],
             );
@@ -372,34 +385,49 @@ class AgendaProgressCard extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
     if (bento) {
-      return OrreryCard(
-        color: colors.mint,
-        borderRadius: OrreryRadius.mintCard,
-        padding: const EdgeInsets.all(16),
-        onTap: onTap,
-        semanticLabel: l10n.homeAgendaDone(done, total),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              l10n.homeAgendaProgress,
-              style: OrreryTypography.labelSmall(colors.ink),
-            ),
-            const SizedBox(height: 10),
-            Row(
-              children: <Widget>[
-                AgendaRing(done: done, total: total, size: 46, stroke: 4.5),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    l10n.homeAgendaDone(done, total),
-                    style: OrreryTypography.cardTitle(colors.ink)
-                        .copyWith(fontSize: 13.5),
+      return SizedBox(
+        height: 122,
+        child: OrreryCard(
+          color: colors.mint,
+          borderRadius: OrreryRadius.mintCard,
+          padding: const EdgeInsets.all(16),
+          onTap: onTap,
+          semanticLabel: l10n.homeAgendaDone(done, total),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      l10n.agendaTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: OrreryTypography.sectionTitle(colors.onMint)
+                          .copyWith(fontSize: 18),
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  Icon(Icons.north_east_rounded, size: 18, color: colors.good),
+                ],
+              ),
+              const Spacer(),
+              Row(
+                children: <Widget>[
+                  AgendaRing(done: done, total: total, size: 58, stroke: 6),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      l10n.homeAgendaDone(done, total),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: OrreryTypography.label(colors.onMint)
+                          .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -407,9 +435,10 @@ class AgendaProgressCard extends StatelessWidget {
       color: colors.mint,
       borderRadius: OrreryRadius.mintCard,
       padding: const EdgeInsets.all(18),
+      onTap: onTap,
       child: Row(
         children: <Widget>[
-          AgendaRing(done: done, total: total, size: 58, stroke: 5.5),
+          AgendaRing(done: done, total: total, size: 58, stroke: 6),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -417,12 +446,12 @@ class AgendaProgressCard extends StatelessWidget {
               children: <Widget>[
                 Text(
                   l10n.homeAgendaProgress,
-                  style: OrreryTypography.labelSmall(colors.ink),
+                  style: OrreryTypography.labelSmall(colors.muted),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   l10n.homeAgendaDone(done, total),
-                  style: OrreryTypography.cardTitle(colors.ink),
+                  style: OrreryTypography.cardTitle(colors.onMint),
                 ),
               ],
             ),
@@ -431,6 +460,51 @@ class AgendaProgressCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SparklinePainter extends CustomPainter {
+  const _SparklinePainter({required this.color});
+
+  final Color color;
+
+  static const List<Offset> _points = <Offset>[
+    Offset(0, 0.86),
+    Offset(0.11, 0.66),
+    Offset(0.22, 0.72),
+    Offset(0.35, 0.52),
+    Offset(0.46, 0.8),
+    Offset(0.58, 0.5),
+    Offset(0.68, 0.3),
+    Offset(0.78, 0.48),
+    Offset(0.89, 0.24),
+    Offset(1, 0.1),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Path path = Path();
+    for (int i = 0; i < _points.length; i++) {
+      final Offset p = _points[i];
+      final double x = p.dx * size.width;
+      final double y = p.dy * size.height;
+      if (i == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
+    }
+    final Paint paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _SparklinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class WalletBalanceCard extends StatelessWidget {
@@ -466,49 +540,73 @@ class WalletBalanceCard extends StatelessWidget {
       animate: !privacy,
       style: bento
           ? OrreryTypography.amountMedium(colors.ink)
+                .copyWith(fontSize: 19, fontWeight: FontWeight.w600)
           : OrreryTypography.amountLarge(colors.ink),
     );
 
     if (bento) {
-      return OrreryCard(
-        borderRadius: OrreryRadius.mintCard.copyWith(
-          topLeft: const Radius.circular(26),
-          bottomLeft: const Radius.circular(10),
-        ),
-        padding: const EdgeInsets.all(16),
-        onTap: walletCount == 0 ? onAddWallet : onOpenFinance,
-        semanticLabel: l10n.homeWalletBalance,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              l10n.homeWalletBalance,
-              style: OrreryTypography.labelSmall(colors.muted),
-            ),
-            const SizedBox(height: 10),
-            if (walletCount == 0) ...<Widget>[
-              Text(
-                l10n.homeWalletEmpty,
-                style: OrreryTypography.bodySmall(colors.muted),
+      return SizedBox(
+        height: 112,
+        child: OrreryCard(
+          borderRadius: BorderRadius.circular(26),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+          onTap: walletCount == 0 ? onAddWallet : onOpenFinance,
+          semanticLabel: l10n.homeWalletBalance,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      l10n.homeWalletBalance,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: OrreryTypography.label(colors.muted)
+                          .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  Icon(
+                    Icons.account_balance_wallet_outlined,
+                    size: 18,
+                    color: colors.brand,
+                  ),
+                ],
               ),
               const SizedBox(height: 6),
-              Text(
-                l10n.homeWalletAddPrompt,
-                style: OrreryTypography.label(colors.brand),
+              if (walletCount == 0)
+                Expanded(
+                  child: Text(
+                    l10n.homeWalletAddPrompt,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: OrreryTypography.bodySmall(colors.brand),
+                  ),
+                )
+              else
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: amount,
+                ),
+              const Spacer(),
+              SizedBox(
+                height: 23,
+                width: double.infinity,
+                child: CustomPaint(
+                  painter: _SparklinePainter(
+                    color: privacy ? colors.muted : colors.brand,
+                  ),
+                ),
               ),
-            ] else
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: amount,
-              ),
-          ],
+            ],
+          ),
         ),
       );
     }
 
     return OrreryCard(
-      borderRadius: OrreryRadius.walletCard,
+      borderRadius: BorderRadius.circular(26),
       padding: const EdgeInsets.all(18),
       onTap: walletCount == 0 ? onAddWallet : onOpenFinance,
       semanticLabel: l10n.homeWalletBalance,
@@ -576,38 +674,37 @@ class OriInsightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return OrreryCard(
-      color: colors.tint,
-      borderRadius: OrreryRadius.card,
-      padding: const EdgeInsets.all(16),
+    return OrreryPressable(
       onTap: onTap,
       semanticLabel: message,
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: colors.surface,
-              shape: BoxShape.circle,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 54),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: colors.tint,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: <Widget>[
+            Icon(Icons.auto_fix_high_rounded, size: 22, color: colors.brand),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                message,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: OrreryTypography.label(colors.onTint)
+                    .copyWith(fontSize: 15, fontWeight: FontWeight.w600),
+              ),
             ),
-            padding: const EdgeInsets.all(4),
-            child: Image.asset(
-              'assets/images/orrery/ori.webp',
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
+            const SizedBox(width: 6),
+            Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: colors.brand,
+              size: 20,
             ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              message,
-              style: OrreryTypography.bodyStrong(colors.ink),
-            ),
-          ),
-          const SizedBox(width: 6),
-          Icon(Icons.chevron_right_rounded, color: colors.ink, size: 20),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -693,7 +790,6 @@ class HomeReorderSheet extends ConsumerWidget {
                   decoration: BoxDecoration(
                     color: colors.soft,
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: colors.outline),
                   ),
                   child: Row(
                     children: <Widget>[

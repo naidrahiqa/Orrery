@@ -43,14 +43,11 @@ class OrreryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    final bool surfaceFill =
-        gradient == null && (color == null || color == colors.surface);
     final BoxDecoration decoration = BoxDecoration(
       color: gradient == null ? (color ?? colors.surface) : null,
       gradient: gradient,
       borderRadius: borderRadius,
-      border:
-          border ?? (surfaceFill ? Border.all(color: colors.outline) : null),
+      border: border,
       boxShadow: shadow ? OrreryElevation.card(context) : null,
     );
     Widget content = Container(
@@ -223,7 +220,8 @@ class OrrerySectionHeader extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 child: Text(
                   actionLabel!,
-                  style: OrreryTypography.label(colors.brand),
+                  style: OrreryTypography.label(colors.brand)
+                      .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
             ),

@@ -187,33 +187,41 @@ class HomeScreen extends ConsumerWidget {
               MediaQuery.textScalerOf(context).scale(14) / 14;
           final bool compactGreeting = textFactor >= 1.5;
           final Widget greetingBlock = Padding(
-            padding: EdgeInsets.fromLTRB(inset, 8, inset, 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: <Widget>[
-                Expanded(
-                  // Display greeting is capped so long words never break
-                  // mid-word at 2× text on narrow screens; body text keeps the
-                  // full user-selected scale.
-                  child: MediaQuery.withClampedTextScaling(
-                    maxScaleFactor: 1.4,
-                    child: Text(
-                      _greeting(l10n, now.hour, name),
-                      style: OrreryTypography.greeting(colors.ink),
+            padding: EdgeInsets.fromLTRB(inset, 4, inset, 12),
+            child: SizedBox(
+              height: 52,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+                  Expanded(
+                    // Display greeting is capped so long words never break
+                    // mid-word at 2× text on narrow screens; body text keeps
+                    // the full user-selected scale.
+                    child: MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: 1.4,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          _greeting(l10n, now.hour, name),
+                          maxLines: 1,
+                          style: OrreryTypography.greeting(colors.ink),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-                if (!compactGreeting) ...<Widget>[
-                  const SizedBox(width: 8),
-                  Image.asset(
-                    'assets/images/orrery/ori.webp',
-                    width: 70,
-                    height: 70,
-                    fit: BoxFit.contain,
-                    excludeFromSemantics: true,
-                  ),
+                  if (!compactGreeting) ...<Widget>[
+                    const SizedBox(width: 8),
+                    Image.asset(
+                      'assets/images/orrery/ori.webp',
+                      width: 72,
+                      height: 52,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           );
 
@@ -303,7 +311,7 @@ class HomeScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Expanded(child: progress),
-                              const SizedBox(width: 10),
+                              const SizedBox(width: 12),
                               Expanded(child: wallet),
                             ],
                           )
@@ -414,7 +422,7 @@ class HomeScreen extends ConsumerWidget {
                     (Agenda a, Agenda b) => a.startsAt.compareTo(b.startsAt),
                   );
                 content = Padding(
-                  padding: EdgeInsets.fromLTRB(inset, 6, inset, 8),
+                  padding: EdgeInsets.fromLTRB(inset, 4, inset, 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
@@ -570,7 +578,7 @@ class _HomeAppBar extends ConsumerWidget {
       surfaceTintColor: colors.bg,
       scrolledUnderElevation: 0,
       elevation: 0,
-      toolbarHeight: 58 * factor,
+      toolbarHeight: 64 * factor,
       titleSpacing: 0,
       title: Padding(
         padding: EdgeInsets.symmetric(
@@ -579,43 +587,48 @@ class _HomeAppBar extends ConsumerWidget {
         child: Row(
           children: <Widget>[
             Container(
-              width: 38,
-              height: 38,
+              width: 44,
+              height: 44,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: colors.tint,
                 shape: BoxShape.circle,
               ),
               child: initial.isEmpty
-                  ? Image.asset(
-                      'assets/images/orrery/ori.webp',
-                      width: 26,
-                      height: 26,
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
+                  ? Padding(
+                      padding: const EdgeInsets.all(6),
+                      child: Image.asset(
+                        'assets/images/orrery/ori.webp',
+                        fit: BoxFit.contain,
+                        excludeFromSemantics: true,
+                      ),
                     )
                   : Text(
                       initial,
-                      style: OrreryTypography.cardTitle(colors.brand),
+                      style: OrreryTypography.greeting(colors.brand)
+                          .copyWith(fontSize: 21),
                     ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                formatFullDate(now, languageCode),
+                formatHeaderDate(now, languageCode),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: OrreryTypography.labelSmall(colors.muted),
+                style: OrreryTypography.label(colors.muted)
+                    .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
               ),
             ),
+            const SizedBox(width: 6),
             OrreryIconButton(
               key: const Key('home-privacy'),
               icon: privacy
-                  ? Icons.visibility_off_rounded
-                  : Icons.visibility_rounded,
+                  ? Icons.visibility_off_outlined
+                  : Icons.visibility_outlined,
               label: privacy ? l10n.privacyShow : l10n.privacyHide,
               background: colors.surface,
-              size: 42,
+              size: 44,
+              iconSize: 21,
               onTap: () => ref
                   .read(appearanceControllerProvider.notifier)
                   .togglePrivacy(),
@@ -623,10 +636,11 @@ class _HomeAppBar extends ConsumerWidget {
             const SizedBox(width: 6),
             OrreryIconButton(
               key: const Key('home-reorder'),
-              icon: Icons.drag_indicator_rounded,
+              icon: Icons.tune_rounded,
               label: l10n.homeReorder,
               background: colors.surface,
-              size: 42,
+              size: 44,
+              iconSize: 21,
               onTap: () {
                 unawaited(
                   showOrrerySheet<void>(
@@ -640,10 +654,11 @@ class _HomeAppBar extends ConsumerWidget {
             const SizedBox(width: 6),
             OrreryIconButton(
               key: const Key('home-appearance'),
-              icon: Icons.settings_rounded,
+              icon: Icons.settings_outlined,
               label: l10n.actionOpenSettings,
               background: colors.surface,
-              size: 42,
+              size: 44,
+              iconSize: 21,
               onTap: () => context.push('/appearance'),
             ),
           ],

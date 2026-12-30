@@ -163,15 +163,6 @@ class _CashFlowChartState extends State<CashFlowChart> {
             ],
           ),
         ],
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 16,
-          runSpacing: 6,
-          children: <Widget>[
-            _LegendDot(color: colors.good, label: l10n.financeIncome),
-            _LegendDot(color: colors.bad, label: l10n.financeExpense),
-          ],
-        ),
       ],
     );
   }
@@ -203,7 +194,7 @@ class _BucketColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
-    const double chartHeight = 108;
+    const double chartHeight = 112;
     double ratio(int value) {
       if (privacy) {
         // Neutral placeholder proportions; independent of real values.
@@ -231,7 +222,7 @@ class _BucketColumn extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           decoration: BoxDecoration(
             color: selected ? colors.tint : Colors.transparent,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -260,8 +251,10 @@ class _BucketColumn extends StatelessWidget {
                                       chartHeight * t,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: colors.good,
-                                      borderRadius: BorderRadius.circular(6),
+                                      color: colors.good.withValues(
+                                        alpha: 0.88,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
                                   ),
                         ),
@@ -288,8 +281,8 @@ class _BucketColumn extends StatelessWidget {
                                     decoration: BoxDecoration(
                                       color: privacy
                                           ? colors.outline
-                                          : colors.bad,
-                                      borderRadius: BorderRadius.circular(6),
+                                          : colors.bad.withValues(alpha: 0.72),
+                                      borderRadius: BorderRadius.circular(8),
                                     ),
                                   ),
                         ),
@@ -310,30 +303,6 @@ class _BucketColumn extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _LegendDot extends StatelessWidget {
-  const _LegendDot({required this.color, required this.label});
-
-  final Color color;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final OrreryColors colors = context.colors;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Container(
-          width: 9,
-          height: 9,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 6),
-        Text(label, style: OrreryTypography.labelSmall(colors.muted)),
-      ],
     );
   }
 }
@@ -362,43 +331,39 @@ class FinanceShortcutTile extends StatelessWidget {
     return OrreryPressable(
       onTap: onTap,
       semanticLabel: soonLabel == null ? label : '$label, $soonLabel',
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 64),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: colors.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: colors.outline),
-        ),
-        child: Row(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              width: 38,
-              height: 38,
+              width: 62,
+              height: 62,
               decoration: BoxDecoration(
                 color: background,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 20, color: iconColor),
+              child: Icon(icon, size: 25, color: iconColor),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(label, style: OrreryTypography.label(colors.ink)),
-                  if (soonLabel != null) ...<Widget>[
-                    const SizedBox(height: 2),
-                    Text(
-                      soonLabel!,
-                      style: OrreryTypography.caption(colors.muted),
-                    ),
-                  ],
-                ],
+            const SizedBox(height: 8),
+            Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: OrreryTypography.label(colors.ink)
+                  .copyWith(fontSize: 13, fontWeight: FontWeight.w600),
+            ),
+            if (soonLabel != null) ...<Widget>[
+              const SizedBox(height: 2),
+              Text(
+                soonLabel!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: OrreryTypography.caption(colors.muted),
               ),
-            ),
+            ],
           ],
         ),
       ),

@@ -379,6 +379,8 @@
   "entryVoidConfirmBody": "Transaksi ini tidak akan dihitung dalam saldo dan anggaran.",
   "entryVoidConfirmYes": "Ya, batalkan",
   "oriTitle": "Ori",
+  "oriHowCanIHelp": "Ada yang bisa kubantu?",
+  "oriTodayTitle": "Hari ini",
   "oriGreeting": "Halo, aku Ori.",
   "oriBody": "Aku bantu kamu memahami uang dan waktu. Tanya apa saja, atau pilih salah satu ide di bawah.",
   "oriLocalMode": "Mode lokal · AI cloud nonaktif",

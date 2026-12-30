@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Type tokens for Orrery V4. Display, headings, amounts and body copy use
-/// Outfit; monetary values enable tabular figures so digits stay aligned in
+/// Roboto; monetary values enable tabular figures so digits stay aligned in
 /// lists, charts and totals.
 abstract final class OrreryTypography {
-  static const String bodyFamily = 'Outfit';
-  static const String headingFamily = 'Outfit';
+  static const String bodyFamily = 'Roboto';
+  static const String headingFamily = 'Roboto';
 
   static const List<FontFeature> _tabular = <FontFeature>[
     FontFeature.tabularFigures(),
@@ -16,35 +16,33 @@ abstract final class OrreryTypography {
     fontSize: 27,
     fontWeight: FontWeight.w700,
     height: 1.15,
-    letterSpacing: -0.5,
+    letterSpacing: -0.3,
   );
   static const TextStyle _screenTitle = TextStyle(
     fontFamily: headingFamily,
     fontSize: 32,
     fontWeight: FontWeight.w700,
-    height: 1.1,
-    letterSpacing: -0.9,
+    height: 1.15,
+    letterSpacing: -0.4,
   );
   static const TextStyle _sheetTitle = TextStyle(
     fontFamily: headingFamily,
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: FontWeight.w700,
-    height: 1.12,
-    letterSpacing: -0.6,
+    height: 1.15,
+    letterSpacing: -0.3,
   );
   static const TextStyle _sectionTitle = TextStyle(
     fontFamily: headingFamily,
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: FontWeight.w700,
-    height: 1.25,
-    letterSpacing: -0.2,
+    height: 1.2,
   );
   static const TextStyle _cardTitle = TextStyle(
     fontFamily: bodyFamily,
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: FontWeight.w600,
     height: 1.3,
-    letterSpacing: -0.05,
   );
   static const TextStyle _body = TextStyle(
     fontFamily: bodyFamily,
@@ -90,41 +88,39 @@ abstract final class OrreryTypography {
   );
   static const TextStyle _navLabel = TextStyle(
     fontFamily: bodyFamily,
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w600,
-    height: 1.15,
-    letterSpacing: 0.1,
+    height: 1.2,
   );
   static const TextStyle _heroAmount = TextStyle(
     fontFamily: headingFamily,
     fontSize: 41,
     fontWeight: FontWeight.w600,
     height: 1.12,
-    letterSpacing: -1,
+    letterSpacing: -0.8,
     fontFeatures: _tabular,
   );
   static const TextStyle _balanceLarge = TextStyle(
     fontFamily: headingFamily,
     fontSize: 40,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.12,
-    letterSpacing: -1,
+    letterSpacing: -0.8,
     fontFeatures: _tabular,
   );
   static const TextStyle _amountLarge = TextStyle(
     fontFamily: headingFamily,
     fontSize: 28,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.15,
-    letterSpacing: -0.5,
+    letterSpacing: -0.3,
     fontFeatures: _tabular,
   );
   static const TextStyle _amountMedium = TextStyle(
     fontFamily: headingFamily,
     fontSize: 20,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.2,
-    letterSpacing: -0.3,
     fontFeatures: _tabular,
   );
   static const TextStyle _amountSmall = TextStyle(
@@ -137,9 +133,9 @@ abstract final class OrreryTypography {
   static const TextStyle _composerAmount = TextStyle(
     fontFamily: headingFamily,
     fontSize: 44,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.1,
-    letterSpacing: -1,
+    letterSpacing: -0.8,
     fontFeatures: _tabular,
   );
   static const TextStyle _keypad = TextStyle(

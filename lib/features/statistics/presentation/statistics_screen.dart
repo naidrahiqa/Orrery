@@ -8,11 +8,9 @@ import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
-import '../../../design_system/tokens/orrery_elevation.dart';
-import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
-import '../../../design_system/widgets/orrery_motion.dart';
+import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../appearance/application/appearance_controller.dart';
@@ -177,7 +175,7 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                             onPrev: () => _shiftMonth(-1),
                             onNext: () => _shiftMonth(1),
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 20),
                           _SummaryCard(
                             l10n: l10n,
                             languageCode: languageCode,
@@ -187,9 +185,10 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                             expenseMinor: totals.expenseMinor,
                             transactionCount: transactionCount,
                           ),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 22),
                           OrreryCard(
-                            padding: const EdgeInsets.all(16),
+                            borderRadius: BorderRadius.circular(28),
+                            padding: const EdgeInsets.all(20),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: <Widget>[
@@ -197,9 +196,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                                   header: true,
                                   child: Text(
                                     l10n.statisticsByCategory,
-                                    style: OrreryTypography.cardTitle(
+                                    style: OrreryTypography.sectionTitle(
                                       colors.ink,
-                                    ),
+                                    ).copyWith(fontSize: 24),
                                   ),
                                 ),
                                 const SizedBox(height: 12),
@@ -240,7 +239,8 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                           ),
                           const SizedBox(height: 14),
                           OrreryCard(
-                            padding: const EdgeInsets.all(16),
+                            borderRadius: BorderRadius.circular(28),
+                            padding: const EdgeInsets.all(20),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: <Widget>[
@@ -248,9 +248,9 @@ class _StatisticsScreenState extends ConsumerState<StatisticsScreen> {
                                   header: true,
                                   child: Text(
                                     l10n.statisticsDaily,
-                                    style: OrreryTypography.cardTitle(
+                                    style: OrreryTypography.sectionTitle(
                                       colors.ink,
-                                    ),
+                                    ).copyWith(fontSize: 24),
                                   ),
                                 ),
                                 const SizedBox(height: 12),
@@ -355,34 +355,54 @@ class _MonthSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return Row(
-      children: <Widget>[
-        OrreryIconButton(
-          key: const Key('statistics-period-prev'),
-          icon: Icons.chevron_left_rounded,
-          label: l10n.financePeriodPrev,
-          size: 42,
-          iconSize: 22,
-          background: colors.surface,
-          onTap: onPrev,
-        ),
-        Expanded(
-          child: Text(
-            formatMonthYear(month, languageCode),
-            textAlign: TextAlign.center,
-            style: OrreryTypography.cardTitle(colors.ink),
+    return Container(
+      height: 54,
+      decoration: BoxDecoration(
+        color: colors.soft,
+        borderRadius: BorderRadius.circular(99),
+      ),
+      child: Row(
+        children: <Widget>[
+          OrreryPressable(
+            key: const Key('statistics-period-prev'),
+            onTap: onPrev,
+            semanticLabel: l10n.financePeriodPrev,
+            child: SizedBox(
+              width: 52,
+              height: 54,
+              child: Icon(
+                Icons.chevron_left_rounded,
+                size: 24,
+                color: colors.muted,
+              ),
+            ),
           ),
-        ),
-        OrreryIconButton(
-          key: const Key('statistics-period-next'),
-          icon: Icons.chevron_right_rounded,
-          label: l10n.financePeriodNext,
-          size: 42,
-          iconSize: 22,
-          background: colors.surface,
-          onTap: onNext,
-        ),
-      ],
+          Expanded(
+            child: Text(
+              formatMonthYear(month, languageCode),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: OrreryTypography.label(colors.ink)
+                  .copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+            ),
+          ),
+          OrreryPressable(
+            key: const Key('statistics-period-next'),
+            onTap: onNext,
+            semanticLabel: l10n.financePeriodNext,
+            child: SizedBox(
+              width: 52,
+              height: 54,
+              child: Icon(
+                Icons.chevron_right_rounded,
+                size: 24,
+                color: colors.muted,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -409,106 +429,52 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return Container(
+    final Color netColor = netMinor >= 0 ? colors.good : colors.bad;
+    return Column(
       key: const Key('statistics-summary'),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          center: const Alignment(0.8, -0.8),
-          radius: 1.6,
-          colors: <Color>[colors.heroStart, colors.heroEnd],
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          l10n.statisticsNet,
+          style: OrreryTypography.body(colors.muted)
+              .copyWith(fontSize: 16, fontWeight: FontWeight.w500),
         ),
-        borderRadius: OrreryRadius.heroShape,
-        boxShadow: OrreryElevation.card(context),
-      ),
-      child: Stack(
-        children: <Widget>[
-          Positioned.fill(
-            child: IgnorePointer(
-              child: CustomPaint(
-                painter: OrreryStarfieldPainter(
-                  color: colors.onHero,
-                  count: 16,
-                ),
-              ),
+        const SizedBox(height: 4),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            privacy
+                ? l10n.amountMasked
+                : Money.format(netMinor, languageCode, showPlus: true),
+            style: OrreryTypography.balanceLarge(colors.ink),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 10,
+          runSpacing: 6,
+          children: <Widget>[
+            Text(
+              '${l10n.financeIncome} ${privacy ? l10n.amountMasked : Money.format(incomeMinor, languageCode)}',
+              style: OrreryTypography.label(colors.good)
+                  .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
             ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(
-                l10n.statisticsNet,
-                style: OrreryTypography.label(colors.heroMuted),
-              ),
-              const SizedBox(height: 6),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  privacy
-                      ? l10n.amountMasked
-                      : Money.format(netMinor, languageCode, showPlus: true),
-                  style: OrreryTypography.heroAmount(colors.onHero),
-                ),
-              ),
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: <Widget>[
-                  _SummaryChip(
-                    label: l10n.financeIncome,
-                    value: privacy
-                        ? l10n.amountMasked
-                        : Money.format(incomeMinor, languageCode),
-                  ),
-                  _SummaryChip(
-                    label: l10n.statisticsSpending,
-                    value: privacy
-                        ? l10n.amountMasked
-                        : Money.format(expenseMinor, languageCode),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Text(
-                privacy
-                    ? l10n.amountHidden
-                    : l10n.statisticsTransactionCount(transactionCount),
-                style: OrreryTypography.labelSmall(colors.heroMuted),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SummaryChip extends StatelessWidget {
-  const _SummaryChip({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final OrreryColors colors = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: colors.onHero.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Text(label, style: OrreryTypography.caption(colors.heroMuted)),
-          const SizedBox(height: 2),
-          Text(value, style: OrreryTypography.amountSmall(colors.onHero)),
-        ],
-      ),
+            Text(
+              '${l10n.statisticsSpending} ${privacy ? l10n.amountMasked : Money.format(expenseMinor, languageCode)}',
+              style: OrreryTypography.label(netColor)
+                  .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          privacy
+              ? l10n.amountHidden
+              : l10n.statisticsTransactionCount(transactionCount),
+          style: OrreryTypography.labelSmall(colors.muted),
+        ),
+      ],
     );
   }
 }

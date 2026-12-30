@@ -379,6 +379,8 @@
   "entryVoidConfirmBody": "It will no longer count toward your balances or budget.",
   "entryVoidConfirmYes": "Yes, void it",
   "oriTitle": "Ori",
+  "oriHowCanIHelp": "How can I help?",
+  "oriTodayTitle": "Today",
   "oriGreeting": "Hi, I’m Ori.",
   "oriBody": "I help you understand your money and time. Ask anything, or pick one of the ideas below.",
   "oriLocalMode": "Local mode · cloud AI off",

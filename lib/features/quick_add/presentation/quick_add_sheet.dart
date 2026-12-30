@@ -82,27 +82,6 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          OrreryTabs<_QuickTab>(
-            values: _QuickTab.values,
-            selected: _tab,
-            labelOf: (_QuickTab tab) {
-              switch (tab) {
-                case _QuickTab.type:
-                  return l10n.quickAddTabType;
-                case _QuickTab.voice:
-                  return l10n.quickAddTabVoice;
-                case _QuickTab.scan:
-                  return l10n.quickAddTabScan;
-                case _QuickTab.manual:
-                  return l10n.quickAddTabManual;
-              }
-            },
-            onChanged: (_QuickTab tab) => setState(() {
-              _tab = tab;
-              _aiNotice = false;
-            }),
-          ),
-          const SizedBox(height: 14),
           if (_tab == _QuickTab.type) ...<Widget>[
             OrreryTextField(
               controller: _aiController,
@@ -110,10 +89,10 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
               hint: l10n.quickAddAiHint,
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _submitTyped(),
-              suffix: IconButton(
-                tooltip: l10n.oriSend,
-                onPressed: _submitTyped,
-                icon: Icon(Icons.arrow_upward_rounded, color: colors.brand),
+              prefix: Icon(
+                Icons.auto_awesome_rounded,
+                color: colors.brand,
+                size: 21,
               ),
             ),
             if (_aiNotice) ...<Widget>[
@@ -138,6 +117,27 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
               l10n.quickAddManualHint,
               style: OrreryTypography.bodySmall(colors.muted),
             ),
+          const SizedBox(height: 14),
+          OrreryTabs<_QuickTab>(
+            values: _QuickTab.values,
+            selected: _tab,
+            labelOf: (_QuickTab tab) {
+              switch (tab) {
+                case _QuickTab.type:
+                  return l10n.quickAddTabType;
+                case _QuickTab.voice:
+                  return l10n.quickAddTabVoice;
+                case _QuickTab.scan:
+                  return l10n.quickAddTabScan;
+                case _QuickTab.manual:
+                  return l10n.quickAddTabManual;
+              }
+            },
+            onChanged: (_QuickTab tab) => setState(() {
+              _tab = tab;
+              _aiNotice = false;
+            }),
+          ),
           const SizedBox(height: 16),
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
@@ -172,15 +172,15 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 ),
                 _ActionTile(
                   label: l10n.quickAddAgenda,
-                  icon: Icons.event_available_rounded,
+                  icon: Icons.edit_calendar_outlined,
                   background: colors.sky,
-                  iconColor: colors.brand,
+                  iconColor: colors.ink,
                   semanticLabel: l10n.quickAddAgenda,
                   onTap: () => _goBranch('/agenda'),
                 ),
                 _ActionTile(
                   label: l10n.quickAddInvestment,
-                  icon: Icons.pie_chart_rounded,
+                  icon: Icons.pie_chart_outline_rounded,
                   background: colors.mint,
                   iconColor: colors.good,
                   semanticLabel: l10n.quickAddInvestment,
@@ -188,7 +188,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                 ),
                 _ActionTile(
                   label: l10n.quickAddTradingJournal,
-                  icon: Icons.menu_book_rounded,
+                  icon: Icons.menu_book_outlined,
                   background: colors.tint,
                   iconColor: colors.brand,
                   semanticLabel: l10n.quickAddTradingJournal,
@@ -264,32 +264,32 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
                     width: width,
                     label: l10n.quickAddHabit,
                     icon: Icons.repeat_rounded,
-                    background: colors.mint,
-                    iconColor: colors.good,
+                    background: colors.soft,
+                    iconColor: colors.ink,
                     onTap: () => _openFeature('/habits'),
                   ),
                   _CircleShortcut(
                     width: width,
                     label: l10n.quickAddDebt,
-                    icon: Icons.credit_card_rounded,
-                    background: colors.peach,
-                    iconColor: colors.bad,
+                    icon: Icons.payments_outlined,
+                    background: colors.soft,
+                    iconColor: colors.ink,
                     onTap: () => _openFeature('/debts'),
                   ),
                   _CircleShortcut(
                     width: width,
                     label: l10n.quickAddSavings,
-                    icon: Icons.savings_rounded,
-                    background: colors.tint,
-                    iconColor: colors.brand,
+                    icon: Icons.savings_outlined,
+                    background: colors.soft,
+                    iconColor: colors.ink,
                     onTap: () => _openFeature('/savings'),
                   ),
                   _CircleShortcut(
                     width: width,
                     label: l10n.quickAddAskOri,
-                    icon: Icons.auto_awesome_rounded,
-                    background: colors.sky,
-                    iconColor: colors.brand,
+                    icon: Icons.public_rounded,
+                    background: colors.soft,
+                    iconColor: colors.ink,
                     onTap: () => _goBranch('/ori'),
                   ),
                 ],
@@ -355,34 +355,34 @@ class _ActionTile extends StatelessWidget {
       onTap: onTap,
       semanticLabel: semanticLabel,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 76),
-        padding: const EdgeInsets.all(12),
+        constraints: const BoxConstraints(minHeight: 92),
+        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
         decoration: BoxDecoration(
           color: background,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(24),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: <Widget>[
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: colors.surface,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, size: 20, color: iconColor),
+            Row(
+              children: <Widget>[
+                Icon(icon, size: 22, color: iconColor),
+                const Spacer(),
+                Icon(
+                  Icons.add_rounded,
+                  size: 20,
+                  color: colors.ink.withValues(alpha: 0.55),
+                ),
+              ],
             ),
-            const SizedBox(width: 9),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  Text(label, style: OrreryTypography.cardTitle(colors.ink)),
-                ],
-              ),
+            const SizedBox(height: 18),
+            Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: OrreryTypography.cardTitle(colors.ink)
+                  .copyWith(fontSize: 17, fontWeight: FontWeight.w700),
             ),
           ],
         ),

@@ -190,12 +190,11 @@ class _FloatingPill extends StatelessWidget {
     final _Destination agenda = destinations[2];
     final _Destination ori = destinations[3];
     return Container(
-      height: OrrerySpacing.navHeight,
+      height: 72,
       padding: const EdgeInsets.symmetric(horizontal: 6),
       decoration: BoxDecoration(
         color: colors.navSurface,
-        borderRadius: BorderRadius.circular(OrreryRadius.pill),
-        border: Border.all(color: colors.outline),
+        borderRadius: BorderRadius.circular(38),
         boxShadow: OrreryElevation.nav(context),
       ),
       child: Row(
@@ -215,7 +214,7 @@ class _FloatingPill extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: 62,
+            width: 56,
             child: Center(
               child: KeyedSubtree(
                 key: const Key('nav-quick-add'),
@@ -227,13 +226,12 @@ class _FloatingPill extends StatelessWidget {
                     height: 52,
                     decoration: BoxDecoration(
                       color: colors.brand,
-                      shape: BoxShape.circle,
-                      boxShadow: OrreryElevation.card(context),
+                      borderRadius: BorderRadius.circular(22),
                     ),
                     child: Icon(
                       Icons.add_rounded,
                       color: colors.onBrand,
-                      size: 28,
+                      size: 30,
                     ),
                   ),
                 ),
@@ -284,36 +282,38 @@ class _PillItem extends StatelessWidget {
         onTap: onTap,
         semanticLabel: destination.label,
         child: Center(
-          child: AnimatedContainer(
-            duration: OrreryMotion.of(context, OrreryMotion.nav),
-            curve: OrreryMotion.curve(context),
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-            decoration: BoxDecoration(
-              color: selected ? colors.tint : Colors.transparent,
-              borderRadius: BorderRadius.circular(99),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                Icon(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              AnimatedContainer(
+                duration: OrreryMotion.of(context, OrreryMotion.nav),
+                curve: OrreryMotion.curve(context),
+                width: 50,
+                height: 30,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: selected ? colors.tint : Colors.transparent,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+                child: Icon(
                   selected ? destination.selectedIcon : destination.icon,
-                  size: 22,
+                  size: 21,
                   color: selected ? colors.brand : colors.muted,
                 ),
-                const SizedBox(height: 2),
-                MediaQuery.withClampedTextScaling(
-                  maxScaleFactor: 1.0,
-                  child: Text(
-                    destination.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: OrreryTypography.navLabel(
-                      selected ? colors.brand : colors.muted,
-                    ),
+              ),
+              const SizedBox(height: 2),
+              MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.0,
+                child: Text(
+                  destination.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: OrreryTypography.navLabel(
+                    selected ? colors.brand : colors.muted,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

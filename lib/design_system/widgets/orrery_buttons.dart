@@ -51,14 +51,7 @@ class OrreryIconButton extends StatelessWidget {
             clipBehavior: Clip.none,
             children: <Widget>[
               DecoratedBox(
-                decoration: BoxDecoration(
-                  color: bg,
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: colors.outline.withValues(alpha: 0.65),
-                    width: 1,
-                  ),
-                ),
+                decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
                 child: Center(
                   child: Icon(icon, size: iconSize, color: fg),
                 ),

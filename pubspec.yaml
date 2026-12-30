@@ -37,13 +37,13 @@ flutter:
   assets:
     - assets/images/orrery/
   fonts:
-    - family: Outfit
+    - family: Roboto
       fonts:
-        - asset: assets/fonts/Outfit-400.ttf
+        - asset: assets/fonts/Roboto-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Outfit-500.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Outfit-600.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
           weight: 600
-        - asset: assets/fonts/Outfit-700.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
           weight: 700

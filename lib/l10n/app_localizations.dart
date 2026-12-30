@@ -1487,6 +1487,18 @@ abstract class AppLocalizations {
   /// **'Ori'**
   String get oriTitle;
 
+  /// No description provided for @oriHowCanIHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I help?'**
+  String get oriHowCanIHelp;
+
+  /// No description provided for @oriTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get oriTodayTitle;
+
   /// No description provided for @oriGreeting.
   ///
   /// In en, this message translates to:

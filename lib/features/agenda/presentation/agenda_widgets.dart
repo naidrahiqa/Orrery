@@ -3,10 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/formatting/dates.dart';
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
-import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
-import '../../../design_system/widgets/orrery_buttons.dart';
-import '../../../design_system/widgets/orrery_surfaces.dart';
+import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../ledger/data/orrery_database.dart';
 import '../../ledger/domain/ledger_math.dart';
@@ -100,109 +98,121 @@ class AgendaCompactRow extends StatelessWidget {
     final String stageLabel = agendaStageLabel(l10n, agenda.stage);
     final String time = formatTime(agenda.startsAt, languageCode);
 
-    Widget? trailing;
+    final Widget trailing;
     if (agenda.stage == stagePlanned) {
-      trailing = OrreryIconButton(
+      trailing = OrreryPressable(
         key: ValueKey<String>('agenda-action-${agenda.id}'),
-        icon: Icons.play_arrow_rounded,
-        label: l10n.agendaStart,
-        background: colors.tint,
-        foreground: colors.brand,
         onTap: busy ? null : onStart,
         enabled: !busy,
+        semanticLabel: l10n.agendaStart,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Icon(
+            Icons.radio_button_unchecked_rounded,
+            size: 25,
+            color: colors.muted,
+          ),
+        ),
       );
     } else if (agenda.stage == stageRunning) {
-      trailing = OrreryIconButton(
+      trailing = OrreryPressable(
         key: ValueKey<String>('agenda-action-${agenda.id}'),
-        icon: Icons.check_rounded,
-        label: l10n.agendaComplete,
-        background: colors.goodSoft,
-        foreground: colors.good,
         onTap: busy ? null : onComplete,
         enabled: !busy,
+        semanticLabel: l10n.agendaComplete,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Icon(
+            Icons.radio_button_checked_rounded,
+            size: 25,
+            color: colors.warn,
+          ),
+        ),
       );
     } else if (agenda.stage == stageDone) {
-      trailing = Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: colors.goodSoft,
-          shape: BoxShape.circle,
-        ),
-        child: Icon(Icons.check_rounded, color: colors.good, size: 22),
+      trailing = SizedBox(
+        key: ValueKey<String>('agenda-action-${agenda.id}'),
+        width: 48,
+        height: 48,
+        child: Icon(Icons.check_circle_rounded, size: 25, color: colors.good),
       );
     } else {
-      trailing = Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(color: colors.soft, shape: BoxShape.circle),
-        child: Icon(Icons.close_rounded, color: colors.muted, size: 22),
+      trailing = SizedBox(
+        key: ValueKey<String>('agenda-action-${agenda.id}'),
+        width: 48,
+        height: 48,
+        child: Icon(Icons.cancel_outlined, size: 25, color: colors.muted),
       );
     }
 
-    final Widget timeColumn = SizedBox(
-      width: 48,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(time, style: OrreryTypography.amountSmall(colors.ink)),
-          const SizedBox(height: 4),
-          Container(
-            width: 4,
-            height: 26,
-            decoration: BoxDecoration(
-              color: stageColor,
-              borderRadius: BorderRadius.circular(99),
-            ),
-          ),
-        ],
-      ),
-    );
-
     return Padding(
+      key: ValueKey<String>('agenda-compact-${agenda.id}'),
       padding: const EdgeInsets.only(bottom: 10),
-      child: OrreryCard(
-        key: ValueKey<String>('agenda-compact-${agenda.id}'),
-        onTap: onOpen,
-        semanticLabel: '$time, $title, $stageLabel',
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        borderRadius: OrreryRadius.smallCard,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            timeColumn,
-            const SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(title, style: OrreryTypography.cardTitle(colors.ink)),
-                  const SizedBox(height: 3),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: <Widget>[
-                      if (subtitle.isNotEmpty)
-                        Text(
-                          subtitle,
-                          style: OrreryTypography.labelSmall(colors.muted),
-                        ),
-                      if (agenda.stage == stageRunning)
-                        OrreryBadge(
-                          label: stageLabel,
-                          background: colors.warnSoft,
-                          foreground: colors.warn,
-                        ),
-                    ],
-                  ),
-                ],
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: <Widget>[
+          Expanded(
+            child: OrreryPressable(
+              onTap: onOpen,
+              semanticLabel: '$time, $title, $stageLabel',
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 58),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    SizedBox(
+                      width: 46,
+                      child: Text(
+                        time,
+                        style: OrreryTypography.label(
+                          colors.muted,
+                        ).copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Container(
+                      width: 4,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: stageColor,
+                        borderRadius: BorderRadius.circular(24),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: OrreryTypography.cardTitle(colors.ink),
+                          ),
+                          if (subtitle.isNotEmpty) ...<Widget>[
+                            const SizedBox(height: 2),
+                            Text(
+                              subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: OrreryTypography.bodySmall(colors.muted)
+                                  .copyWith(fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(width: 8),
-            trailing,
-          ],
-        ),
+          ),
+          const SizedBox(width: 4),
+          trailing,
+        ],
       ),
     );
   }
@@ -234,7 +244,7 @@ class AgendaCard extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final OrreryColors colors = context.colors;
     final String title = localizedSeedText(l10n, agenda.title);
-    final String subtitle = agendaSubtitle(
+    final String estimate = agendaSubtitle(
       l10n: l10n,
       agenda: agenda,
       languageCode: languageCode,
@@ -242,117 +252,260 @@ class AgendaCard extends StatelessWidget {
     );
     final Color stageColor = agendaStageColor(l10n, colors, agenda.stage);
     final String stageLabel = agendaStageLabel(l10n, agenda.stage);
+    final String subtitle = estimate.isEmpty ? stageLabel : estimate;
     final String time = formatTime(agenda.startsAt, languageCode);
-    final bool actionRow =
-        agenda.stage == stagePlanned || agenda.stage == stageRunning;
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: OrreryCard(
-        padding: const EdgeInsets.all(14),
-        borderRadius: OrreryRadius.smallCard,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                SizedBox(
-                  width: 48,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+    final Widget marker = Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: <Widget>[
+        SizedBox(
+          width: 46,
+          child: Text(
+            time,
+            style: OrreryTypography.label(colors.muted)
+                .copyWith(fontSize: 14, fontWeight: FontWeight.w600),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Container(
+          width: 4,
+          height: 42,
+          decoration: BoxDecoration(
+            color: stageColor,
+            borderRadius: BorderRadius.circular(24),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: OrreryTypography.cardTitle(colors.ink),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                subtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: OrreryTypography.bodySmall(colors.muted)
+                    .copyWith(fontWeight: FontWeight.w500),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    if (agenda.stage == stagePlanned) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Container(
+          key: ValueKey<String>('agenda-compact-${agenda.id}'),
+          padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
+          decoration: BoxDecoration(
+            color: colors.tint,
+            borderRadius: BorderRadius.circular(26),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(child: marker),
+                  const SizedBox(width: 4),
+                  SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: Icon(
+                      Icons.radio_button_unchecked_rounded,
+                      size: 25,
+                      color: colors.muted,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              OrreryPressable(
+                key: ValueKey<String>('agenda-start-${agenda.id}'),
+                onTap: busy ? null : onStart,
+                enabled: !busy,
+                semanticLabel: l10n.agendaStart,
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: colors.brand,
+                    borderRadius: BorderRadius.circular(99),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      Text(
-                        time,
-                        style: OrreryTypography.amountSmall(colors.ink),
+                      Icon(
+                        Icons.play_arrow_rounded,
+                        size: 20,
+                        color: colors.onBrand,
                       ),
-                      const SizedBox(height: 4),
-                      Container(
-                        width: 4,
-                        height: 26,
-                        decoration: BoxDecoration(
-                          color: stageColor,
-                          borderRadius: BorderRadius.circular(99),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          l10n.agendaStart,
+                          style: OrreryTypography.label(
+                            colors.onBrand,
+                          ).copyWith(fontSize: 15, fontWeight: FontWeight.w600),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      Text(
-                        title,
-                        style: OrreryTypography.cardTitle(colors.ink),
-                      ),
-                      const SizedBox(height: 4),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: <Widget>[
-                          OrreryBadge(
-                            label: stageLabel,
-                            background: agendaStageBackground(
-                              l10n,
-                              colors,
-                              agenda.stage,
-                            ),
-                            foreground: stageColor,
-                          ),
-                          if (subtitle.isNotEmpty)
-                            Text(
-                              subtitle,
-                              style: OrreryTypography.labelSmall(colors.muted),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                if (agenda.stage == stagePlanned) ...<Widget>[
-                  const SizedBox(width: 8),
-                  OrreryPill(
-                    key: ValueKey<String>('agenda-start-${agenda.id}'),
-                    label: l10n.agendaStart,
-                    icon: Icons.play_arrow_rounded,
-                    background: colors.brand,
-                    foreground: colors.onBrand,
-                    onTap: busy ? null : onStart,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (agenda.stage == stageRunning) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Container(
+          key: ValueKey<String>('agenda-compact-${agenda.id}'),
+          padding: const EdgeInsets.fromLTRB(16, 14, 12, 12),
+          decoration: BoxDecoration(
+            color: colors.goodSoft,
+            borderRadius: BorderRadius.circular(26),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Expanded(child: marker),
+                  const SizedBox(width: 4),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.surface.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                    child: Text(
+                      stageLabel,
+                      style: OrreryTypography.labelSmall(colors.good),
+                    ),
                   ),
                 ],
-              ],
-            ),
-            if (actionRow && agenda.stage == stageRunning) ...<Widget>[
+              ),
               const SizedBox(height: 12),
-              Wrap(
-                alignment: WrapAlignment.end,
-                spacing: 8,
-                runSpacing: 8,
+              Row(
                 children: <Widget>[
-                  OrreryPill(
-                    key: ValueKey<String>('agenda-pause-${agenda.id}'),
-                    label: l10n.agendaPause,
-                    icon: Icons.pause_rounded,
-                    background: colors.soft,
-                    foreground: colors.ink,
-                    onTap: busy ? null : onPause,
+                  Expanded(
+                    child: OrreryPressable(
+                      key: ValueKey<String>('agenda-pause-${agenda.id}'),
+                      onTap: busy ? null : onPause,
+                      enabled: !busy,
+                      semanticLabel: l10n.agendaPause,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: colors.surface,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Icon(
+                              Icons.pause_rounded,
+                              size: 19,
+                              color: colors.ink,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                l10n.agendaPause,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: OrreryTypography.label(colors.ink),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
-                  OrreryPill(
-                    key: ValueKey<String>('agenda-complete-${agenda.id}'),
-                    label: l10n.agendaComplete,
-                    icon: Icons.check_rounded,
-                    background: colors.brand,
-                    foreground: colors.onBrand,
-                    onTap: busy ? null : onComplete,
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OrreryPressable(
+                      key: ValueKey<String>('agenda-complete-${agenda.id}'),
+                      onTap: busy ? null : onComplete,
+                      enabled: !busy,
+                      semanticLabel: l10n.agendaComplete,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: colors.brand,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Icon(
+                              Icons.check_rounded,
+                              size: 19,
+                              color: colors.onBrand,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                l10n.agendaComplete,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: OrreryTypography.label(colors.onBrand),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
             ],
+          ),
+        ),
+      );
+    }
+
+    final bool done = agenda.stage == stageDone;
+    return Padding(
+      key: ValueKey<String>('agenda-compact-${agenda.id}'),
+      padding: const EdgeInsets.only(bottom: 10),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 58),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Expanded(child: marker),
+            const SizedBox(width: 4),
+            SizedBox(
+              width: 40,
+              height: 40,
+              child: Icon(
+                done
+                    ? Icons.check_circle_outline_rounded
+                    : Icons.cancel_outlined,
+                size: 25,
+                color: done ? colors.good : colors.muted,
+              ),
+            ),
           ],
         ),
       ),

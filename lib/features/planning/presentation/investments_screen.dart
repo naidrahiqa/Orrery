@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,13 +7,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/formatting/money.dart';
 import '../../../design_system/tokens/orrery_colors.dart';
-import '../../../design_system/tokens/orrery_elevation.dart';
-import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
 import '../../../design_system/widgets/orrery_inputs.dart';
-import '../../../design_system/widgets/orrery_motion.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../appearance/application/appearance_controller.dart';
@@ -119,113 +117,139 @@ class InvestmentsScreen extends ConsumerWidget {
                 b.value.compareTo(a.value),
           );
 
+        final Color gainColor = gain > 0
+            ? colors.good
+            : gain < 0
+            ? colors.bad
+            : colors.muted;
+        final List<Color> palette = <Color>[
+          colors.brand,
+          colors.good,
+          colors.warn,
+          colors.sky,
+          colors.bad,
+          colors.tint,
+        ];
+
         return ListView(
-          padding: EdgeInsets.fromLTRB(20, 10, 20, safeBottom + 28),
+          padding: EdgeInsets.fromLTRB(20, 6, 20, safeBottom + 28),
           children: <Widget>[
-            Container(
+            Column(
               key: const Key('investments-summary'),
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  center: const Alignment(0.8, -0.8),
-                  radius: 1.6,
-                  colors: <Color>[colors.heroStart, colors.heroEnd],
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  l10n.investmentsPortfolioValue,
+                  style: OrreryTypography.body(colors.muted)
+                      .copyWith(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
-                borderRadius: OrreryRadius.heroShape,
-                boxShadow: OrreryElevation.card(context),
-              ),
-              child: Stack(
-                children: <Widget>[
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      child: CustomPaint(
-                        painter: OrreryStarfieldPainter(
-                          color: colors.onHero,
-                          count: 14,
-                        ),
-                      ),
-                    ),
+                const SizedBox(height: 4),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    privacy
+                        ? l10n.amountMasked
+                        : Money.format(totalValue, languageCode),
+                    style: OrreryTypography.balanceLarge(colors.ink),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                ),
+                const SizedBox(height: 6),
+                if (privacy)
+                  Text(
+                    l10n.amountHidden,
+                    style: OrreryTypography.label(colors.muted),
+                  )
+                else
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: <Widget>[
                       Text(
-                        l10n.investmentsPortfolioValue,
-                        style: OrreryTypography.label(colors.heroMuted),
-                      ),
-                      const SizedBox(height: 6),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          privacy
-                              ? l10n.amountMasked
-                              : Money.format(totalValue, languageCode),
-                          style: OrreryTypography.heroAmount(colors.onHero),
+                        l10n.investmentsReturnValue(
+                          Money.format(gain, languageCode, showPlus: true),
+                          percentText,
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: <Widget>[
-                          _HeroChip(
-                            label: l10n.investmentsInvested,
-                            value: privacy
-                                ? l10n.amountMasked
-                                : Money.format(totalCost, languageCode),
-                          ),
-                          if (!privacy)
-                            _HeroChip(
-                              label: l10n.investmentsReturn,
-                              value: l10n.investmentsReturnValue(
-                                Money.format(
-                                  gain,
-                                  languageCode,
-                                  showPlus: true,
-                                ),
-                                percentText,
-                              ),
-                            ),
-                        ],
+                        style: OrreryTypography.label(
+                          gainColor,
+                        ).copyWith(fontSize: 14, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
-                ],
-              ),
+                const SizedBox(height: 6),
+                Text(
+                  '${l10n.investmentsInvested}: ${privacy ? l10n.amountMasked : Money.format(totalCost, languageCode)}',
+                  style: OrreryTypography.labelSmall(colors.muted),
+                ),
+              ],
             ),
             if (allocation.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 14),
-              OrreryCard(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    Semantics(
-                      header: true,
-                      child: Text(
-                        l10n.investmentsAllocation,
-                        style: OrreryTypography.cardTitle(colors.ink),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    for (final MapEntry<String, int> entry in allocation)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: _AllocationRow(
-                          type: entry.key,
-                          amountMinor: entry.value,
-                          totalMinor: totalValue,
-                          languageCode: languageCode,
-                          privacy: privacy,
-                          l10n: l10n,
-                        ),
-                      ),
-                  ],
+              const SizedBox(height: 22),
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.investmentsAllocation,
+                  style: OrreryTypography.sectionTitle(colors.ink)
+                      .copyWith(fontSize: 24),
                 ),
               ),
+              const SizedBox(height: 14),
+              LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  final double factor =
+                      MediaQuery.textScalerOf(context).scale(14) / 14;
+                  final bool stacked =
+                      factor >= 1.6 || constraints.maxWidth < 300;
+                  final Widget donut = _AllocationDonut(
+                    entries: allocation,
+                    totalMinor: totalValue,
+                    palette: palette,
+                    privacy: privacy,
+                    size: 124,
+                  );
+                  final Widget legend = Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      for (int i = 0; i < allocation.length; i++)
+                        Padding(
+                          padding: EdgeInsets.only(
+                            bottom: i == allocation.length - 1 ? 0 : 12,
+                          ),
+                          child: _AllocationRow(
+                            type: allocation[i].key,
+                            amountMinor: allocation[i].value,
+                            totalMinor: totalValue,
+                            languageCode: languageCode,
+                            privacy: privacy,
+                            l10n: l10n,
+                            color: palette[i % palette.length],
+                          ),
+                        ),
+                    ],
+                  );
+                  if (stacked) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        Center(child: donut),
+                        const SizedBox(height: 16),
+                        legend,
+                      ],
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: <Widget>[
+                      donut,
+                      const SizedBox(width: 20),
+                      Expanded(child: legend),
+                    ],
+                  );
+                },
+              ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: 22),
             if (items.isEmpty)
               OrreryEmptyState(
                 icon: Icons.pie_chart_rounded,
@@ -234,7 +258,7 @@ class InvestmentsScreen extends ConsumerWidget {
                 actionLabel: l10n.investmentsAddTitle,
                 onAction: () => unawaited(_addInvestment(context, ref)),
               )
-            else
+            else ...<Widget>[
               for (final Investment item in items)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -247,6 +271,7 @@ class InvestmentsScreen extends ConsumerWidget {
                     onDelete: () => unawaited(_delete(context, ref, item)),
                   ),
                 ),
+            ],
           ],
         );
       },
@@ -254,32 +279,92 @@ class InvestmentsScreen extends ConsumerWidget {
   }
 }
 
-class _HeroChip extends StatelessWidget {
-  const _HeroChip({required this.label, required this.value});
+class _AllocationDonut extends StatelessWidget {
+  const _AllocationDonut({
+    required this.entries,
+    required this.totalMinor,
+    required this.palette,
+    required this.privacy,
+    required this.size,
+  });
 
-  final String label;
-  final String value;
+  final List<MapEntry<String, int>> entries;
+  final int totalMinor;
+  final List<Color> palette;
+  final bool privacy;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: colors.onHero.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Text(label, style: OrreryTypography.caption(colors.heroMuted)),
-          const SizedBox(height: 2),
-          Text(value, style: OrreryTypography.amountSmall(colors.onHero)),
-        ],
+    final List<double> values = <double>[];
+    for (int i = 0; i < entries.length; i++) {
+      if (privacy) {
+        values.add(1 / entries.length);
+      } else {
+        values.add(totalMinor <= 0 ? 0 : entries[i].value / totalMinor);
+      }
+    }
+    return SizedBox(
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: _DonutPainter(
+          values: values,
+          colors: <Color>[
+            for (int i = 0; i < entries.length; i++)
+              palette[i % palette.length],
+          ],
+          track: colors.soft,
+        ),
       ),
     );
   }
+}
+
+class _DonutPainter extends CustomPainter {
+  const _DonutPainter({
+    required this.values,
+    required this.colors,
+    required this.track,
+  });
+
+  final List<double> values;
+  final List<Color> colors;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const double stroke = 22;
+    final Offset center = size.center(Offset.zero);
+    final double radius = (size.shortestSide - stroke) / 2;
+    final Paint base = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..color = track;
+    canvas.drawCircle(center, radius, base);
+    double start = -math.pi / 2;
+    for (int i = 0; i < values.length; i++) {
+      final double sweep = math.pi * 2 * values[i];
+      if (sweep <= 0) continue;
+      final Paint paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..color = colors[i];
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        start,
+        sweep,
+        false,
+        paint,
+      );
+      start += sweep;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DonutPainter oldDelegate) =>
+      oldDelegate.values != values || oldDelegate.colors != colors;
 }
 
 class _AllocationRow extends StatelessWidget {
@@ -290,6 +375,7 @@ class _AllocationRow extends StatelessWidget {
     required this.languageCode,
     required this.privacy,
     required this.l10n,
+    required this.color,
   });
 
   final String type;
@@ -298,52 +384,47 @@ class _AllocationRow extends StatelessWidget {
   final String languageCode;
   final bool privacy;
   final AppLocalizations l10n;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    final double ratio = totalMinor <= 0 ? 0 : amountMinor / totalMinor;
-    final int percent = (ratio * 100).round();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        Row(
-          children: <Widget>[
-            PlanIconBadge(
-              icon: investmentTypeIcon(type),
-              background: colors.tint,
-              foreground: colors.brand,
-              size: 34,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    investmentTypeLabel(l10n, type),
-                    style: OrreryTypography.bodyStrong(colors.ink),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    privacy
-                        ? l10n.amountMasked
-                        : '${l10n.investmentsOfPortfolio(percent)} · ${Money.format(amountMinor, languageCode)}',
-                    style: OrreryTypography.labelSmall(colors.muted),
-                  ),
-                ],
-              ),
-            ),
-          ],
+        Container(
+          width: 4,
+          height: 32,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(24),
+          ),
         ),
-        const SizedBox(height: 8),
-        OrreryProgressBar(
-          value: ratio,
-          color: colors.brand,
-          trackColor: colors.soft,
-          height: 8,
-          hidden: privacy,
-          semanticLabel: investmentTypeLabel(l10n, type),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                investmentTypeLabel(l10n, type),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: OrreryTypography.bodySmall(colors.muted),
+              ),
+              const SizedBox(height: 2),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  privacy
+                      ? l10n.amountMasked
+                      : Money.format(amountMinor, languageCode),
+                  style: OrreryTypography.amountSmall(colors.ink)
+                      .copyWith(fontSize: 17, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );

@@ -763,6 +763,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get oriTitle => 'Ori';
 
   @override
+  String get oriHowCanIHelp => 'Ada yang bisa kubantu?';
+
+  @override
+  String get oriTodayTitle => 'Hari ini';
+
+  @override
   String get oriGreeting => 'Halo, aku Ori.';
 
   @override

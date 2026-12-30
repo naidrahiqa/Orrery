@@ -26,6 +26,9 @@ DateTime addMonths(DateTime month, int delta) =>
 String formatFullDate(DateTime value, String languageCode) =>
     DateFormat('EEEE, d MMMM y', localeCodeFor(languageCode)).format(value);
 
+String formatHeaderDate(DateTime value, String languageCode) =>
+    DateFormat('EEE, d MMM', localeCodeFor(languageCode)).format(value);
+
 String formatMonthName(DateTime value, String languageCode) =>
     DateFormat('MMMM', localeCodeFor(languageCode)).format(value);
 

@@ -6,7 +6,6 @@ import '../../../design_system/tokens/orrery_colors.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_feedback.dart';
-import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../ledger/application/ledger_providers.dart';
 import '../../ledger/domain/ledger_snapshot.dart';
@@ -73,12 +72,11 @@ class PlanningScreenFrame extends ConsumerWidget {
     final VoidCallback? action = onAdd;
     final Widget? addButton = label == null || action == null
         ? null
-        : OrreryPill(
+        : OrreryIconButton(
             key: addKey,
-            label: label,
             icon: Icons.add_rounded,
-            background: colors.brand,
-            foreground: colors.onBrand,
+            label: label,
+            background: colors.surface,
             onTap: action,
           );
 

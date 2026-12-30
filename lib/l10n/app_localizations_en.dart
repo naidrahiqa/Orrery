@@ -761,6 +761,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get oriTitle => 'Ori';
 
   @override
+  String get oriHowCanIHelp => 'How can I help?';
+
+  @override
+  String get oriTodayTitle => 'Today';
+
+  @override
   String get oriGreeting => 'Hi, I’m Ori.';
 
   @override

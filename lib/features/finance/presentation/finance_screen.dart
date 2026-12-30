@@ -13,6 +13,7 @@ import '../../../design_system/tokens/orrery_tokens.dart';
 import '../../../design_system/tokens/orrery_typography.dart';
 import '../../../design_system/widgets/orrery_buttons.dart';
 import '../../../design_system/widgets/orrery_inputs.dart';
+import '../../../design_system/widgets/orrery_pressable.dart';
 import '../../../design_system/widgets/orrery_surfaces.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../appearance/application/appearance_controller.dart';
@@ -34,7 +35,7 @@ class FinanceScreen extends ConsumerStatefulWidget {
 
 class _FinanceScreenState extends ConsumerState<FinanceScreen> {
   final TextEditingController _search = TextEditingController();
-  final PageController _walletPages = PageController(viewportFraction: 0.9);
+  final PageController _walletPages = PageController();
   late DateTime _month;
   bool _searchOpen = false;
   String _query = '';
@@ -156,14 +157,11 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                 .where((Entry e) => _matches(e, l10n, snapshot, languageCode))
                 .toList();
             final double screenWidth = MediaQuery.sizeOf(context).width;
-            final int shortcutColumns = factor >= 1.45
-                ? 1
-                : (screenWidth >= 640 ? 4 : 2);
             final double walletHeight = math.max(
-              148,
+              168,
               OrreryLayout.scaledHeight(
                 context,
-                148,
+                168,
                 extra: 56,
                 maxFactor: 1.5,
               ),
@@ -176,7 +174,6 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                   ? l10n.amountMasked
                   : Money.format(totals.incomeMinor, languageCode),
               color: colors.good,
-              background: colors.goodSoft,
             );
             final Widget expenseStat = _FlowStat(
               label: l10n.financeExpense,
@@ -184,7 +181,6 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                   ? l10n.amountMasked
                   : Money.format(-totals.expenseMinor, languageCode),
               color: colors.bad,
-              background: colors.badSoft,
             );
 
             String walletNameOf(String id) {
@@ -193,11 +189,47 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
               return localizedSeedText(l10n, wallet.name);
             }
 
+            final List<Widget> shortcuts = <Widget>[
+              FinanceShortcutTile(
+                key: const Key('finance-shortcut-transfer'),
+                label: l10n.financeShortcutTransfer,
+                icon: Icons.swap_horiz_rounded,
+                background: colors.tint,
+                iconColor: colors.ink,
+                onTap: () => _openRoute('/transfer'),
+              ),
+              FinanceShortcutTile(
+                key: const Key('finance-shortcut-budget'),
+                label: l10n.financeShortcutBudget,
+                icon: Icons.savings_outlined,
+                background: colors.mint,
+                iconColor: colors.ink,
+                onTap: () => _openRoute('/budget'),
+              ),
+              FinanceShortcutTile(
+                key: const Key('finance-shortcut-statistics'),
+                label: l10n.financeShortcutStatistics,
+                icon: Icons.donut_large_outlined,
+                background: colors.peach,
+                iconColor: colors.ink,
+                onTap: () => _openRoute('/statistics'),
+              ),
+              FinanceShortcutTile(
+                key: const Key('finance-shortcut-investments'),
+                label: l10n.financeShortcutInvestments,
+                icon: Icons.show_chart_rounded,
+                background: colors.sky,
+                iconColor: colors.ink,
+                onTap: () => _openRoute('/investments'),
+              ),
+            ];
+            final bool compactShortcuts = factor >= 1.45 || screenWidth < 320;
+
             return CustomScrollView(
               slivers: <Widget>[
                 SliverToBoxAdapter(
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(inset, 12, inset, 0),
+                    padding: EdgeInsets.fromLTRB(inset, 8, inset, 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
@@ -237,110 +269,140 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                 setState(() => _query = value),
                           ),
                         ],
-                        const SizedBox(height: 12),
-                        OrreryCard(
-                          borderRadius: OrreryRadius.heroShape,
-                          padding: const EdgeInsets.all(18),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Row(
-                                children: <Widget>[
-                                  Expanded(
-                                    child: Text(
-                                      l10n.financeTotalBalance,
-                                      style: OrreryTypography.labelSmall(
-                                        colors.muted,
-                                      ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: <Widget>[
+                            Flexible(
+                              child: Text(
+                                l10n.financeTotalBalance,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: OrreryTypography.body(colors.muted)
+                                    .copyWith(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
                                     ),
-                                  ),
-                                  OrreryIconButton(
-                                    key: const Key('finance-privacy'),
-                                    icon: privacy
-                                        ? Icons.visibility_off_rounded
-                                        : Icons.visibility_rounded,
-                                    label: privacy
-                                        ? l10n.privacyShow
-                                        : l10n.privacyHide,
-                                    background: colors.soft,
-                                    size: 40,
-                                    onTap: () => ref
-                                        .read(
-                                          appearanceControllerProvider.notifier,
-                                        )
-                                        .togglePrivacy(),
-                                  ),
-                                ],
                               ),
-                              const SizedBox(height: 4),
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: OrreryAnimatedMoney(
-                                  valueMinor: snapshot.totalBalanceMinor,
-                                  languageCode: languageCode,
-                                  hidden: privacy,
-                                  hiddenText: l10n.amountMasked,
-                                  hiddenLabel: l10n.amountHidden,
-                                  animate: !privacy,
-                                  style: OrreryTypography.balanceLarge(
-                                    colors.ink,
+                            ),
+                            const SizedBox(width: 4),
+                            OrreryPressable(
+                              key: const Key('finance-privacy'),
+                              onTap: () => ref
+                                  .read(appearanceControllerProvider.notifier)
+                                  .togglePrivacy(),
+                              semanticLabel: privacy
+                                  ? l10n.privacyShow
+                                  : l10n.privacyHide,
+                              child: Padding(
+                                padding: const EdgeInsets.all(6),
+                                child: Icon(
+                                  privacy
+                                      ? Icons.visibility_off_outlined
+                                      : Icons.visibility_outlined,
+                                  size: 21,
+                                  color: colors.ink,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: OrreryAnimatedMoney(
+                            valueMinor: snapshot.totalBalanceMinor,
+                            languageCode: languageCode,
+                            hidden: privacy,
+                            hiddenText: l10n.amountMasked,
+                            hiddenLabel: l10n.amountHidden,
+                            animate: !privacy,
+                            style: OrreryTypography.balanceLarge(colors.ink),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Container(
+                          height: 54,
+                          decoration: BoxDecoration(
+                            color: colors.soft,
+                            borderRadius: BorderRadius.circular(99),
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              OrreryPressable(
+                                key: const Key('finance-period-prev'),
+                                onTap: () => setState(
+                                  () => _month = addMonths(_month, -1),
+                                ),
+                                semanticLabel: l10n.financePeriodPrev,
+                                child: SizedBox(
+                                  width: 52,
+                                  height: 54,
+                                  child: Icon(
+                                    Icons.chevron_left_rounded,
+                                    size: 24,
+                                    color: colors.ink,
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 16),
+                              Expanded(
+                                child: Text(
+                                  formatMonthYear(_month, languageCode),
+                                  textAlign: TextAlign.center,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: OrreryTypography.label(colors.ink)
+                                      .copyWith(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                ),
+                              ),
+                              OrreryPressable(
+                                key: const Key('finance-period-next'),
+                                onTap: () => setState(
+                                  () => _month = addMonths(_month, 1),
+                                ),
+                                semanticLabel: l10n.financePeriodNext,
+                                child: SizedBox(
+                                  width: 52,
+                                  height: 54,
+                                  child: Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 24,
+                                    color: colors.ink,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        OrreryCard(
+                          borderRadius: BorderRadius.circular(28),
+                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: <Widget>[
                               if (stackTotals)
                                 Column(
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: <Widget>[
                                     incomeStat,
-                                    const SizedBox(height: 8),
+                                    const SizedBox(height: 12),
                                     expenseStat,
                                   ],
                                 )
                               else
-                                IntrinsicHeight(
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: <Widget>[
-                                      Expanded(child: incomeStat),
-                                      const SizedBox(width: 10),
-                                      Expanded(child: expenseStat),
-                                    ],
-                                  ),
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Expanded(child: incomeStat),
+                                    const SizedBox(width: 16),
+                                    Expanded(child: expenseStat),
+                                  ],
                                 ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        OrreryCard(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 4,
-                                alignment: WrapAlignment.spaceBetween,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: <Widget>[
-                                  Text(
-                                    l10n.financeCashflow,
-                                    style: OrreryTypography.cardTitle(
-                                      colors.ink,
-                                    ),
-                                  ),
-                                  Text(
-                                    formatMonthYear(_month, languageCode),
-                                    style: OrreryTypography.labelSmall(
-                                      colors.muted,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 14),
+                              const SizedBox(height: 8),
                               CashFlowChart(
                                 buckets: buckets,
                                 month: _month,
@@ -350,168 +412,103 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                             ],
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        LayoutBuilder(
-                          builder:
-                              (
-                                BuildContext context,
-                                BoxConstraints constraints,
-                              ) {
-                                final List<Widget> tiles = <Widget>[
-                                  FinanceShortcutTile(
-                                    key: const Key('finance-shortcut-transfer'),
-                                    label: l10n.financeShortcutTransfer,
-                                    icon: Icons.swap_horiz_rounded,
-                                    background: colors.tint,
-                                    iconColor: colors.brand,
-                                    onTap: () => _openRoute('/transfer'),
-                                  ),
-                                  FinanceShortcutTile(
-                                    key: const Key('finance-shortcut-budget'),
-                                    label: l10n.financeShortcutBudget,
-                                    icon: Icons.savings_rounded,
-                                    background: colors.mint,
-                                    iconColor: colors.good,
-                                    onTap: () => _openRoute('/budget'),
-                                  ),
-                                  FinanceShortcutTile(
-                                    key: const Key('finance-shortcut-bills'),
-                                    label: l10n.billsTitle,
-                                    icon: Icons.receipt_long_rounded,
-                                    background: colors.sky,
-                                    iconColor: colors.brand,
-                                    onTap: () => _openRoute('/bills'),
-                                  ),
-                                  FinanceShortcutTile(
-                                    key: const Key('finance-shortcut-wishlist'),
-                                    label: l10n.wishlistTitle,
-                                    icon: Icons.favorite_rounded,
-                                    background: colors.tint,
-                                    iconColor: colors.brand,
-                                    onTap: () => _openRoute('/wishlist'),
-                                  ),
-                                  FinanceShortcutTile(
-                                    key: const Key(
-                                      'finance-shortcut-statistics',
-                                    ),
-                                    label: l10n.financeShortcutStatistics,
-                                    icon: Icons.insights_rounded,
-                                    background: colors.sky,
-                                    iconColor: colors.brand,
-                                    onTap: () => _openRoute('/statistics'),
-                                  ),
-                                  FinanceShortcutTile(
-                                    key: const Key(
-                                      'finance-shortcut-investments',
-                                    ),
-                                    label: l10n.financeShortcutInvestments,
-                                    icon: Icons.pie_chart_rounded,
-                                    background: colors.peach,
-                                    iconColor: colors.bad,
-                                    onTap: () => _openRoute('/investments'),
-                                  ),
-                                ];
-                                if (shortcutColumns == 1) {
-                                  return Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: <Widget>[
-                                      for (int i = 0; i < tiles.length; i++)
-                                        Padding(
-                                          padding: EdgeInsets.only(
-                                            bottom: i == tiles.length - 1
-                                                ? 0
-                                                : 10,
-                                          ),
-                                          child: tiles[i],
-                                        ),
-                                    ],
-                                  );
-                                }
-                                return Column(
-                                  children: <Widget>[
-                                    for (
-                                      int row = 0;
-                                      row < tiles.length;
-                                      row += shortcutColumns
-                                    )
-                                      Padding(
-                                        padding: EdgeInsets.only(
-                                          bottom:
-                                              row + shortcutColumns <
-                                                  tiles.length
-                                              ? 10
-                                              : 0,
-                                        ),
-                                        child: IntrinsicHeight(
-                                          child: Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.stretch,
-                                            children: <Widget>[
-                                              for (
-                                                int col = 0;
-                                                col < shortcutColumns;
-                                                col++
-                                              ) ...<Widget>[
-                                                if (col > 0)
-                                                  const SizedBox(width: 10),
-                                                Expanded(
-                                                  child: tiles[row + col],
-                                                ),
-                                              ],
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                );
-                              },
-                        ),
-                        const SizedBox(height: 18),
-                      ],
-                    ),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(inset, 0, inset, 0),
-                    child: Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: OrrerySectionHeader(
-                            title: l10n.financeWallets,
-                          ),
-                        ),
-                        OrreryPill(
-                          key: const Key('finance-add-wallet'),
-                          label: l10n.financeAddWallet,
-                          icon: Icons.add_rounded,
-                          background: colors.brand,
-                          foreground: colors.onBrand,
-                          onTap: () => unawaited(_addWallet(wallets.length)),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: wallets.isEmpty
-                        ? Padding(
-                            padding: EdgeInsets.symmetric(horizontal: inset),
-                            child: OrreryEmptyState(
-                              icon: Icons.account_balance_wallet_rounded,
-                              title: l10n.financeEmptyTitle,
-                              body: l10n.financeEmptyBody,
-                              actionLabel: l10n.financeAddWallet,
-                              onAction: () => unawaited(_addWallet(0)),
-                            ),
-                          )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                        const SizedBox(height: 16),
+                        if (compactShortcuts)
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 12,
                             children: <Widget>[
-                              SizedBox(
+                              for (final Widget tile in shortcuts)
+                                SizedBox(
+                                  width: (screenWidth - inset * 2 - 8) / 2,
+                                  child: tile,
+                                ),
+                            ],
+                          )
+                        else
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              for (
+                                int i = 0;
+                                i < shortcuts.length;
+                                i++
+                              ) ...<Widget>[
+                                if (i > 0) const SizedBox(width: 8),
+                                Expanded(child: shortcuts[i]),
+                              ],
+                            ],
+                          ),
+                        const SizedBox(height: 18),
+                        Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Semantics(
+                                header: true,
+                                child: Text(
+                                  l10n.financeWallets,
+                                  style: OrreryTypography.sectionTitle(
+                                    colors.ink,
+                                  ).copyWith(fontSize: 24),
+                                ),
+                              ),
+                            ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                Text(
+                                  '${safeWalletIndex + 1} / ${wallets.length}',
+                                  style: OrreryTypography.label(colors.brand)
+                                      .copyWith(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                ),
+                                const SizedBox(width: 4),
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 16,
+                                  color: colors.brand,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(width: 10),
+                            OrreryIconButton(
+                              key: const Key('finance-add-wallet'),
+                              icon: Icons.add_rounded,
+                              label: l10n.financeAddWallet,
+                              background: colors.tint,
+                              foreground: colors.brand,
+                              size: 38,
+                              iconSize: 20,
+                              onTap: () =>
+                                  unawaited(_addWallet(wallets.length)),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                      ],
+                    ),
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: wallets.isEmpty
+                      ? Padding(
+                          padding: EdgeInsets.symmetric(horizontal: inset),
+                          child: OrreryEmptyState(
+                            icon: Icons.account_balance_wallet_rounded,
+                            title: l10n.financeEmptyTitle,
+                            body: l10n.financeEmptyBody,
+                            actionLabel: l10n.financeAddWallet,
+                            onAction: () => unawaited(_addWallet(0)),
+                          ),
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: inset),
+                              child: SizedBox(
                                 height: walletHeight,
                                 child: PageView.builder(
                                   controller: _walletPages,
@@ -525,102 +522,115 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                     final Color cardColor = colors.walletColor(
                                       wallet.colorKey,
                                     );
-                                    return Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 5,
+                                    return Container(
+                                      key: ValueKey<String>(
+                                        'wallet-card-${wallet.id}',
                                       ),
-                                      child: Container(
-                                        key: ValueKey<String>(
-                                          'wallet-card-${wallet.id}',
-                                        ),
-                                        padding: const EdgeInsets.all(18),
-                                        decoration: BoxDecoration(
-                                          color: cardColor,
-                                          borderRadius: OrreryRadius.walletCard,
-                                          boxShadow: const <BoxShadow>[],
-                                        ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: <Widget>[
-                                            Row(
-                                              children: <Widget>[
-                                                Expanded(
-                                                  child: Text(
-                                                    localizedSeedText(
-                                                      l10n,
-                                                      wallet.name,
-                                                    ),
-                                                    maxLines: 1,
-                                                    overflow:
-                                                        TextOverflow.ellipsis,
-                                                    style:
-                                                        OrreryTypography.cardTitle(
-                                                          colors.onWallet,
-                                                        ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                OrreryBadge(
-                                                  label: walletTypeLabel(
-                                                    l10n,
-                                                    wallet.type,
-                                                  ),
-                                                  background: colors.onWallet
-                                                      .withValues(alpha: 0.16),
-                                                  foreground: colors.onWallet,
-                                                ),
-                                              ],
-                                            ),
-                                            FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              alignment: Alignment.centerLeft,
-                                              child: OrreryAnimatedMoney(
-                                                valueMinor: balance,
-                                                languageCode: languageCode,
-                                                hidden: privacy,
-                                                hiddenText: l10n.amountMasked,
-                                                hiddenLabel: l10n.amountHidden,
-                                                animate: !privacy,
-                                                style:
-                                                    OrreryTypography.amountLarge(
-                                                      colors.onWallet,
-                                                    ),
+                                      padding: const EdgeInsets.fromLTRB(
+                                        20,
+                                        18,
+                                        20,
+                                        18,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: cardColor,
+                                        borderRadius: BorderRadius.circular(24),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: <Widget>[
+                                          Row(
+                                            children: <Widget>[
+                                              Icon(
+                                                Icons
+                                                    .account_balance_wallet_outlined,
+                                                size: 22,
+                                                color: colors.onWallet,
                                               ),
-                                            ),
-                                            Text(
-                                              l10n.homeWalletBalance,
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: Text(
+                                                  localizedSeedText(
+                                                    l10n,
+                                                    wallet.name,
+                                                  ),
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style:
+                                                      OrreryTypography.label(
+                                                        colors.onWallet,
+                                                      ).copyWith(
+                                                        fontSize: 20,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                ),
+                                              ),
+                                              Icon(
+                                                Icons.more_horiz_rounded,
+                                                size: 24,
+                                                color: colors.onWallet
+                                                    .withValues(alpha: 0.9),
+                                              ),
+                                            ],
+                                          ),
+                                          FittedBox(
+                                            fit: BoxFit.scaleDown,
+                                            alignment: Alignment.centerLeft,
+                                            child: OrreryAnimatedMoney(
+                                              valueMinor: balance,
+                                              languageCode: languageCode,
+                                              hidden: privacy,
+                                              hiddenText: l10n.amountMasked,
+                                              hiddenLabel: l10n.amountHidden,
+                                              animate: !privacy,
                                               style:
-                                                  OrreryTypography.labelSmall(
-                                                    colors.onWallet.withValues(
-                                                      alpha: 0.8,
-                                                    ),
+                                                  OrreryTypography.amountLarge(
+                                                    colors.onWallet,
+                                                  ).copyWith(
+                                                    fontSize: 32,
+                                                    fontWeight: FontWeight.w700,
                                                   ),
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                          Text(
+                                            walletTypeLabel(l10n, wallet.type),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style:
+                                                OrreryTypography.body(
+                                                  colors.onWallet,
+                                                ).copyWith(
+                                                  fontSize: 13,
+                                                  color: colors.onWallet
+                                                      .withValues(alpha: 0.78),
+                                                ),
+                                          ),
+                                        ],
                                       ),
                                     );
                                   },
                                 ),
                               ),
-                              const SizedBox(height: 8),
-                              Center(
-                                child: Text(
-                                  l10n.financeWalletCount(
-                                    '${safeWalletIndex + 1}',
-                                    wallets.length,
-                                  ),
-                                  style: OrreryTypography.labelSmall(
-                                    colors.muted,
-                                  ),
+                            ),
+                            const SizedBox(height: 8),
+                            Center(
+                              child: Text(
+                                l10n.financeWalletCount(
+                                  '${safeWalletIndex + 1}',
+                                  wallets.length,
+                                ),
+                                style: OrreryTypography.labelSmall(
+                                  colors.muted,
                                 ),
                               ),
-                            ],
-                          ),
-                  ),
+                            ),
+                          ],
+                        ),
                 ),
                 SliverToBoxAdapter(
                   child: Padding(
@@ -628,61 +638,12 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Semantics(
-                                header: true,
-                                child: Text(
-                                  l10n.homeRecentTransactions,
-                                  style: OrreryTypography.sectionTitle(
-                                    colors.ink,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: <Widget>[
-                              OrreryIconButton(
-                                key: const Key('finance-period-prev'),
-                                icon: Icons.chevron_left_rounded,
-                                label: l10n.financePeriodPrev,
-                                background: colors.surface,
-                                size: 40,
-                                onTap: () => setState(
-                                  () => _month = addMonths(_month, -1),
-                                ),
-                              ),
-                              Flexible(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                  ),
-                                  child: Text(
-                                    formatMonthYear(_month, languageCode),
-                                    textAlign: TextAlign.center,
-                                    style: OrreryTypography.cardTitle(
-                                      colors.ink,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              OrreryIconButton(
-                                key: const Key('finance-period-next'),
-                                icon: Icons.chevron_right_rounded,
-                                label: l10n.financePeriodNext,
-                                background: colors.surface,
-                                size: 40,
-                                onTap: () => setState(
-                                  () => _month = addMonths(_month, 1),
-                                ),
-                              ),
-                            ],
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            l10n.homeRecentTransactions,
+                            style: OrreryTypography.sectionTitle(colors.ink)
+                                .copyWith(fontSize: 24),
                           ),
                         ),
                         if (wallets.isEmpty) ...<Widget>[
@@ -743,41 +704,35 @@ class _FlowStat extends StatelessWidget {
     required this.label,
     required this.amount,
     required this.color,
-    required this.background,
   });
 
   final String label;
   final String amount;
   final Color color;
-  final Color background;
 
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 62),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Text(label, style: OrreryTypography.labelSmall(color)),
-          const SizedBox(height: 3),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              amount,
-              style: OrreryTypography.amountSmall(colors.ink),
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          label,
+          style: OrreryTypography.body(colors.muted)
+              .copyWith(fontSize: 15, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 3),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            amount,
+            style: OrreryTypography.amountMedium(color)
+                .copyWith(fontSize: 20, fontWeight: FontWeight.w700),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

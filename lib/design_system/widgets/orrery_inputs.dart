@@ -25,6 +25,7 @@ class OrreryTextField extends StatelessWidget {
     this.textInputAction,
     this.focusNode,
     this.enabled = true,
+    this.prefix,
     this.suffix,
     this.fieldKey,
   });
@@ -44,6 +45,7 @@ class OrreryTextField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final FocusNode? focusNode;
   final bool enabled;
+  final Widget? prefix;
   final Widget? suffix;
   final Key? fieldKey;
 
@@ -70,6 +72,7 @@ class OrreryTextField extends StatelessWidget {
         errorText: errorText,
         prefixText: prefixText,
         prefixStyle: OrreryTypography.body(colors.muted),
+        prefixIcon: prefix,
         suffixIcon: suffix,
         errorMaxLines: 3,
         counterText: '',
