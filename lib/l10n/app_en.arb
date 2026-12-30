@@ -350,10 +350,10 @@
   "financeSearchHint": "Search transactions…",
   "financeSearchClear": "Clear search",
   "financeSearchEmpty": "No matching transactions.",
-  "financeBucket1": "1–7",
-  "financeBucket2": "8–14",
-  "financeBucket3": "15–21",
-  "financeBucket4": "22–end",
+  "financeBucket1": "1-7",
+  "financeBucket2": "8-14",
+  "financeBucket3": "15-21",
+  "financeBucket4": "22-end",
   "financeCashflowSemantics": "{bucket}: income {income}, spending {expense}",
   "@financeCashflowSemantics": {
     "placeholders": {
@@ -419,7 +419,7 @@
     }
   },
   "oriReplySpendingEmpty": "There is no spending recorded this month yet.",
-  "oriReplyAgenda": "Next agenda: {time} — {title}.",
+  "oriReplyAgenda": "Your next agenda is {title} at {time}.",
   "@oriReplyAgenda": {
     "placeholders": {
       "time": {

@@ -350,10 +350,10 @@
   "financeSearchHint": "Cari transaksi…",
   "financeSearchClear": "Hapus pencarian",
   "financeSearchEmpty": "Tidak ada transaksi yang cocok.",
-  "financeBucket1": "1–7",
-  "financeBucket2": "8–14",
-  "financeBucket3": "15–21",
-  "financeBucket4": "22–akhir",
+  "financeBucket1": "1-7",
+  "financeBucket2": "8-14",
+  "financeBucket3": "15-21",
+  "financeBucket4": "22-akhir",
   "financeCashflowSemantics": "{bucket}: pemasukan {income}, pengeluaran {expense}",
   "@financeCashflowSemantics": {
     "placeholders": {
@@ -419,7 +419,7 @@
     }
   },
   "oriReplySpendingEmpty": "Belum ada pengeluaran yang tercatat bulan ini.",
-  "oriReplyAgenda": "Agenda berikutnya: {time} — {title}.",
+  "oriReplyAgenda": "Agenda berikutnya {title} pukul {time}.",
   "@oriReplyAgenda": {
     "placeholders": {
       "time": {

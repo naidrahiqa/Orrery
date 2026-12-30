@@ -704,16 +704,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get financeSearchEmpty => 'No matching transactions.';
 
   @override
-  String get financeBucket1 => '1–7';
+  String get financeBucket1 => '1-7';
 
   @override
-  String get financeBucket2 => '8–14';
+  String get financeBucket2 => '8-14';
 
   @override
-  String get financeBucket3 => '15–21';
+  String get financeBucket3 => '15-21';
 
   @override
-  String get financeBucket4 => '22–end';
+  String get financeBucket4 => '22-end';
 
   @override
   String financeCashflowSemantics(
@@ -815,7 +815,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String oriReplyAgenda(String time, String title) {
-    return 'Next agenda: $time — $title.';
+    return 'Your next agenda is $title at $time.';
   }
 
   @override

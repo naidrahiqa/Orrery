@@ -7,14 +7,11 @@ import 'package:material_ui/material_ui.dart';
 import 'support/harness.dart';
 
 Future<void> _loadFonts() async {
-  final FontLoader roboto = FontLoader('Roboto');
+  final FontLoader outfit = FontLoader('Outfit');
   for (final String weight in <String>['400', '500', '600', '700']) {
-    roboto.addFont(rootBundle.load('assets/fonts/Roboto-$weight.ttf'));
+    outfit.addFont(rootBundle.load('assets/fonts/Outfit-$weight.ttf'));
   }
-  await roboto.load();
-  final FontLoader flex = FontLoader('RobotoFlex');
-  flex.addFont(rootBundle.load('assets/fonts/RobotoFlex-Variable.ttf'));
-  await flex.load();
+  await outfit.load();
   final FontLoader icons = FontLoader('MaterialIcons');
   icons.addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
   await icons.load();

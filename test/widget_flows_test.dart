@@ -102,7 +102,9 @@ void main() {
       expect(find.text('Finance'), findsWidgets);
       expect(find.text('Total balance'), findsOneWidget);
       expect(find.text('IDR 12,480,000'), findsOneWidget);
+      await _scrollTo(tester, find.text('Wallet 1 of 3'));
       expect(find.text('Wallet 1 of 3'), findsOneWidget);
+      await _jumpTop(tester);
 
       // Privacy hides every money figure and chart proportions mask.
       await tester.tap(_key('finance-privacy'));
@@ -483,7 +485,7 @@ void main() {
     await tester.tap(_key('ori-send'));
     await tester.pumpAndSettle();
     expect(
-      find.text('Next agenda: 10:00 — Concept presentation.'),
+      find.text('Your next agenda is Concept presentation at 10:00.'),
       findsOneWidget,
     );
 

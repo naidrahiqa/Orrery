@@ -168,6 +168,24 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                 maxFactor: 1.5,
               ),
             );
+            final bool stackTotals =
+                factor >= 1.6 || MediaQuery.sizeOf(context).width < 320;
+            final Widget incomeStat = _FlowStat(
+              label: l10n.financeIncome,
+              amount: privacy
+                  ? l10n.amountMasked
+                  : Money.format(totals.incomeMinor, languageCode),
+              color: colors.good,
+              background: colors.goodSoft,
+            );
+            final Widget expenseStat = _FlowStat(
+              label: l10n.financeExpense,
+              amount: privacy
+                  ? l10n.amountMasked
+                  : Money.format(-totals.expenseMinor, languageCode),
+              color: colors.bad,
+              background: colors.badSoft,
+            );
 
             String walletNameOf(String id) {
               final Wallet? wallet = snapshot.walletById(id);
@@ -270,35 +288,29 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(height: 12),
-                              Wrap(
-                                spacing: 12,
-                                runSpacing: 8,
-                                children: <Widget>[
-                                  _TotalChip(
-                                    label: l10n.financeIncome,
-                                    amount: privacy
-                                        ? l10n.amountMasked
-                                        : Money.format(
-                                            totals.incomeMinor,
-                                            languageCode,
-                                          ),
-                                    color: colors.good,
-                                    background: colors.goodSoft,
+                              const SizedBox(height: 16),
+                              if (stackTotals)
+                                Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: <Widget>[
+                                    incomeStat,
+                                    const SizedBox(height: 8),
+                                    expenseStat,
+                                  ],
+                                )
+                              else
+                                IntrinsicHeight(
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: <Widget>[
+                                      Expanded(child: incomeStat),
+                                      const SizedBox(width: 10),
+                                      Expanded(child: expenseStat),
+                                    ],
                                   ),
-                                  _TotalChip(
-                                    label: l10n.financeExpense,
-                                    amount: privacy
-                                        ? l10n.amountMasked
-                                        : Money.format(
-                                            -totals.expenseMinor,
-                                            languageCode,
-                                          ),
-                                    color: colors.bad,
-                                    background: colors.badSoft,
-                                  ),
-                                ],
-                              ),
+                                ),
                             ],
                           ),
                         ),
@@ -726,8 +738,8 @@ class _FinanceScreenState extends ConsumerState<FinanceScreen> {
   }
 }
 
-class _TotalChip extends StatelessWidget {
-  const _TotalChip({
+class _FlowStat extends StatelessWidget {
+  const _FlowStat({
     required this.label,
     required this.amount,
     required this.color,
@@ -741,21 +753,30 @@ class _TotalChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final OrreryColors colors = context.colors;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      constraints: const BoxConstraints(minHeight: 62),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(99),
+        borderRadius: BorderRadius.circular(16),
       ),
-      child: Text.rich(
-        TextSpan(
-          children: <InlineSpan>[
-            TextSpan(text: label),
-            const TextSpan(text: ' '),
-            TextSpan(text: amount),
-          ],
-        ),
-        style: OrreryTypography.labelSmall(color),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(label, style: OrreryTypography.labelSmall(color)),
+          const SizedBox(height: 3),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              amount,
+              style: OrreryTypography.amountSmall(colors.ink),
+            ),
+          ),
+        ],
       ),
     );
   }

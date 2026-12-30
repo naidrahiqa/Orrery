@@ -711,7 +711,7 @@ class _BillDialogState extends State<_BillDialog> {
             controller: _dueDay,
             fieldKey: const Key('bill-day-field'),
             label: l10n.billsDueDayLabel,
-            hint: '1–31',
+            hint: '1-31',
             keyboardType: TextInputType.number,
             inputFormatters: <TextInputFormatter>[
               FilteringTextInputFormatter.digitsOnly,

@@ -107,7 +107,7 @@ class TradingJournalScreen extends ConsumerWidget {
           trades,
         );
         final String winRate = stats.closed == 0
-            ? '—'
+            ? '-'
             : l10n.tradingWinRateValue(
                 (stats.wins * 100 / stats.closed).round(),
               );

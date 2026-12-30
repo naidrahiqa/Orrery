@@ -438,19 +438,32 @@ class _InvestmentCard extends StatelessWidget {
               ),
               if (!stacked) ...<Widget>[
                 const SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: <Widget>[
-                    Text(
-                      valueText,
-                      style: OrreryTypography.amountSmall(colors.ink),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      gainText,
-                      style: OrreryTypography.labelSmall(gainColor),
-                    ),
-                  ],
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.sizeOf(context).width * 0.42,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: <Widget>[
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          valueText,
+                          style: OrreryTypography.amountSmall(colors.ink),
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Text(
+                          gainText,
+                          style: OrreryTypography.labelSmall(gainColor),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ],

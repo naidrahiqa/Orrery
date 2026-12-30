@@ -95,11 +95,11 @@ void main() {
   test('agenda reply picks the next upcoming agenda', () {
     expect(
       reply(OriIntent.agenda, language: 'en'),
-      'Next agenda: 10:00 — Concept presentation.',
+      'Your next agenda is Concept presentation at 10:00.',
     );
     expect(
       reply(OriIntent.agenda, language: 'id'),
-      'Agenda berikutnya: 10:00 — Presentasi konsep.',
+      'Agenda berikutnya Presentasi konsep pukul 10:00.',
     );
   });
 

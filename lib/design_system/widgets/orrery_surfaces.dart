@@ -43,11 +43,14 @@ class OrreryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final OrreryColors colors = context.colors;
+    final bool surfaceFill =
+        gradient == null && (color == null || color == colors.surface);
     final BoxDecoration decoration = BoxDecoration(
       color: gradient == null ? (color ?? colors.surface) : null,
       gradient: gradient,
       borderRadius: borderRadius,
-      border: border,
+      border:
+          border ?? (surfaceFill ? Border.all(color: colors.outline) : null),
       boxShadow: shadow ? OrreryElevation.card(context) : null,
     );
     Widget content = Container(

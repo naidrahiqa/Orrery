@@ -206,7 +206,7 @@ class CashFlowBucket {
   final int expenseMinor;
 }
 
-/// Four cash-flow buckets for a month: 1–7, 8–14, 15–21, 22–end.
+/// Four cash-flow buckets for a month: 1-7, 8-14, 15-21, 22-end.
 List<CashFlowBucket> cashFlowBuckets(Iterable<Entry> entries, DateTime month) {
   final String prefix = monthKey(month);
   final int lastDay = DateTime(month.year, month.month + 1, 0).day;

@@ -1394,25 +1394,25 @@ abstract class AppLocalizations {
   /// No description provided for @financeBucket1.
   ///
   /// In en, this message translates to:
-  /// **'1–7'**
+  /// **'1-7'**
   String get financeBucket1;
 
   /// No description provided for @financeBucket2.
   ///
   /// In en, this message translates to:
-  /// **'8–14'**
+  /// **'8-14'**
   String get financeBucket2;
 
   /// No description provided for @financeBucket3.
   ///
   /// In en, this message translates to:
-  /// **'15–21'**
+  /// **'15-21'**
   String get financeBucket3;
 
   /// No description provided for @financeBucket4.
   ///
   /// In en, this message translates to:
-  /// **'22–end'**
+  /// **'22-end'**
   String get financeBucket4;
 
   /// No description provided for @financeCashflowSemantics.
@@ -1578,7 +1578,7 @@ abstract class AppLocalizations {
   /// No description provided for @oriReplyAgenda.
   ///
   /// In en, this message translates to:
-  /// **'Next agenda: {time} — {title}.'**
+  /// **'Your next agenda is {title} at {time}.'**
   String oriReplyAgenda(String time, String title);
 
   /// No description provided for @oriReplyAgendaNone.
